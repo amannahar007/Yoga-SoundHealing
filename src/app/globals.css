@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  --green: #0C3124;
+  --green-deep: #09251B;
+  --green-muted: #3D5746;
+  --cream: #EBDCBF;
+  --cream-soft: #F0E5CF;
+  --cream-light: #F4ECDC;
+  --cream-deep: #D9CEB3;
+  --border-rule: #C3BDA3;
+  --accent-rule: var(--gold, #C3BDA3);
+  --radius-control: 3px;
+}
+
+@layer base {
+  html {
+    background-color: var(--cream);
+    color: var(--green);
+    font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--green);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading), Georgia, serif;
+    color: var(--green);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--green);
+    color: var(--cream);
+  }
+}
+
+.font-heading {
+  font-family: var(--font-heading), Georgia, serif;
+}
+
+.font-ui {
+  font-family: var(--font-ui), system-ui, -apple-system, sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+}
+
+.hairline {
+  border-color: var(--accent-rule);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  background-color: var(--green);
+  color: var(--cream-light);
+  border: 1px solid var(--green);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--green-deep);
+  border-color: var(--green-deep);
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.control-input:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  background-color: transparent;
+  color: var(--green);
+  border: 1px solid var(--green);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--green);
+  color: var(--cream-light);
+}
+
+.control-input {
+  width: 100%;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--green-muted);
+  background-color: var(--cream-light);
+  color: var(--green);
+  padding: 0.6875rem 0.875rem;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1rem;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.control-input::placeholder {
+  color: var(--green-muted);
+  opacity: 0.85;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0.92;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-enter {
+  animation: pageFadeIn 220ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-enter {
+    animation: none;
+  }
+  .btn-primary,
+  .btn-secondary,
+  .control-input {
+    transition: none;
+  }
+}

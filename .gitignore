@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js build output
+.next/
+out/
+build/
+
+# Environment variables & secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+*.pem
+*service-account*.json
+google-credentials*.json
+
+# Logs and test outputs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.vercel
+coverage/
+lighthouse-report*
+*.tsbuildinfo
+next-env.d.ts
+backups/
+*.enc
+

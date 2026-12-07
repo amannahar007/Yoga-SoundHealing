@@ -1,0 +1,66 @@
+import type { NextConfig } from "next";
+import { siteContent } from "./content/site";
+
+const cspDirectives = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "frame-src https://challenges.cloudflare.com",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://*.ingest.de.sentry.io",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: cspDirectives },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-DNS-Prefetch-Control", value: "off" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
+const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  reactStrictMode: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+  async redirects() {
+    const canonical = siteContent.domain.canonicalHost.trim();
+    if (!canonical) return [];
+    const altHost = canonical.startsWith("www.") ? canonical.slice(4) : `www.${canonical}`;
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: altHost }],
+        destination: `https://${canonical}/:path*`,
+        permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    const noStoreHeader = [
+      { key: "Cache-Control", value: "no-store, private, max-age=0" },
+    ];
+    return [
+      {
+        source: "/:path*",
+        headers: securityHeaders,
+      },
+      { source: "/join", headers: noStoreHeader },
+      { source: "/admin", headers: noStoreHeader },
+      { source: "/admin/:path*", headers: noStoreHeader },
+      { source: "/auth/:path*", headers: noStoreHeader },
+      { source: "/api/:path*", headers: noStoreHeader },
+    ];
+  },
+};
+
+export default nextConfig;

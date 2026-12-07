@@ -1,0 +1,155 @@
+import { spawn } from "node:child_process";
+import { auditHtmlContent } from "./launch-check";
+
+async function waitForHealth(url: string, timeoutMs = 15000): Promise<void> {
+  const start = Date.now();
+  let lastError: unknown = null;
+  while (Date.now() - start < timeoutMs) {
+    try {
+      const res = await fetch(url);
+      if (res.status === 200) return;
+      lastError = `HTTP ${res.status}`;
+    } catch (err) {
+      lastError = err;
+    }
+    await new Promise((r) => setTimeout(r, 300));
+  }
+  throw new Error(`Timed out waiting for ${url}: ${String(lastError)}`);
+}
+
+async function main() {
+  const nextBin = require.resolve("next/dist/bin/next");
+  const child = spawn(process.execPath, [nextBin, "start", "-H", "127.0.0.1", "-p", "3100"], {
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  child.stdout?.on("data", (d) => process.stdout.write(`[next] ${d}`));
+  child.stderr?.on("data", (d) => process.stderr.write(`[next-err] ${d}`));
+
+  const base = "http://127.0.0.1:3100";
+  let failed = false;
+
+  try {
+    await waitForHealth(`${base}/api/health`);
+
+    const routes = [
+      "/",
+      "/about",
+      "/classes",
+      "/contact",
+      "/join",
+      "/admin",
+      "/privacy",
+      "/terms",
+      "/sitemap.xml",
+      "/robots.txt",
+    ];
+
+    for (const route of routes) {
+      const res = await fetch(`${base}${route}`);
+      const body = await res.text();
+      const htmlFailures =
+        route.endsWith(".xml") || route.endsWith(".txt") ? [] : auditHtmlContent(body);
+      const xPoweredBy = res.headers.get("x-powered-by");
+      const csp = Boolean(res.headers.get("content-security-policy"));
+      const hsts = Boolean(res.headers.get("strict-transport-security"));
+      const xcto = res.headers.get("x-content-type-options");
+      const cc = res.headers.get("cache-control");
+
+      console.log(
+        JSON.stringify({
+          route,
+          status: res.status,
+          xPoweredBy,
+          csp,
+          hsts,
+          xcto,
+          cacheControl: cc,
+          htmlFailures,
+        })
+      );
+
+      if (
+        res.status !== 200 ||
+        xPoweredBy !== null ||
+        !csp ||
+        !hsts ||
+        xcto !== "nosniff" ||
+        htmlFailures.length > 0
+      ) {
+        failed = true;
+      }
+
+      if (route === "/" || route === "/contact") {
+        if (
+          !body.includes("https://www.instagram.com/ojaswani.yoga_soundhealing") ||
+          !body.includes("https://www.linkedin.com/in/ojaswani-sharma-135646454")
+        ) {
+          console.error(`Missing required social URLs on ${route}`);
+          failed = true;
+        }
+      }
+
+      if (route === "/" || route === "/join") {
+        if (!body.includes('href="/privacy"') || !body.includes('href="/terms"')) {
+          console.error(`Missing /privacy or /terms link on ${route}`);
+          failed = true;
+        }
+      }
+
+      if ((route === "/join" || route === "/admin") && (!cc || !cc.includes("no-store"))) {
+        console.error(`Expected no-store Cache-Control on ${route}, got: ${cc}`);
+        failed = true;
+      }
+    }
+
+    const notFoundRes = await fetch(`${base}/nonexistent-route-check`);
+    console.log(JSON.stringify({ route: "/404", status: notFoundRes.status }));
+    if (notFoundRes.status !== 404) failed = true;
+
+    const badJoinRes = await fetch(`${base}/api/join`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        fullName: "Asha",
+        email: "asha@example.com",
+        phone: "5123456789",
+        consent: false,
+        turnstileToken: "t",
+      }),
+    });
+    console.log(
+      JSON.stringify({
+        route: "/api/join invalid",
+        status: badJoinRes.status,
+        cacheControl: badJoinRes.headers.get("cache-control"),
+      })
+    );
+    if (
+      badJoinRes.status !== 400 ||
+      !(badJoinRes.headers.get("cache-control") ?? "").includes("no-store")
+    ) {
+      failed = true;
+    }
+
+    const cronUnauth = await fetch(`${base}/api/cron/sync-sheets`);
+    console.log(JSON.stringify({ route: "/api/cron/sync-sheets unauth", status: cronUnauth.status }));
+    if (cronUnauth.status !== 401) failed = true;
+
+    const adminExportUnauth = await fetch(`${base}/api/admin/export`);
+    console.log(
+      JSON.stringify({ route: "/api/admin/export unauth", status: adminExportUnauth.status })
+    );
+    if (adminExportUnauth.status !== 403) failed = true;
+  } finally {
+    child.kill();
+  }
+
+  if (failed) {
+    process.exit(1);
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

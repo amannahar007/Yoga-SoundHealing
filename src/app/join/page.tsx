@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import { siteContent } from "@content/site";
+import { JoinForm } from "@/components/JoinForm";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Join",
+  description:
+    "Register for online or offline yoga, sound healing, and Zumba classes at Ojaswani Yoga & Soundhealing in Rajkot.",
+  alternates: {
+    canonical: "/join",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export default async function JoinPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ verified?: string; error?: string }>;
+}) {
+  const params = await searchParams;
+  const initialVerified = params.verified === "1";
+  const initialError = params.error ?? null;
+
+  return (
+    <div className="mx-auto max-w-2xl px-4 py-14 sm:px-6 sm:py-20">
+      <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
+        Registration
+      </p>
+      <h1 className="mt-3 text-4xl font-medium sm:text-5xl">Join a Class</h1>
+      <p className="mt-4 text-base text-[var(--green-muted)]">
+        Enter your name, email address, and phone number to receive class details from{" "}
+        {siteContent.brand.name} in {siteContent.location.city}.
+      </p>
+
+      <div className="my-8 h-px bg-[var(--accent-rule)]" />
+
+      <div className="rounded-[3px] border hairline bg-[var(--cream-light)] p-6 sm:p-8">
+        <JoinForm initialVerified={initialVerified} initialError={initialError} />
+      </div>
+    </div>
+  );
+}
