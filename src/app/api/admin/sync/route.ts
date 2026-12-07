@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { logError } from "@/lib/logger";
 import { isAllowlistedAdmin } from "@/lib/security/admin-auth";
 import { syncUnsyncedMembers } from "@/lib/sheets/sync";
+import { getSupabasePublicConfig } from "@/lib/supabase/config";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +11,7 @@ export async function POST() {
   const headers = { "Cache-Control": "no-store, private, max-age=0" };
 
   try {
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    if (!getSupabasePublicConfig()) {
       return NextResponse.json({ ok: false, error: "Forbidden" }, { status: 403, headers });
     }
     const supabase = await getSupabaseServerClient();

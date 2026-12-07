@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { getSupabaseServiceConfig } from "@/lib/supabase/config";
 
 let cachedServiceClient: SupabaseClient | null = null;
 
@@ -11,16 +12,14 @@ export function getSupabaseServiceClient(): SupabaseClient {
     return cachedServiceClient;
   }
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-
-  if (!url || !serviceRoleKey) {
+  const cfg = getSupabaseServiceConfig();
+  if (!cfg) {
     throw new Error(
-      "Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY environment variable."
+      "Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY / SUPABASE_SECRET_KEY environment variable."
     );
   }
 
-  cachedServiceClient = createClient(url, serviceRoleKey, {
+  cachedServiceClient = createClient(cfg.url, cfg.serviceKey, {
     auth: {
       persistSession: false,
       autoRefreshToken: false,

@@ -6,6 +6,7 @@ import { enforceRateLimit } from "@/lib/security/rate-limit";
 import { verifyTurnstileToken } from "@/lib/security/turnstile";
 import { syncUnsyncedMembers } from "@/lib/sheets/sync";
 import { getPublicSiteUrl } from "@/lib/site-config";
+import { getSupabasePublicConfig } from "@/lib/supabase/config";
 import { getSupabaseServiceClient } from "@/lib/supabase/service";
 import { signupFormSchema } from "@/lib/validation/signup";
 
@@ -24,12 +25,11 @@ function getClientIp(request: Request): string {
 }
 
 function getAnonAuthClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anonKey) {
+  const cfg = getSupabasePublicConfig();
+  if (!cfg) {
     throw new Error("Missing public Supabase credentials.");
   }
-  return createClient(url, anonKey, {
+  return createClient(cfg.url, cfg.key, {
     auth: {
       persistSession: false,
       autoRefreshToken: false,

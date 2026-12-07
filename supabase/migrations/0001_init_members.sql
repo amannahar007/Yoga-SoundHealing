@@ -46,7 +46,7 @@ create policy "Allowlisted admins can read members"
     exists (
       select 1
       from public.admin_allowlist a
-      where lower(a.email) = lower(coalesce(auth.jwt() ->> 'email', ''))
+      where lower(a.email) = lower(coalesce((select auth.jwt() ->> 'email'), ''))
     )
   );
 

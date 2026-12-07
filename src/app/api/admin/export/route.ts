@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { logError } from "@/lib/logger";
 import { isAllowlistedAdmin } from "@/lib/security/admin-auth";
 import { buildMembersWorkbookBuffer } from "@/lib/sheets/excel-export";
+import { getSupabasePublicConfig } from "@/lib/supabase/config";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { getSupabaseServiceClient } from "@/lib/supabase/service";
 import type { MemberRow } from "@/lib/supabase/types";
@@ -12,7 +13,7 @@ export async function GET() {
   const noStore = { "Cache-Control": "no-store, private, max-age=0" };
 
   try {
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    if (!getSupabasePublicConfig()) {
       return NextResponse.json({ ok: false, error: "Forbidden" }, { status: 403, headers: noStore });
     }
     const supabase = await getSupabaseServerClient();
