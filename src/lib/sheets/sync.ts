@@ -95,6 +95,15 @@ async function withExponentialBackoff<T>(
   throw lastError;
 }
 
+async function readErrorSummary(res: Response): Promise<string> {
+  try {
+    const text = await res.text();
+    return text.slice(0, 240);
+  } catch {
+    return "";
+  }
+}
+
 async function resolveSheetTabName(
   sheetId: string,
   preferredTab: string,
@@ -108,7 +117,9 @@ async function resolveSheetTabName(
     }
   );
   if (!res.ok) {
-    throw new Error(`Sheets metadata check failed: HTTP ${res.status}`);
+    throw new Error(
+      `Sheets metadata check failed: HTTP ${res.status} ${await readErrorSummary(res)}`
+    );
   }
   const data = (await res.json()) as {
     sheets?: Array<{ properties?: { title?: string } }>;
@@ -140,7 +151,9 @@ async function ensureSheetHeader(
     }
   );
   if (!readRes.ok) {
-    throw new Error(`Sheets header check failed: HTTP ${readRes.status}`);
+    throw new Error(
+      `Sheets header check failed: HTTP ${readRes.status} ${await readErrorSummary(readRes)}`
+    );
   }
   const data = (await readRes.json()) as { values?: string[][] };
   const firstRow = data.values?.[0] ?? [];
@@ -161,7 +174,9 @@ async function ensureSheetHeader(
     }
   );
   if (!writeRes.ok) {
-    throw new Error(`Sheets header write failed: HTTP ${writeRes.status}`);
+    throw new Error(
+      `Sheets header write failed: HTTP ${writeRes.status} ${await readErrorSummary(writeRes)}`
+    );
   }
 }
 
@@ -179,7 +194,9 @@ async function findExistingEmailRowMap(
     }
   );
   if (!res.ok) {
-    throw new Error(`Sheets email lookup failed: HTTP ${res.status}`);
+    throw new Error(
+      `Sheets email lookup failed: HTTP ${res.status} ${await readErrorSummary(res)}`
+    );
   }
   const data = (await res.json()) as { values?: string[][] };
   const map = new Map<string, number>();
@@ -218,7 +235,9 @@ async function upsertMemberToSheet(
       }
     );
     if (!updateRes.ok) {
-      throw new Error(`Sheets row update failed: HTTP ${updateRes.status}`);
+      throw new Error(
+        `Sheets row update failed: HTTP ${updateRes.status} ${await readErrorSummary(updateRes)}`
+      );
     }
     return;
   }
@@ -237,7 +256,9 @@ async function upsertMemberToSheet(
     }
   );
   if (!appendRes.ok) {
-    throw new Error(`Sheets append failed: HTTP ${appendRes.status}`);
+    throw new Error(
+      `Sheets append failed: HTTP ${appendRes.status} ${await readErrorSummary(appendRes)}`
+    );
   }
 }
 
@@ -270,18 +291,38 @@ export async function syncUnsyncedMembers(limit = 50): Promise<{
     return { configured: true, processed: 0, synced: 0, failed: 0 };
   }
 
-  const accessToken = await withExponentialBackoff(() =>
-    getAccessToken(config.email, config.privateKey)
-  );
-  const resolvedTab = await withExponentialBackoff(() =>
-    resolveSheetTabName(config.sheetId, config.tabName, accessToken)
-  );
-  await withExponentialBackoff(() =>
-    ensureSheetHeader(config.sheetId, resolvedTab, accessToken)
-  );
-  const emailToRow = await withExponentialBackoff(() =>
-    findExistingEmailRowMap(config.sheetId, resolvedTab, accessToken)
-  );
+  let accessToken: string;
+  let resolvedTab: string;
+  let emailToRow: Map<string, number>;
+
+  try {
+    accessToken = await withExponentialBackoff(() =>
+      getAccessToken(config.email, config.privateKey)
+    );
+    resolvedTab = await withExponentialBackoff(() =>
+      resolveSheetTabName(config.sheetId, config.tabName, accessToken)
+    );
+    await withExponentialBackoff(() =>
+      ensureSheetHeader(config.sheetId, resolvedTab, accessToken)
+    );
+    emailToRow = await withExponentialBackoff(() =>
+      findExistingEmailRowMap(config.sheetId, resolvedTab, accessToken)
+    );
+  } catch (setupErr) {
+    logError("sheets_sync_setup_failed", setupErr, { pendingCount: pending.length });
+    for (const member of pending) {
+      await service
+        .from("members")
+        .update({ sheet_sync_attempts: member.sheet_sync_attempts + 1 })
+        .eq("id", member.id);
+    }
+    return {
+      configured: true,
+      processed: pending.length,
+      synced: 0,
+      failed: pending.length,
+    };
+  }
 
   let synced = 0;
   let failed = 0;
