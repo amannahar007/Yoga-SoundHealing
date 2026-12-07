@@ -19,5 +19,12 @@ export function getSupabaseServiceConfig(): { url: string; serviceKey: string } 
   if (!url || !serviceKey) {
     return null;
   }
+
+  if (serviceKey.startsWith("sb_publishable_")) {
+    throw new Error(
+      "SUPABASE_SERVICE_ROLE_KEY is set to a publishable key (sb_publishable_...). Replace it with your Supabase secret key (sb_secret_... or legacy service_role key)."
+    );
+  }
+
   return { url, serviceKey };
 }

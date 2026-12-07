@@ -95,12 +95,43 @@ async function withExponentialBackoff<T>(
   throw lastError;
 }
 
+async function resolveSheetTabName(
+  sheetId: string,
+  preferredTab: string,
+  accessToken: string
+): Promise<string> {
+  const res = await fetch(
+    `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}?fields=sheets.properties.title`,
+    {
+      headers: { Authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+    }
+  );
+  if (!res.ok) {
+    throw new Error(`Sheets metadata check failed: HTTP ${res.status}`);
+  }
+  const data = (await res.json()) as {
+    sheets?: Array<{ properties?: { title?: string } }>;
+  };
+  const titles = (data.sheets ?? [])
+    .map((s) => s.properties?.title?.trim())
+    .filter((t): t is string => Boolean(t));
+
+  if (titles.length === 0) {
+    return preferredTab;
+  }
+  if (titles.includes(preferredTab)) {
+    return preferredTab;
+  }
+  return titles[0];
+}
+
 async function ensureSheetHeader(
   sheetId: string,
   tabName: string,
   accessToken: string
 ): Promise<void> {
-  const range = encodeURIComponent(`${tabName}!A1:F1`);
+  const range = encodeURIComponent(`'${tabName}'!A1:F1`);
   const readRes = await fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${range}`,
     {
@@ -139,7 +170,7 @@ async function findExistingEmailRowMap(
   tabName: string,
   accessToken: string
 ): Promise<Map<string, number>> {
-  const range = encodeURIComponent(`${tabName}!B:B`);
+  const range = encodeURIComponent(`'${tabName}'!B:B`);
   const res = await fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${range}`,
     {
@@ -173,7 +204,7 @@ async function upsertMemberToSheet(
   const existingRow = emailToRow.get(member.email.trim().toLowerCase());
 
   if (existingRow) {
-    const range = encodeURIComponent(`${tabName}!A${existingRow}:F${existingRow}`);
+    const range = encodeURIComponent(`'${tabName}'!A${existingRow}:F${existingRow}`);
     const updateRes = await fetch(
       `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${range}?valueInputOption=RAW`,
       {
@@ -192,7 +223,7 @@ async function upsertMemberToSheet(
     return;
   }
 
-  const appendRange = encodeURIComponent(`${tabName}!A:F`);
+  const appendRange = encodeURIComponent(`'${tabName}'!A:F`);
   const appendRes = await fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${appendRange}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
     {
@@ -242,11 +273,14 @@ export async function syncUnsyncedMembers(limit = 50): Promise<{
   const accessToken = await withExponentialBackoff(() =>
     getAccessToken(config.email, config.privateKey)
   );
+  const resolvedTab = await withExponentialBackoff(() =>
+    resolveSheetTabName(config.sheetId, config.tabName, accessToken)
+  );
   await withExponentialBackoff(() =>
-    ensureSheetHeader(config.sheetId, config.tabName, accessToken)
+    ensureSheetHeader(config.sheetId, resolvedTab, accessToken)
   );
   const emailToRow = await withExponentialBackoff(() =>
-    findExistingEmailRowMap(config.sheetId, config.tabName, accessToken)
+    findExistingEmailRowMap(config.sheetId, resolvedTab, accessToken)
   );
 
   let synced = 0;
@@ -255,7 +289,7 @@ export async function syncUnsyncedMembers(limit = 50): Promise<{
   for (const member of pending) {
     try {
       await withExponentialBackoff(() =>
-        upsertMemberToSheet(member, config.sheetId, config.tabName, accessToken, emailToRow)
+        upsertMemberToSheet(member, config.sheetId, resolvedTab, accessToken, emailToRow)
       );
 
       await service

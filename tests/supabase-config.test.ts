@@ -39,4 +39,10 @@ describe("Supabase environment key resolution", () => {
       serviceKey: "sb_secret_abc",
     });
   });
+
+  it("rejects publishable key passed as SUPABASE_SERVICE_ROLE_KEY", () => {
+    process.env.NEXT_PUBLIC_SUPABASE_URL = "https://example.supabase.co";
+    process.env.SUPABASE_SERVICE_ROLE_KEY = "sb_publishable_wrong";
+    expect(() => getSupabaseServiceConfig()).toThrow(/sb_publishable_/);
+  });
 });
