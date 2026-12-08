@@ -1,0 +1,40 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+
+export function MobileStickyBar() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/join")) {
+    return null;
+  }
+
+  const waHref = buildWhatsAppUrl();
+
+  return (
+    <div
+      role="region"
+      aria-label="Quick actions"
+      className="fixed inset-x-0 bottom-0 z-30 border-t hairline bg-[var(--cream)] px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] md:hidden"
+    >
+      <div className="mx-auto grid max-w-md grid-cols-2 gap-3">
+        <Link href="/join" className="btn-primary w-full py-2.5 text-xs">
+          Join
+        </Link>
+        {waHref ? (
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary w-full gap-1.5 py-2.5 text-xs"
+          >
+            <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
+            <span>WhatsApp</span>
+          </a>
+        ) : null}
+      </div>
+    </div>
+  );
+}

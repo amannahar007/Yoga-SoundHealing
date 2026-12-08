@@ -237,7 +237,38 @@ export const siteContent: SiteContent = {
   },
   packages: [],
   testimonials: [],
-  faq: [],
+  faq: [
+    {
+      question: "What is sound healing?",
+      answer:
+        "Sound healing at Ojaswani Yoga & Soundhealing is a gentle relaxation and listening practice using soothing sound resonance. Participants rest comfortably while focusing on breath, calm, and overall wellbeing. It is a wellness practice and not medical treatment.",
+      requiresClientFacts: false,
+    },
+    {
+      question: "What should I wear and bring to a session?",
+      answer:
+        "Wear comfortable, breathable clothing that allows easy movement. For offline sessions, bring a water bottle; if you prefer your own mat, you are welcome to bring it or check on WhatsApp before your first class.",
+      requiresClientFacts: false,
+    },
+    {
+      question: "How does registration work?",
+      answer:
+        "Choose a class on the website and complete the short registration form on the Join page, or message us directly on WhatsApp. Your enquiry is saved immediately so we can share relevant batch details.",
+      requiresClientFacts: false,
+    },
+    {
+      question: "Can parents register children for Yoga for Kids?",
+      answer:
+        "Yes. On the Join page, choose My child and fill in the parent or guardian details along with the child's name, age, and parental consent.",
+      requiresClientFacts: false,
+    },
+    {
+      question: "How can I reach the studio quickly with questions?",
+      answer:
+        "Tap any Message on WhatsApp button on the site or write to +91 72028 57427 to ask about online or offline classes in Rajkot.",
+      requiresClientFacts: false,
+    },
+  ],
   legal: {
     entityName: "",
     grievanceContactName: "",
@@ -263,4 +294,13 @@ export function resolveClassLabel(
   if (!classId) return "";
   const match = content.classes.find((c) => c.id === classId);
   return match?.title ?? classId;
+}
+
+export function getVisibleFaqs(content: SiteContent = siteContent): FaqItem[] {
+  return content.faq.filter(
+    (item) =>
+      item.question.trim().length > 0 &&
+      item.answer.trim().length > 0 &&
+      !item.requiresClientFacts
+  );
 }

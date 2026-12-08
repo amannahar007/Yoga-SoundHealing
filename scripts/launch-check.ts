@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { siteContent } from "../content/site";
+import { getEnabledClasses, siteContent } from "../content/site";
 
 interface GateCheck {
   name: string;
@@ -29,6 +29,7 @@ const BANNED_HTML_PATTERNS: Array<{ label: string; regex: RegExp }> = [
   { label: "lorem ipsum", regex: /\blorem\b/i },
   { label: "TODO marker", regex: /\bTODO\b/ },
   { label: "placeholder text", regex: /\bplaceholder\b/i },
+  { label: "coming soon text", regex: /\bcoming\s+soon\b/i },
   { label: "em dash", regex: /\u2014/ },
   { label: "en dash", regex: /\u2013/ },
   { label: "spaced dash punctuation", regex: /\s-\s/ },
@@ -61,7 +62,18 @@ async function checkRemoteUrl(baseUrl: string): Promise<GateCheck[]> {
     detail: normalizedBase,
   });
 
-  const routes = ["/", "/about", "/classes", "/contact", "/join", "/privacy", "/terms"];
+  const routes = [
+    "/",
+    "/about",
+    "/classes",
+    ...getEnabledClasses().map((item) => `/classes/${item.id}`),
+    "/pricing",
+    "/faq",
+    "/contact",
+    "/join",
+    "/privacy",
+    "/terms",
+  ];
   for (const route of routes) {
     try {
       const res = await fetch(`${normalizedBase}${route}`, { redirect: "manual" });

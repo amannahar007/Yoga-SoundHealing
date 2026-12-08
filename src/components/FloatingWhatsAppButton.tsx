@@ -21,7 +21,7 @@ export function FloatingWhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Message Ojaswani Yoga & Soundhealing on WhatsApp"
-      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-40 inline-flex items-center gap-2 rounded-[3px] border border-[var(--cream-light)] bg-[var(--green)] px-4 py-2.5 font-ui text-xs uppercase tracking-[0.1em] text-[var(--cream-light)] shadow-sm transition-colors hover:bg-[var(--green-deep)]"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-40 hidden items-center gap-2 rounded-[3px] border border-[var(--cream-light)] bg-[var(--green)] px-4 py-2.5 font-ui text-xs uppercase tracking-[0.1em] text-[var(--cream-light)] shadow-sm transition-colors hover:bg-[var(--green-deep)] md:inline-flex"
     >
       <WhatsAppIcon className="h-4 w-4 shrink-0" />
       <span>WhatsApp</span>

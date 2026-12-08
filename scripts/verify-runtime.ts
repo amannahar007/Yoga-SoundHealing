@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { getEnabledClasses } from "../content/site";
 import { auditHtmlContent } from "./launch-check";
 
 async function waitForHealth(url: string, timeoutMs = 15000): Promise<void> {
@@ -35,6 +36,9 @@ async function main() {
       "/",
       "/about",
       "/classes",
+      ...getEnabledClasses().map((item) => `/classes/${item.id}`),
+      "/pricing",
+      "/faq",
       "/contact",
       "/join",
       "/admin",
@@ -105,6 +109,10 @@ async function main() {
     const notFoundRes = await fetch(`${base}/nonexistent-route-check`);
     console.log(JSON.stringify({ route: "/404", status: notFoundRes.status }));
     if (notFoundRes.status !== 404) failed = true;
+
+    const disabledClassRes = await fetch(`${base}/classes/zumba`);
+    console.log(JSON.stringify({ route: "/classes/zumba disabled", status: disabledClassRes.status }));
+    if (disabledClassRes.status !== 404) failed = true;
 
     const badJoinRes = await fetch(`${base}/api/join`, {
       method: "POST",

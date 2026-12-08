@@ -9,7 +9,7 @@ export function SiteFooter() {
   const whatsappUrl = buildWhatsAppUrl();
 
   return (
-    <footer className="border-t hairline bg-[var(--cream)]">
+    <footer className="border-t hairline bg-[var(--cream)] pb-16 md:pb-0">
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-14">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -91,6 +91,16 @@ export function SiteFooter() {
               <li>
                 <Link href="/classes" className="hover:underline underline-offset-4">
                   Classes
+                </Link>
+              </li>
+              <li>
+                <Link href="/pricing" className="hover:underline underline-offset-4">
+                  Pricing
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="hover:underline underline-offset-4">
+                  FAQ
                 </Link>
               </li>
               <li>

@@ -80,20 +80,35 @@ export default function ClassesPage() {
                     key={item.id}
                     className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream-light)] p-6"
                   >
-                    <div>
-                      <div className="flex items-start justify-between gap-4 border-b hairline pb-4">
-                        <div>
-                          <p className="font-ui text-xs uppercase tracking-[0.15em] text-[var(--green-muted)]">
-                            {item.modes.join(" and ")}
+                      <div>
+                        <div className="flex items-start justify-between gap-4 border-b hairline pb-4">
+                          <div>
+                            <p className="font-ui text-xs uppercase tracking-[0.15em] text-[var(--green-muted)]">
+                              {item.modes.join(" and ")}
+                            </p>
+                            <h3 className="mt-1 text-2xl font-medium">
+                              <Link
+                                href={`/classes/${item.id}`}
+                                className="hover:underline underline-offset-4"
+                              >
+                                {item.title}
+                              </Link>
+                            </h3>
+                          </div>
+                          <p className="text-right font-ui text-xs uppercase tracking-[0.1em] text-[var(--green)]">
+                            {item.priceInr || "Fees shared on WhatsApp"}
                           </p>
-                          <h3 className="mt-1 text-2xl font-medium">{item.title}</h3>
                         </div>
-                        <p className="text-right font-ui text-xs uppercase tracking-[0.1em] text-[var(--green)]">
-                          {item.priceInr || "Fees shared on WhatsApp"}
-                        </p>
-                      </div>
 
-                      <p className="mt-4 text-sm text-[var(--green)]">{item.summary}</p>
+                        <p className="mt-4 text-sm text-[var(--green)]">{item.summary}</p>
+                        <p className="mt-2">
+                          <Link
+                            href={`/classes/${item.id}`}
+                            className="font-ui text-xs uppercase tracking-[0.12em] text-[var(--green)] underline decoration-[var(--accent-rule)] underline-offset-4"
+                          >
+                            View class details
+                          </Link>
+                        </p>
 
                       <dl className="mt-5 space-y-2 text-sm">
                         <div className="flex justify-between gap-4 border-t hairline pt-2">
