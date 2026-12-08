@@ -9,7 +9,14 @@ Populate every remaining empty field in `content/site.ts`:
 - `classes` (`duration`, `priceInr`, `schedule` for all 5 offerings)
 - `legal` (`entityName`, `grievanceContactName`, `effectiveDate`, `retentionPeriod`, optional `cancellationAndRefundPolicy`)
 
-Run `npm run prebuild` to confirm zero missing fields.
+Run `npm run prebuild` to confirm zero missing fields for production.
+
+### Staging / Preview Builds (`ALLOW_PENDING_CONTENT=1`)
+While client copy is still being gathered, set `ALLOW_PENDING_CONTENT=1` in Vercel Preview/Staging environment variables so `prebuild` logs warnings instead of failing preview deployments:
+```powershell
+$env:ALLOW_PENDING_CONTENT="1"; npm run build
+```
+Never set `ALLOW_PENDING_CONTENT=1` in Production; production builds must stay fail-closed.
 
 ## 2. Supabase Setup (Mumbai `ap-south-1`, Paid Plan for Production)
 Create two Supabase projects in the **Mumbai (`ap-south-1`)** region: one **Staging** project and one **Production** project (Pro/paid plan so it never auto-pauses).

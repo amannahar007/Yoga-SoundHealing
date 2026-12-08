@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Join",
   description:
-    "Register for online or offline yoga, sound healing, and Zumba classes at Ojaswani Yoga & Soundhealing in Rajkot.",
+    "Register for online or offline yoga and sound healing classes at Ojaswani Yoga & Soundhealing in Rajkot.",
   alternates: {
     canonical: "/join",
   },

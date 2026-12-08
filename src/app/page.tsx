@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { siteContent } from "@content/site";
+import { getEnabledClasses, siteContent } from "@content/site";
 import { BrandLogo } from "@/components/BrandLogo";
 import { getPublicSiteUrl } from "@/lib/site-config";
 
@@ -10,7 +10,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: `${siteContent.brand.name} | ${siteContent.location.city}`,
   description:
-    "Yoga for women, men and kids, online and offline classes, sound healing and Zumba in Rajkot.",
+    "Yoga for women, men and kids, online and offline classes, and sound healing in Rajkot.",
   alternates: {
     canonical: "/",
   },
@@ -49,6 +49,7 @@ function buildLocalBusinessJsonLd() {
 
 export default function HomePage() {
   const homePhotos = siteContent.media.photos.filter((photo) => photo.section === "home");
+  const enabledClasses = getEnabledClasses();
   const jsonLd = buildLocalBusinessJsonLd();
 
   return (
@@ -69,8 +70,8 @@ export default function HomePage() {
                 {siteContent.brand.taglines[1]}
               </h1>
               <p className="mt-6 max-w-xl text-lg text-[var(--green)]">
-                Yoga for women, men and kids, online and offline classes, sound healing, and Zumba
-                in {siteContent.location.city}.
+                Yoga for women, men and kids, online and offline classes, and sound healing in{" "}
+                {siteContent.location.city}.
               </p>
               <p className="mt-3 text-base text-[var(--green-muted)]">
                 Focused on fitness, relaxation, and wellness. {siteContent.brand.taglines[2]}
@@ -134,7 +135,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {siteContent.classes.map((item) => (
+            {enabledClasses.map((item) => (
               <article
                 key={item.id}
                 className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream)] p-6"

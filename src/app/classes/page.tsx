@@ -1,28 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { siteContent } from "@content/site";
+import { getEnabledClasses, siteContent } from "@content/site";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Classes",
   description:
-    "Online and offline yoga for women, men and kids, sound healing and Zumba in Rajkot.",
+    "Online and offline yoga for women, men and kids, and sound healing in Rajkot.",
   alternates: {
     canonical: "/classes",
   },
 };
 
 export default function ClassesPage() {
+  const enabledClasses = getEnabledClasses();
   const audienceGroups = [
-    { label: "For Women", items: siteContent.classes.filter((c) => c.audience === "Women") },
-    { label: "For Men", items: siteContent.classes.filter((c) => c.audience === "Men") },
-    { label: "For Kids", items: siteContent.classes.filter((c) => c.audience === "Kids") },
+    { label: "For Women", items: enabledClasses.filter((c) => c.audience === "Women") },
+    { label: "For Men", items: enabledClasses.filter((c) => c.audience === "Men") },
+    { label: "For Kids", items: enabledClasses.filter((c) => c.audience === "Kids") },
     {
-      label: "Sound Healing and Zumba",
-      items: siteContent.classes.filter((c) => c.audience === "All Adults"),
+      label: "Sound Healing",
+      items: enabledClasses.filter((c) => c.audience === "All Adults"),
     },
-  ];
+  ].filter((group) => group.items.length > 0);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
@@ -35,7 +36,7 @@ export default function ClassesPage() {
         </h1>
         <p className="mt-4 text-base text-[var(--green-muted)]">
           Sessions are offered online and offline in {siteContent.location.city} across yoga for
-          women, men and kids, sound healing, and Zumba.
+          women, men and kids, and sound healing.
         </p>
       </div>
 

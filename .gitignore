@@ -27,4 +27,5 @@ lighthouse-report*
 next-env.d.ts
 backups/
 *.enc
+.playwright-mcp/
 

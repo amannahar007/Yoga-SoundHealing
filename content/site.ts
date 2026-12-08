@@ -7,6 +7,7 @@ export interface ClassScheduleSlot {
 
 export interface ClassOffering {
   id: string;
+  enabled: boolean;
   title: string;
   audience: "Women" | "Men" | "Kids" | "All Adults";
   category: "Yoga" | "Sound Healing" | "Zumba";
@@ -22,7 +23,30 @@ export interface ClientPhoto {
   alt: string;
   width: number;
   height: number;
-  section: "home" | "about" | "classes";
+  section: "home" | "about" | "classes" | "instructor" | "gallery";
+}
+
+export interface TestimonialItem {
+  name: string;
+  text: string;
+  classId?: string;
+  date?: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+  requiresClientFacts: boolean;
+}
+
+export interface PricingPackage {
+  id: string;
+  title: string;
+  description: string;
+  priceInr: string;
+  validity: string;
+  classIds: string[];
+  paymentUrl?: string;
 }
 
 export interface SiteContent {
@@ -73,6 +97,13 @@ export interface SiteContent {
     bio: string;
   };
   classes: ClassOffering[];
+  offers: {
+    freeTrialEnabled: boolean;
+    freeTrialLabel: string;
+  };
+  packages: PricingPackage[];
+  testimonials: TestimonialItem[];
+  faq: FaqItem[];
   legal: {
     entityName: string;
     grievanceContactName: string;
@@ -83,6 +114,7 @@ export interface SiteContent {
   };
   media: {
     photos: ClientPhoto[];
+    gallery: ClientPhoto[];
   };
 }
 
@@ -114,14 +146,14 @@ export const siteContent: SiteContent = {
   offeringsOverview: {
     audiences: ["Women", "Men", "Kids"] as const,
     modes: ["Online", "Offline"] as const,
-    categories: ["Yoga", "Sound Healing", "Zumba"] as const,
+    categories: ["Yoga", "Sound Healing"] as const,
     focusAreas: ["Fitness", "Relaxation", "Wellness"] as const,
   },
   contact: {
-    phoneDisplay: "",
-    phoneE164: "",
-    whatsappE164: "",
-    email: "",
+    phoneDisplay: "+91 72028 57427",
+    phoneE164: "+917202857427",
+    whatsappE164: "+917202857427",
+    email: "ojaswaniyogasoundhealing@gmail.com",
     addressLine: "",
     locality: "Rajkot",
     postalCode: "",
@@ -134,12 +166,13 @@ export const siteContent: SiteContent = {
   instructor: {
     name: "",
     role: "",
-    qualifications: [] as string[],
+    qualifications: [],
     bio: "",
   },
   classes: [
     {
       id: "yoga-women",
+      enabled: true,
       title: "Yoga for Women",
       audience: "Women",
       category: "Yoga",
@@ -151,6 +184,7 @@ export const siteContent: SiteContent = {
     },
     {
       id: "yoga-men",
+      enabled: true,
       title: "Yoga for Men",
       audience: "Men",
       category: "Yoga",
@@ -162,6 +196,7 @@ export const siteContent: SiteContent = {
     },
     {
       id: "yoga-kids",
+      enabled: true,
       title: "Yoga for Kids",
       audience: "Kids",
       category: "Yoga",
@@ -173,17 +208,19 @@ export const siteContent: SiteContent = {
     },
     {
       id: "sound-healing",
+      enabled: true,
       title: "Sound Healing",
       audience: "All Adults",
       category: "Sound Healing",
       modes: ["Online", "Offline"],
-      summary: "Sound healing sessions focused on relaxation and wellness.",
+      summary: "Sound healing sessions focused on relaxation and calm.",
       duration: "",
       priceInr: "",
       schedule: [],
     },
     {
       id: "zumba",
+      enabled: false, // Disabled until Zumba licence/authorisation is confirmed by the client
       title: "Zumba",
       audience: "All Adults",
       category: "Zumba",
@@ -193,7 +230,14 @@ export const siteContent: SiteContent = {
       priceInr: "",
       schedule: [],
     },
-  ] as ClassOffering[],
+  ],
+  offers: {
+    freeTrialEnabled: false,
+    freeTrialLabel: "",
+  },
+  packages: [],
+  testimonials: [],
+  faq: [],
   legal: {
     entityName: "",
     grievanceContactName: "",
@@ -204,5 +248,10 @@ export const siteContent: SiteContent = {
   },
   media: {
     photos: [],
+    gallery: [],
   },
 };
+
+export function getEnabledClasses(content: SiteContent = siteContent): ClassOffering[] {
+  return content.classes.filter((item) => item.enabled);
+}

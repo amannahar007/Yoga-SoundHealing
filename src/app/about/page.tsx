@@ -8,7 +8,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Ojaswani Yoga & Soundhealing in Rajkot: yoga for women, men and kids, sound healing and Zumba.",
+    "About Ojaswani Yoga & Soundhealing in Rajkot: yoga for women, men and kids, and sound healing.",
   alternates: {
     canonical: "/about",
   },
@@ -81,7 +81,6 @@ export default function AboutPage() {
               <ul className="mt-4 space-y-3 text-sm">
                 <li className="border-b hairline pb-2">Yoga for Women, Men, and Kids</li>
                 <li className="border-b hairline pb-2">Sound Healing</li>
-                <li className="border-b hairline pb-2">Zumba</li>
                 <li className="border-b hairline pb-2">Online and Offline Sessions</li>
                 <li>{location.city}</li>
               </ul>

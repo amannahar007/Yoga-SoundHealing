@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteContent.brand.name}`,
   },
   description:
-    "Yoga for women, men and kids, online and offline classes, sound healing and Zumba in Rajkot.",
+    "Yoga for women, men and kids, online and offline classes, and sound healing in Rajkot.",
   alternates: {
     canonical: "/",
   },
@@ -95,7 +95,7 @@ export const metadata: Metadata = {
     siteName: siteContent.brand.name,
     title: `${siteContent.brand.name} | ${siteContent.location.city}`,
     description:
-      "Yoga for women, men and kids, online and offline classes, sound healing and Zumba in Rajkot.",
+      "Yoga for women, men and kids, online and offline classes, and sound healing in Rajkot.",
     images: [
       {
         url: "/og-image.png",
@@ -109,7 +109,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteContent.brand.name} | ${siteContent.location.city}`,
     description:
-      "Yoga for women, men and kids, online and offline classes, sound healing and Zumba in Rajkot.",
+      "Yoga for women, men and kids, online and offline classes, and sound healing in Rajkot.",
     images: ["/og-image.png"],
   },
   icons: {
