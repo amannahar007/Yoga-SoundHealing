@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getVisibleFaqs, siteContent } from "@content/site";
 import { FaqList } from "@/components/FaqList";
+import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -70,15 +71,14 @@ export default function FaqPage() {
           Join a Class
         </Link>
         {whatsappUrl ? (
-          <a
+          <TrackedWhatsAppLink
             href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            location="faq"
             className="btn-secondary gap-2"
           >
             <WhatsAppIcon className="h-4 w-4" />
             <span>Ask on WhatsApp</span>
-          </a>
+          </TrackedWhatsAppLink>
         ) : null}
       </div>
     </div>

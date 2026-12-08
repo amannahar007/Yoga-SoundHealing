@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getEnabledClasses, siteContent } from "@content/site";
+import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { getPublicSiteUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -218,15 +219,15 @@ export default async function ClassDetailPage({
                 Register for {item.title}
               </Link>
               {whatsappUrl ? (
-                <a
+                <TrackedWhatsAppLink
                   href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  location="class_detail"
+                  classId={item.id}
                   className="btn-secondary w-full gap-2"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>Message on WhatsApp</span>
-                </a>
+                </TrackedWhatsAppLink>
               ) : null}
               {siteContent.offers.freeTrialEnabled && siteContent.offers.freeTrialLabel ? (
                 <Link href={`/join?class=${item.id}`} className="btn-secondary w-full">

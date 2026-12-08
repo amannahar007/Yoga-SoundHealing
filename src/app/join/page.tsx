@@ -11,6 +11,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/join",
   },
+  openGraph: {
+    title: `Join | ${siteContent.brand.name}`,
+    description:
+      "Register for online or offline yoga and sound healing classes at Ojaswani Yoga & Soundhealing in Rajkot.",
+    url: "/join",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
+  },
   robots: {
     index: true,
     follow: true,

@@ -11,6 +11,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/privacy",
   },
+  openGraph: {
+    title: `Privacy Policy | ${siteContent.brand.name}`,
+    description:
+      "Privacy Policy and DPDP Act 2023 notice for Ojaswani Yoga & Soundhealing.",
+    url: "/privacy",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
+  },
 };
 
 export default function PrivacyPage() {
@@ -82,7 +90,12 @@ export default function PrivacyPage() {
             <li>Cloudflare (Cloudflare Turnstile anti-spam verification on the signup form)</li>
             <li>Website hosting provider (delivering static pages, application routes, and security headers)</li>
             <li>Transactional email provider (custom SMTP delivery for email confirmation links)</li>
+            <li>Optional analytics (Google Analytics 4 and Meta Pixel), loaded only after you choose Accept on the website cookie banner</li>
           </ul>
+          <p className="mt-3">
+            Your cookie consent choice is stored locally in your browser storage and can be cleared at
+            any time through browser settings without affecting registration functionality.
+          </p>
         </section>
 
         <section>

@@ -27,6 +27,8 @@ export async function buildMembersWorkbookBuffer(members: MemberRow[]): Promise<
     { header: SHEET_HEADERS[10], key: "parentConsent", width: 24 },
     { header: SHEET_HEADERS[11], key: "consentDate", width: 24 },
     { header: SHEET_HEADERS[12], key: "signupDate", width: 24 },
+    { header: SHEET_HEADERS[13], key: "status", width: 16 },
+    { header: SHEET_HEADERS[14], key: "notes", width: 36 },
   ];
 
   const headerRow = sheet.getRow(1);
@@ -47,6 +49,8 @@ export async function buildMembersWorkbookBuffer(members: MemberRow[]): Promise<
       parentConsent: formatIstTimestamp(member.parent_consent_at),
       consentDate: formatIstTimestamp(member.consent_at),
       signupDate: formatIstTimestamp(member.created_at),
+      status: member.status ?? "New",
+      notes: member.notes ? escapeSpreadsheetCell(member.notes) : "",
     });
   }
 

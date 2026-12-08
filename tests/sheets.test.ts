@@ -27,6 +27,8 @@ const sampleMember: MemberRow = {
   created_at: "2026-12-08T04:30:00.000Z",
   sheet_synced_at: null,
   sheet_sync_attempts: 0,
+  status: "Contacted",
+  notes: "Prefers morning batch",
 };
 
 describe("Google Sheets mapping and ExcelJS export", () => {
@@ -41,6 +43,8 @@ describe("Google Sheets mapping and ExcelJS export", () => {
     expect(row[5]).toBe("Myself");
     expect(row[8]).toBe("yes");
     expect(row[9]).toContain("IST");
+    expect(row[13]).toBe("Contacted");
+    expect(row[14]).toBe("Prefers morning batch");
 
     const childRow = memberToSheetRow({
       ...sampleMember,
@@ -50,12 +54,16 @@ describe("Google Sheets mapping and ExcelJS export", () => {
       child_age: 8,
       parent_consent_at: "2026-12-08T04:30:00.000Z",
       email_verified_at: null,
+      status: undefined,
+      notes: "=formula-notes",
     });
     expect(childRow[5]).toBe("My child");
     expect(childRow[6]).toBe("Aarav Patel");
     expect(childRow[7]).toBe("8");
     expect(childRow[8]).toBe("no");
     expect(childRow[10]).toContain("IST");
+    expect(childRow[13]).toBe("New");
+    expect(childRow[14]).toBe("'=formula-notes");
   });
 
   it("differentiates family members sharing an email using composite sheet keys", () => {
@@ -85,5 +93,7 @@ describe("Google Sheets mapping and ExcelJS export", () => {
     expect(sheet?.getRow(2).getCell(3).value).toBe("+919876543210");
     expect(sheet?.getRow(2).getCell(4).value).toBe("Yoga for Women");
     expect(sheet?.getRow(2).getCell(9).value).toBe("yes");
+    expect(sheet?.getRow(2).getCell(14).value).toBe("Contacted");
+    expect(sheet?.getRow(2).getCell(15).value).toBe("Prefers morning batch");
   });
 });

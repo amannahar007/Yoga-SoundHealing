@@ -7,6 +7,7 @@ import { FaqList } from "@/components/FaqList";
 import { GallerySection } from "@/components/GallerySection";
 import { LotusOrnament } from "@/components/LotusOrnament";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { getPublicSiteUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -56,6 +57,14 @@ function buildLocalBusinessJsonLd() {
   }
   if (contact.email) {
     jsonLd.email = contact.email;
+  }
+  const scheduleEntries = siteContent.classes
+    .filter((item) => item.enabled)
+    .flatMap((item) =>
+      item.schedule.map((slot) => `${slot.days} ${slot.time}`.trim()).filter(Boolean)
+    );
+  if (scheduleEntries.length > 0) {
+    jsonLd.openingHours = Array.from(new Set(scheduleEntries));
   }
 
   return jsonLd;
@@ -122,15 +131,14 @@ export default function HomePage() {
                   View Classes
                 </Link>
                 {generalWhatsApp ? (
-                  <a
+                  <TrackedWhatsAppLink
                     href={generalWhatsApp}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    location="hero"
                     className="btn-secondary gap-2"
                   >
                     <WhatsAppIcon className="h-4 w-4" />
                     <span>WhatsApp</span>
-                  </a>
+                  </TrackedWhatsAppLink>
                 ) : null}
                 {siteContent.offers.freeTrialEnabled && siteContent.offers.freeTrialLabel ? (
                   <Link href="/join" className="btn-secondary">
@@ -294,15 +302,15 @@ export default function HomePage() {
                         Register for {item.title}
                       </Link>
                       {waHref ? (
-                        <a
+                        <TrackedWhatsAppLink
                           href={waHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          location="home_class_card"
+                          classId={item.id}
                           className="btn-secondary flex-1 gap-2"
                         >
                           <WhatsAppIcon className="h-4 w-4" />
                           <span>WhatsApp</span>
-                        </a>
+                        </TrackedWhatsAppLink>
                       ) : null}
                     </div>
                   </div>
@@ -383,7 +391,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="grid items-center gap-8 md:grid-cols-12">
             <div className="md:col-span-8">
-              <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--cream-deep)]">
+              <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--cream)]">
                 {siteContent.brand.name}
               </p>
               <h2 className="mt-3 font-heading text-3xl font-medium text-[var(--cream-light)] sm:text-4xl">
@@ -402,15 +410,14 @@ export default function HomePage() {
                 Register Now
               </Link>
               {generalWhatsApp ? (
-                <a
+                <TrackedWhatsAppLink
                   href={generalWhatsApp}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  location="home_final_cta"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-[3px] border border-[var(--cream-light)] px-6 py-3 font-ui text-sm uppercase tracking-[0.1em] text-[var(--cream-light)] transition-colors hover:bg-[var(--green-deep)] sm:w-auto"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>Message on WhatsApp</span>
-                </a>
+                </TrackedWhatsAppLink>
               ) : null}
             </div>
           </div>

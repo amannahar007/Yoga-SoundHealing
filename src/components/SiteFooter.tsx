@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteContent } from "@content/site";
 import { BrandLogo } from "@/components/BrandLogo";
+import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -39,15 +40,14 @@ export function SiteFooter() {
               )}
               {whatsappUrl && (
                 <li>
-                  <a
+                  <TrackedWhatsAppLink
                     href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    location="footer"
                     className="inline-flex items-center gap-1.5 underline decoration-[var(--accent-rule)] underline-offset-4 hover:text-[var(--green-deep)]"
                   >
                     <WhatsAppIcon className="h-3.5 w-3.5" />
                     <span>Message on WhatsApp</span>
-                  </a>
+                  </TrackedWhatsAppLink>
                 </li>
               )}
               {contact.email && (

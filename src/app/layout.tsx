@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { siteContent } from "@content/site";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { AnalyticsScripts } from "@/components/AnalyticsScripts";
+import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { getGoldCssValue, getPublicSiteUrl } from "@/lib/site-config";
@@ -158,6 +160,8 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <SiteFooter />
         <MobileStickyBar />
         <FloatingWhatsAppButton />
+        <CookieConsentBanner />
+        <AnalyticsScripts />
       </body>
     </html>
   );

@@ -4,7 +4,9 @@ import Link from "next/link";
 import Script from "next/script";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getEnabledClasses } from "@content/site";
+import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { trackEvent } from "@/lib/analytics";
 import {
   PREFERRED_MODES,
   REGISTERING_FOR_OPTIONS,
@@ -69,11 +71,13 @@ export function JoinForm({
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [statusKind, setStatusKind] = useState<"success" | "error" | null>(null);
   const [submittedDetails, setSubmittedDetails] = useState<{
+    classId: string;
     classTitle: string;
     preferredMode: string;
   } | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
+  const hasStartedRef = useRef(false);
   const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
   const widgetIdRef = useRef<string | null>(null);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
@@ -200,7 +204,13 @@ export function JoinForm({
       const selectedOffering = enabledClasses.find(
         (c) => c.id === parsed.data.interestedClass
       );
+      trackEvent("register_submit", {
+        class_id: parsed.data.interestedClass,
+        mode: parsed.data.preferredMode,
+        registering_for: parsed.data.registeringFor,
+      });
       setSubmittedDetails({
+        classId: parsed.data.interestedClass,
         classTitle: selectedOffering?.title ?? parsed.data.interestedClass,
         preferredMode: parsed.data.preferredMode,
       });
@@ -280,15 +290,15 @@ export function JoinForm({
 
           <div className="flex flex-wrap gap-3">
             {successWhatsAppHref ? (
-              <a
+              <TrackedWhatsAppLink
                 href={successWhatsAppHref}
-                target="_blank"
-                rel="noopener noreferrer"
+                location="join_success"
+                classId={submittedDetails?.classId}
                 className="btn-primary gap-2"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 <span>Message on WhatsApp</span>
-              </a>
+              </TrackedWhatsAppLink>
             ) : null}
             <button
               type="button"
@@ -314,7 +324,17 @@ export function JoinForm({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-6">
+      <form
+        onSubmit={handleSubmit}
+        onFocusCapture={() => {
+          if (!hasStartedRef.current) {
+            hasStartedRef.current = true;
+            trackEvent("register_start", { class_id: interestedClass });
+          }
+        }}
+        noValidate
+        className="space-y-6"
+      >
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
             <label

@@ -18,9 +18,11 @@ export const SHEET_HEADERS = [
   "Parent Consent",
   "Consent Date",
   "Signup Date",
+  "Status",
+  "Notes",
 ] as const;
 
-const LAST_COL = "M";
+const LAST_COL = "O";
 
 export function escapeSpreadsheetCell(value: string): string {
   if (/^[=+\-@\t\r]/.test(value)) {
@@ -76,6 +78,8 @@ export function memberToSheetRow(member: MemberRow): string[] {
     formatIstTimestamp(member.parent_consent_at),
     formatIstTimestamp(member.consent_at),
     formatIstTimestamp(member.created_at),
+    member.status ?? "New",
+    member.notes ? escapeSpreadsheetCell(member.notes) : "",
   ];
 }
 

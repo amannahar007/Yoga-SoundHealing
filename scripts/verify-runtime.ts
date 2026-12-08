@@ -148,6 +148,16 @@ async function main() {
       JSON.stringify({ route: "/api/admin/export unauth", status: adminExportUnauth.status })
     );
     if (adminExportUnauth.status !== 403) failed = true;
+
+    const adminPatchUnauth = await fetch(`${base}/api/admin/members/test-id`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ status: "Contacted" }),
+    });
+    console.log(
+      JSON.stringify({ route: "/api/admin/members/test-id unauth", status: adminPatchUnauth.status })
+    );
+    if (adminPatchUnauth.status !== 403) failed = true;
   } finally {
     child.kill();
   }

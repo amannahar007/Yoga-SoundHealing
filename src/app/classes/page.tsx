@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getEnabledClasses, siteContent } from "@content/site";
+import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -12,6 +13,14 @@ export const metadata: Metadata = {
     "Online and offline yoga for women, men and kids, and sound healing in Rajkot.",
   alternates: {
     canonical: "/classes",
+  },
+  openGraph: {
+    title: `Classes | ${siteContent.brand.name}`,
+    description:
+      "Online and offline yoga for women, men and kids, and sound healing in Rajkot.",
+    url: "/classes",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
   },
 };
 
@@ -46,15 +55,14 @@ export default function ClassesPage() {
         </div>
         <div className="flex flex-wrap gap-3">
           {generalWhatsApp ? (
-            <a
+            <TrackedWhatsAppLink
               href={generalWhatsApp}
-              target="_blank"
-              rel="noopener noreferrer"
+              location="classes_header"
               className="btn-secondary gap-2"
             >
               <WhatsAppIcon className="h-4 w-4" />
               <span>Message on WhatsApp</span>
-            </a>
+            </TrackedWhatsAppLink>
           ) : null}
           {siteContent.offers.freeTrialEnabled && siteContent.offers.freeTrialLabel ? (
             <Link href="/join" className="btn-primary">
@@ -151,15 +159,15 @@ export default function ClassesPage() {
                         Register for {item.title}
                       </Link>
                       {classWhatsApp ? (
-                        <a
+                        <TrackedWhatsAppLink
                           href={classWhatsApp}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          location="classes_card"
+                          classId={item.id}
                           className="btn-secondary w-full gap-2"
                         >
                           <WhatsAppIcon className="h-4 w-4" />
                           <span>Message on WhatsApp</span>
-                        </a>
+                        </TrackedWhatsAppLink>
                       ) : null}
                     </div>
                   </article>

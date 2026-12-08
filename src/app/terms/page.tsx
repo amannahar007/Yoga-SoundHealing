@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/terms",
   },
+  openGraph: {
+    title: `Terms of Service | ${siteContent.brand.name}`,
+    description:
+      "Terms of Service, health acknowledgement, and safety notice for Ojaswani Yoga & Soundhealing in Rajkot.",
+    url: "/terms",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
+  },
 };
 
 export default function TermsPage() {

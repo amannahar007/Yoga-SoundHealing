@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -24,15 +25,14 @@ export function MobileStickyBar() {
           Join
         </Link>
         {waHref ? (
-          <a
+          <TrackedWhatsAppLink
             href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
+            location="mobile_bar"
             className="btn-secondary w-full gap-1.5 py-2.5 text-xs"
           >
             <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
             <span>WhatsApp</span>
-          </a>
+          </TrackedWhatsAppLink>
         ) : null}
       </div>
     </div>

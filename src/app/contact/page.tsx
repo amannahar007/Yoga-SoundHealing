@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteContent } from "@content/site";
+import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -12,6 +13,14 @@ export const metadata: Metadata = {
     "Contact Ojaswani Yoga & Soundhealing in Rajkot or connect on Instagram and LinkedIn.",
   alternates: {
     canonical: "/contact",
+  },
+  openGraph: {
+    title: `Contact | ${siteContent.brand.name}`,
+    description:
+      "Contact Ojaswani Yoga & Soundhealing in Rajkot or connect on Instagram and LinkedIn.",
+    url: "/contact",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
   },
 };
 
@@ -82,14 +91,13 @@ export default function ContactPage() {
                   WhatsApp
                 </dt>
                 <dd className="mt-1 text-base">
-                  <a
+                  <TrackedWhatsAppLink
                     href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    location="contact_list"
                     className="underline decoration-[var(--accent-rule)] underline-offset-4"
                   >
                     Message on WhatsApp
-                  </a>
+                  </TrackedWhatsAppLink>
                 </dd>
               </div>
             ) : null}
@@ -153,15 +161,14 @@ export default function ContactPage() {
               Go to Registration
             </Link>
             {whatsappUrl ? (
-              <a
+              <TrackedWhatsAppLink
                 href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                location="contact_card"
                 className="btn-secondary w-full gap-2"
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 <span>Message on WhatsApp</span>
-              </a>
+              </TrackedWhatsAppLink>
             ) : null}
           </div>
         </div>

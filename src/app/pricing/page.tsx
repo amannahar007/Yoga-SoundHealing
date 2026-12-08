@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getEnabledClasses, resolveClassLabel, siteContent } from "@content/site";
+import { PricingViewTracker } from "@/components/PricingViewTracker";
+import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -32,6 +34,7 @@ export default function PricingPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+      <PricingViewTracker />
       <div className="max-w-2xl">
         <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
           Pricing
@@ -87,15 +90,14 @@ export default function PricingPage() {
                     </a>
                   ) : null}
                   {pkgWa ? (
-                    <a
+                    <TrackedWhatsAppLink
                       href={pkgWa}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      location="pricing_package"
                       className="btn-secondary w-full gap-2"
                     >
                       <WhatsAppIcon className="h-4 w-4" />
                       <span>Message on WhatsApp</span>
-                    </a>
+                    </TrackedWhatsAppLink>
                   ) : null}
                 </div>
               </article>
@@ -112,15 +114,14 @@ export default function PricingPage() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {generalWhatsApp ? (
-                <a
+                <TrackedWhatsAppLink
                   href={generalWhatsApp}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  location="pricing_banner"
                   className="btn-primary gap-2"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>Message on WhatsApp</span>
-                </a>
+                </TrackedWhatsAppLink>
               ) : null}
               <Link href="/join" className="btn-secondary">
                 Register for Updates
@@ -151,15 +152,15 @@ export default function PricingPage() {
                     </p>
                   </div>
                   {classWa ? (
-                    <a
+                    <TrackedWhatsAppLink
                       href={classWa}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      location="pricing_class_row"
+                      classId={item.id}
                       className="btn-secondary gap-2 shrink-0"
                     >
                       <WhatsAppIcon className="h-4 w-4" />
                       <span>Ask on WhatsApp</span>
-                    </a>
+                    </TrackedWhatsAppLink>
                   ) : null}
                 </div>
               );

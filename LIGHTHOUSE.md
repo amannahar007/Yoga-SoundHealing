@@ -6,8 +6,8 @@ Executed via `npx tsx scripts/run-lighthouse.ts` against `next start` (`form-fac
 - **Performance**: `100 / 100`
   - First Contentful Paint: `0.8 s`
   - Largest Contentful Paint: `0.8 s`
-  - Speed Index: `0.8 s`
-  - Total Blocking Time: `80 ms`
+  - Speed Index: `1.1 s`
+  - Total Blocking Time: `50 ms`
   - Cumulative Layout Shift: `0.001`
 - **Accessibility**: `100 / 100`
 - **Best Practices**: `100 / 100`
