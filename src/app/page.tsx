@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { getEnabledClasses, siteContent } from "@content/site";
 import { BrandLogo } from "@/components/BrandLogo";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { getPublicSiteUrl } from "@/lib/site-config";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const revalidate = 3600;
 
@@ -83,6 +85,11 @@ export default function HomePage() {
                 <Link href="/classes" className="btn-secondary">
                   View Classes
                 </Link>
+                {siteContent.offers.freeTrialEnabled && siteContent.offers.freeTrialLabel ? (
+                  <Link href="/join" className="btn-secondary">
+                    {siteContent.offers.freeTrialLabel}
+                  </Link>
+                ) : null}
               </div>
             </div>
 
@@ -135,24 +142,51 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {enabledClasses.map((item) => (
-              <article
-                key={item.id}
-                className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream)] p-6"
-              >
-                <div>
-                  <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green-muted)]">
-                    {item.modes.join(" and ")}
-                  </p>
-                  <h3 className="mt-2 text-2xl font-medium">{item.title}</h3>
-                  <p className="mt-3 text-sm text-[var(--green)]">{item.summary}</p>
-                </div>
-                <div className="mt-6 border-t hairline pt-4 text-xs font-ui uppercase tracking-[0.12em] text-[var(--green-muted)]">
-                  <span>{item.audience}</span>
-                  {item.duration ? <span>, {item.duration}</span> : null}
-                </div>
-              </article>
-            ))}
+            {enabledClasses.map((item) => {
+              const waHref = buildWhatsAppUrl({
+                classTitle: item.title,
+                modes: item.modes,
+              });
+              return (
+                <article
+                  key={item.id}
+                  className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream)] p-6"
+                >
+                  <div>
+                    <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green-muted)]">
+                      {item.modes.join(" and ")}
+                    </p>
+                    <h3 className="mt-2 text-2xl font-medium">{item.title}</h3>
+                    <p className="mt-3 text-sm text-[var(--green)]">{item.summary}</p>
+                  </div>
+                  <div className="mt-6 space-y-4 border-t hairline pt-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-ui uppercase tracking-[0.12em] text-[var(--green-muted)]">
+                      <span>
+                        {item.audience}
+                        {item.duration ? `, ${item.duration}` : ""}
+                      </span>
+                      <span>{item.priceInr || "Fees shared on WhatsApp"}</span>
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <Link href={`/join?class=${item.id}`} className="btn-primary w-full">
+                        Register for {item.title}
+                      </Link>
+                      {waHref ? (
+                        <a
+                          href={waHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-secondary w-full gap-2"
+                        >
+                          <WhatsAppIcon className="h-4 w-4" />
+                          <span>Message on WhatsApp</span>
+                        </a>
+                      ) : null}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

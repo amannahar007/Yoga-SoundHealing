@@ -2,8 +2,15 @@
 
 import Link from "next/link";
 import Script from "next/script";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { signupFormSchema } from "@/lib/validation/signup";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { getEnabledClasses } from "@content/site";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import {
+  PREFERRED_MODES,
+  REGISTERING_FOR_OPTIONS,
+  signupFormSchema,
+} from "@/lib/validation/signup";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 declare global {
   interface Window {
@@ -25,24 +32,60 @@ declare global {
 }
 
 interface JoinFormProps {
+  initialClassId?: string;
   initialVerified: boolean;
   initialError: string | null;
 }
 
-export function JoinForm({ initialVerified, initialError }: JoinFormProps) {
+export function JoinForm({
+  initialClassId,
+  initialVerified,
+  initialError,
+}: JoinFormProps) {
+  const enabledClasses = useMemo(() => getEnabledClasses(), []);
+  const defaultClass = useMemo(() => {
+    if (initialClassId && enabledClasses.some((c) => c.id === initialClassId)) {
+      return initialClassId;
+    }
+    return enabledClasses[0]?.id ?? "";
+  }, [enabledClasses, initialClassId]);
+
+  const [interestedClass, setInterestedClass] = useState(defaultClass);
+  const [preferredMode, setPreferredMode] =
+    useState<(typeof PREFERRED_MODES)[number]>("Either");
+  const [registeringFor, setRegisteringFor] = useState<
+    (typeof REGISTERING_FOR_OPTIONS)[number]
+  >(defaultClass === "yoga-kids" ? "My child" : "Myself");
   const [fullName, setFullName] = useState("");
+  const [childName, setChildName] = useState("");
+  const [childAge, setChildAge] = useState("");
+  const [parentConsent, setParentConsent] = useState(false);
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("+91");
+  const [waiverAccepted, setWaiverAccepted] = useState(false);
   const [consent, setConsent] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [statusKind, setStatusKind] = useState<"success" | "error" | null>(null);
+  const [submittedDetails, setSubmittedDetails] = useState<{
+    classTitle: string;
+    preferredMode: string;
+  } | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
   const widgetIdRef = useRef<string | null>(null);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
+
+  useEffect(() => {
+    if (initialClassId && enabledClasses.some((c) => c.id === initialClassId)) {
+      setInterestedClass(initialClassId);
+      if (initialClassId === "yoga-kids") {
+        setRegisteringFor("My child");
+      }
+    }
+  }, [enabledClasses, initialClassId]);
 
   const renderTurnstile = useCallback(() => {
     if (!siteKey || !turnstileContainerRef.current || !window.turnstile) return;
@@ -87,6 +130,13 @@ export function JoinForm({ initialVerified, initialError }: JoinFormProps) {
       fullName,
       email,
       phone,
+      interestedClass,
+      preferredMode,
+      registeringFor,
+      childName,
+      childAge,
+      parentConsent,
+      waiverAccepted,
       consent,
       turnstileToken,
     });
@@ -116,6 +166,13 @@ export function JoinForm({ initialVerified, initialError }: JoinFormProps) {
           fullName: parsed.data.fullName,
           email: parsed.data.email,
           phone: parsed.data.phone,
+          interestedClass: parsed.data.interestedClass,
+          preferredMode: parsed.data.preferredMode,
+          registeringFor: parsed.data.registeringFor,
+          childName: parsed.data.childName ?? "",
+          childAge: parsed.data.childAge ?? undefined,
+          parentConsent: parsed.data.parentConsent,
+          waiverAccepted: true,
           consent: true,
           turnstileToken: parsed.data.turnstileToken,
         }),
@@ -140,14 +197,25 @@ export function JoinForm({ initialVerified, initialError }: JoinFormProps) {
         return;
       }
 
+      const selectedOffering = enabledClasses.find(
+        (c) => c.id === parsed.data.interestedClass
+      );
+      setSubmittedDetails({
+        classTitle: selectedOffering?.title ?? parsed.data.interestedClass,
+        preferredMode: parsed.data.preferredMode,
+      });
       setStatusKind("success");
       setStatusMessage(
         payload.message ??
-          "Thank you. Check your email inbox for a verification link to confirm your registration."
+          "Thank you. Your registration is saved. Message us on WhatsApp for batch timings, or check your email for an optional verification link."
       );
       setFullName("");
+      setChildName("");
+      setChildAge("");
+      setParentConsent(false);
       setEmail("");
       setPhone("+91");
+      setWaiverAccepted(false);
       setConsent(false);
       setTurnstileToken("");
       if (widgetIdRef.current && window.turnstile) {
@@ -160,6 +228,12 @@ export function JoinForm({ initialVerified, initialError }: JoinFormProps) {
       setSubmitting(false);
     }
   }
+
+  const successWhatsAppHref = submittedDetails
+    ? buildWhatsAppUrl({
+        message: `Hi, I just registered for ${submittedDetails.classTitle} (${submittedDetails.preferredMode}) and would like to know batch timings.`,
+      })
+    : buildWhatsAppUrl();
 
   return (
     <div className="space-y-6">
@@ -174,10 +248,10 @@ export function JoinForm({ initialVerified, initialError }: JoinFormProps) {
       {initialVerified && (
         <div
           role="status"
-          className="rounded-[3px] border border-[var(--green)] bg-[var(--cream-light)] p-4 text-sm text-[var(--green)]"
+          className="rounded-[3px] border border-[var(--green)] bg-[var(--cream)] p-4 text-sm text-[var(--green)]"
         >
-          Your email address is verified. Thank you for registering with Ojaswani Yoga &amp;
-          Soundhealing.
+          Your email address is verified. Thank you for confirming your registration with Ojaswani
+          Yoga &amp; Soundhealing.
         </div>
       )}
 
@@ -186,28 +260,159 @@ export function JoinForm({ initialVerified, initialError }: JoinFormProps) {
           role="alert"
           className="rounded-[3px] border border-[var(--green)] bg-[var(--cream-deep)] p-4 text-sm text-[var(--green)]"
         >
-          Verification could not be completed. Please submit the form again to receive a fresh link.
+          Email verification link expired or was invalid. Your class enquiry may already be saved,
+          or you can message us directly on WhatsApp.
         </div>
       )}
 
-      {statusMessage && (
+      {statusKind === "success" && statusMessage ? (
         <div
-          role={statusKind === "error" ? "alert" : "status"}
-          className={`rounded-[3px] border border-[var(--green)] p-4 text-sm text-[var(--green)] ${
-            statusKind === "error" ? "bg-[var(--cream-deep)]" : "bg-[var(--cream-light)]"
-          }`}
+          role="status"
+          className="space-y-5 rounded-[3px] border border-[var(--green)] bg-[var(--cream)] p-6 text-[var(--green)]"
+        >
+          <div>
+            <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green-muted)]">
+              Registration Saved
+            </p>
+            <h2 className="mt-2 text-2xl font-medium">Thank you for registering</h2>
+            <p className="mt-2 text-sm leading-relaxed">{statusMessage}</p>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            {successWhatsAppHref ? (
+              <a
+                href={successWhatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary gap-2"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                <span>Message on WhatsApp</span>
+              </a>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => {
+                setStatusMessage(null);
+                setStatusKind(null);
+                setSubmittedDetails(null);
+              }}
+              className="btn-secondary"
+            >
+              Submit Another Registration
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {statusKind === "error" && statusMessage && (
+        <div
+          role="alert"
+          className="rounded-[3px] border border-[var(--green)] bg-[var(--cream-deep)] p-4 text-sm text-[var(--green)]"
         >
           {statusMessage}
         </div>
       )}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-6">
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="interestedClass"
+              className="block font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)]"
+            >
+              Class of Interest
+            </label>
+            <select
+              id="interestedClass"
+              name="interestedClass"
+              value={interestedClass}
+              onChange={(e) => {
+                const nextClass = e.target.value;
+                setInterestedClass(nextClass);
+                if (nextClass === "yoga-kids") {
+                  setRegisteringFor("My child");
+                }
+              }}
+              className="control-input mt-2"
+              aria-invalid={Boolean(fieldErrors.interestedClass)}
+            >
+              {enabledClasses.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.title}
+                </option>
+              ))}
+            </select>
+            {fieldErrors.interestedClass && (
+              <p className="mt-1.5 text-sm text-[var(--green-deep)]">
+                {fieldErrors.interestedClass}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="preferredMode"
+              className="block font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)]"
+            >
+              Preferred Mode
+            </label>
+            <select
+              id="preferredMode"
+              name="preferredMode"
+              value={preferredMode}
+              onChange={(e) =>
+                setPreferredMode(e.target.value as (typeof PREFERRED_MODES)[number])
+              }
+              className="control-input mt-2"
+              aria-invalid={Boolean(fieldErrors.preferredMode)}
+            >
+              {PREFERRED_MODES.map((mode) => (
+                <option key={mode} value={mode}>
+                  {mode}
+                </option>
+              ))}
+            </select>
+            {fieldErrors.preferredMode && (
+              <p className="mt-1.5 text-sm text-[var(--green-deep)]">
+                {fieldErrors.preferredMode}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <fieldset>
+          <legend className="block font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)]">
+            Registering For
+          </legend>
+          <div className="mt-2 grid grid-cols-2 gap-3">
+            {REGISTERING_FOR_OPTIONS.map((option) => {
+              const selected = registeringFor === option;
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => setRegisteringFor(option)}
+                  aria-pressed={selected}
+                  className={`rounded-[3px] border px-4 py-2.5 font-ui text-xs uppercase tracking-[0.12em] transition-colors ${
+                    selected
+                      ? "border-[var(--green)] bg-[var(--green)] text-[var(--cream-light)]"
+                      : "border-[var(--green-muted)] bg-[var(--cream)] text-[var(--green)] hover:border-[var(--green)]"
+                  }`}
+                >
+                  {option}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+
         <div>
           <label
             htmlFor="fullName"
             className="block font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)]"
           >
-            Full Name
+            {registeringFor === "My child" ? "Parent or Guardian Full Name" : "Full Name"}
           </label>
           <input
             id="fullName"
@@ -228,6 +433,96 @@ export function JoinForm({ initialVerified, initialError }: JoinFormProps) {
             </p>
           )}
         </div>
+
+        {registeringFor === "My child" && (
+          <div className="space-y-5 rounded-[3px] border hairline bg-[var(--cream)] p-5">
+            <p className="font-ui text-xs uppercase tracking-[0.14em] text-[var(--green-muted)]">
+              Child Participant Details
+            </p>
+            <div className="grid gap-5 sm:grid-cols-3">
+              <div className="sm:col-span-2">
+                <label
+                  htmlFor="childName"
+                  className="block font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)]"
+                >
+                  Child&apos;s Full Name
+                </label>
+                <input
+                  id="childName"
+                  name="childName"
+                  type="text"
+                  required
+                  maxLength={100}
+                  value={childName}
+                  onChange={(e) => setChildName(e.target.value)}
+                  className="control-input mt-2"
+                  aria-invalid={Boolean(fieldErrors.childName)}
+                  aria-describedby={fieldErrors.childName ? "childName-error" : undefined}
+                />
+                {fieldErrors.childName && (
+                  <p id="childName-error" className="mt-1.5 text-sm text-[var(--green-deep)]">
+                    {fieldErrors.childName}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="childAge"
+                  className="block font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)]"
+                >
+                  Child&apos;s Age
+                </label>
+                <input
+                  id="childAge"
+                  name="childAge"
+                  type="number"
+                  min={3}
+                  max={17}
+                  required
+                  value={childAge}
+                  onChange={(e) => setChildAge(e.target.value)}
+                  className="control-input mt-2"
+                  aria-invalid={Boolean(fieldErrors.childAge)}
+                  aria-describedby={fieldErrors.childAge ? "childAge-error" : undefined}
+                />
+                {fieldErrors.childAge && (
+                  <p id="childAge-error" className="mt-1.5 text-sm text-[var(--green-deep)]">
+                    {fieldErrors.childAge}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-start gap-3">
+                <input
+                  id="parentConsent"
+                  name="parentConsent"
+                  type="checkbox"
+                  checked={parentConsent}
+                  onChange={(e) => setParentConsent(e.target.checked)}
+                  className="mt-1 h-4 w-4 rounded-[2px] border border-[var(--green)] accent-[var(--green)]"
+                  aria-invalid={Boolean(fieldErrors.parentConsent)}
+                  aria-describedby={fieldErrors.parentConsent ? "parentConsent-error" : undefined}
+                />
+                <label
+                  htmlFor="parentConsent"
+                  className="text-sm leading-relaxed text-[var(--green)]"
+                >
+                  I confirm that I am the parent or lawful guardian of the child named above and give
+                  verifiable parental consent to register them for sessions and store these details
+                  for class communication.
+                </label>
+              </div>
+              {fieldErrors.parentConsent && (
+                <p id="parentConsent-error" className="mt-1.5 text-sm text-[var(--green-deep)]">
+                  {fieldErrors.parentConsent}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
 
         <div>
           <label
@@ -250,7 +545,7 @@ export function JoinForm({ initialVerified, initialError }: JoinFormProps) {
             aria-describedby={fieldErrors.email ? "email-error" : "email-hint"}
           />
           <p id="email-hint" className="mt-1.5 text-xs text-[var(--green-muted)]">
-            A verification link will be sent to this email address.
+            An optional email verification link will be sent here. Your registration is saved right away.
           </p>
           {fieldErrors.email && (
             <p id="email-error" className="mt-1 text-sm text-[var(--green-deep)]">
@@ -288,42 +583,76 @@ export function JoinForm({ initialVerified, initialError }: JoinFormProps) {
           )}
         </div>
 
-        <div>
-          <div className="flex items-start gap-3">
-            <input
-              id="consent"
-              name="consent"
-              type="checkbox"
-              checked={consent}
-              onChange={(e) => setConsent(e.target.checked)}
-              className="mt-1 h-4 w-4 rounded-[2px] border border-[var(--green)] accent-[var(--green)]"
-              aria-invalid={Boolean(fieldErrors.consent)}
-              aria-describedby={fieldErrors.consent ? "consent-error" : undefined}
-            />
-            <label htmlFor="consent" className="text-sm leading-relaxed text-[var(--green)]">
-              I consent to Ojaswani Yoga &amp; Soundhealing collecting and using my name, email, and
-              phone number for class communication in accordance with the{" "}
-              <Link
-                href="/privacy"
-                className="underline decoration-[var(--accent-rule)] underline-offset-4"
+        <div className="space-y-4 border-t hairline pt-5">
+          <div>
+            <div className="flex items-start gap-3">
+              <input
+                id="waiverAccepted"
+                name="waiverAccepted"
+                type="checkbox"
+                checked={waiverAccepted}
+                onChange={(e) => setWaiverAccepted(e.target.checked)}
+                className="mt-1 h-4 w-4 rounded-[2px] border border-[var(--green)] accent-[var(--green)]"
+                aria-invalid={Boolean(fieldErrors.waiverAccepted)}
+                aria-describedby={
+                  fieldErrors.waiverAccepted ? "waiverAccepted-error" : undefined
+                }
+              />
+              <label
+                htmlFor="waiverAccepted"
+                className="text-sm leading-relaxed text-[var(--green)]"
               >
-                Privacy Policy
-              </Link>{" "}
-              and{" "}
-              <Link
-                href="/terms"
-                className="underline decoration-[var(--accent-rule)] underline-offset-4"
-              >
-                Terms of Service
-              </Link>
-              . For children&apos;s classes, registration is submitted by a parent or guardian.
-            </label>
+                Health and safety acknowledgement: I understand that yoga and sound healing are
+                gentle wellness practices and not medical treatment. I confirm I will consult a
+                doctor before joining if pregnant, recovering from injury or surgery, or if I have a
+                medical condition, epilepsy, a pacemaker, or hearing sensitivity before sound
+                healing.
+              </label>
+            </div>
+            {fieldErrors.waiverAccepted && (
+              <p id="waiverAccepted-error" className="mt-1.5 text-sm text-[var(--green-deep)]">
+                {fieldErrors.waiverAccepted}
+              </p>
+            )}
           </div>
-          {fieldErrors.consent && (
-            <p id="consent-error" className="mt-1.5 text-sm text-[var(--green-deep)]">
-              {fieldErrors.consent}
-            </p>
-          )}
+
+          <div>
+            <div className="flex items-start gap-3">
+              <input
+                id="consent"
+                name="consent"
+                type="checkbox"
+                checked={consent}
+                onChange={(e) => setConsent(e.target.checked)}
+                className="mt-1 h-4 w-4 rounded-[2px] border border-[var(--green)] accent-[var(--green)]"
+                aria-invalid={Boolean(fieldErrors.consent)}
+                aria-describedby={fieldErrors.consent ? "consent-error" : undefined}
+              />
+              <label htmlFor="consent" className="text-sm leading-relaxed text-[var(--green)]">
+                I consent to Ojaswani Yoga &amp; Soundhealing collecting and using my submitted
+                details for class communication in accordance with the{" "}
+                <Link
+                  href="/privacy"
+                  className="underline decoration-[var(--accent-rule)] underline-offset-4"
+                >
+                  Privacy Policy
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/terms"
+                  className="underline decoration-[var(--accent-rule)] underline-offset-4"
+                >
+                  Terms of Service
+                </Link>
+                .
+              </label>
+            </div>
+            {fieldErrors.consent && (
+              <p id="consent-error" className="mt-1.5 text-sm text-[var(--green-deep)]">
+                {fieldErrors.consent}
+              </p>
+            )}
+          </div>
         </div>
 
         <div>

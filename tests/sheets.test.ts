@@ -2,6 +2,7 @@ import ExcelJS from "exceljs";
 import { describe, expect, it } from "vitest";
 import { buildMembersWorkbookBuffer } from "../src/lib/sheets/excel-export";
 import {
+  buildMemberSheetKey,
   escapeSpreadsheetCell,
   memberToSheetRow,
   SHEET_HEADERS,
@@ -13,27 +14,54 @@ const sampleMember: MemberRow = {
   full_name: "Asha Patel",
   email: "asha@example.com",
   phone: "+919876543210",
-  consent_at: "2026-12-07T04:30:00.000Z",
-  consent_policy_version: "2026-12-07-v1",
-  email_verified_at: "2026-12-07T04:35:00.000Z",
-  created_at: "2026-12-07T04:30:00.000Z",
+  interested_class: "yoga-women",
+  preferred_mode: "Offline",
+  registering_for: "Myself",
+  child_name: null,
+  child_age: null,
+  waiver_accepted_at: "2026-12-08T04:30:00.000Z",
+  parent_consent_at: null,
+  consent_at: "2026-12-08T04:30:00.000Z",
+  consent_policy_version: "2026-12-08-v2",
+  email_verified_at: "2026-12-08T04:35:00.000Z",
+  created_at: "2026-12-08T04:30:00.000Z",
   sheet_synced_at: null,
   sheet_sync_attempts: 0,
 };
 
 describe("Google Sheets mapping and ExcelJS export", () => {
-  it("formats member rows with exact columns and verified state", () => {
+  it("formats member rows with class, mode, child columns, waiver, and verified state", () => {
     const row = memberToSheetRow(sampleMember);
-    expect(row).toHaveLength(6);
+    expect(row).toHaveLength(SHEET_HEADERS.length);
     expect(row[0]).toBe("Asha Patel");
     expect(row[1]).toBe("asha@example.com");
     expect(row[2]).toBe("+919876543210");
-    expect(row[3]).toBe("yes");
-    expect(row[4]).toContain("IST");
-    expect(row[5]).toContain("IST");
+    expect(row[3]).toBe("Yoga for Women");
+    expect(row[4]).toBe("Offline");
+    expect(row[5]).toBe("Myself");
+    expect(row[8]).toBe("yes");
+    expect(row[9]).toContain("IST");
 
-    const unverifiedRow = memberToSheetRow({ ...sampleMember, email_verified_at: null });
-    expect(unverifiedRow[3]).toBe("no");
+    const childRow = memberToSheetRow({
+      ...sampleMember,
+      interested_class: "yoga-kids",
+      registering_for: "My child",
+      child_name: "Aarav Patel",
+      child_age: 8,
+      parent_consent_at: "2026-12-08T04:30:00.000Z",
+      email_verified_at: null,
+    });
+    expect(childRow[5]).toBe("My child");
+    expect(childRow[6]).toBe("Aarav Patel");
+    expect(childRow[7]).toBe("8");
+    expect(childRow[8]).toBe("no");
+    expect(childRow[10]).toContain("IST");
+  });
+
+  it("differentiates family members sharing an email using composite sheet keys", () => {
+    const parentKey = buildMemberSheetKey("family@example.com", "Priya Shah", null);
+    const childKey = buildMemberSheetKey("family@example.com", "Priya Shah", "Aarav Shah");
+    expect(parentKey).not.toBe(childKey);
   });
 
   it("neutralizes spreadsheet formula prefixes", () => {
@@ -55,6 +83,7 @@ describe("Google Sheets mapping and ExcelJS export", () => {
     expect(sheet?.getRow(1).values).toEqual([undefined, ...SHEET_HEADERS]);
     expect(sheet?.getRow(2).getCell(1).value).toBe("Asha Patel");
     expect(sheet?.getRow(2).getCell(3).value).toBe("+919876543210");
-    expect(sheet?.getRow(2).getCell(4).value).toBe("yes");
+    expect(sheet?.getRow(2).getCell(4).value).toBe("Yoga for Women");
+    expect(sheet?.getRow(2).getCell(9).value).toBe("yes");
   });
 });

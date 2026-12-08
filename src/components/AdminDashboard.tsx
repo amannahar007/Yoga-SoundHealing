@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { resolveClassLabel } from "@content/site";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
 import type { MemberRow } from "@/lib/supabase/types";
 
@@ -169,10 +170,12 @@ export function AdminDashboard({ adminEmail, initialMembers }: AdminDashboardPro
           <thead>
             <tr className="border-b hairline bg-[var(--cream-soft)] font-ui text-xs uppercase tracking-[0.12em] text-[var(--green)]">
               <th className="px-4 py-3">Name</th>
+              <th className="px-4 py-3">Class &amp; Mode</th>
+              <th className="px-4 py-3">Participant</th>
               <th className="px-4 py-3">Email</th>
               <th className="px-4 py-3">Phone</th>
               <th className="px-4 py-3">Verified</th>
-              <th className="px-4 py-3">Consent Date</th>
+              <th className="px-4 py-3">Waiver</th>
               <th className="px-4 py-3">Signup Date</th>
               <th className="px-4 py-3">Sheet Sync</th>
             </tr>
@@ -180,7 +183,7 @@ export function AdminDashboard({ adminEmail, initialMembers }: AdminDashboardPro
           <tbody>
             {filtered.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-[var(--green-muted)]">
+                <td colSpan={9} className="px-4 py-8 text-center text-[var(--green-muted)]">
                   No matching member records found.
                 </td>
               </tr>
@@ -188,10 +191,21 @@ export function AdminDashboard({ adminEmail, initialMembers }: AdminDashboardPro
               filtered.map((member) => (
                 <tr key={member.id} className="border-t hairline">
                   <td className="px-4 py-3 font-medium">{member.full_name}</td>
+                  <td className="px-4 py-3 text-xs">
+                    {resolveClassLabel(member.interested_class) || "General"}
+                    {member.preferred_mode ? ` (${member.preferred_mode})` : ""}
+                  </td>
+                  <td className="px-4 py-3 text-xs">
+                    {member.registering_for === "My child"
+                      ? `Child: ${member.child_name ?? ""} (${member.child_age ?? ""}y)`
+                      : "Self"}
+                  </td>
                   <td className="px-4 py-3">{member.email}</td>
                   <td className="px-4 py-3 font-mono text-xs">{member.phone}</td>
                   <td className="px-4 py-3">{member.email_verified_at ? "yes" : "no"}</td>
-                  <td className="px-4 py-3 text-xs">{formatDateCell(member.consent_at)}</td>
+                  <td className="px-4 py-3 text-xs">
+                    {member.waiver_accepted_at ? "yes" : "no"}
+                  </td>
                   <td className="px-4 py-3 text-xs">{formatDateCell(member.created_at)}</td>
                   <td className="px-4 py-3 text-xs">
                     {member.sheet_synced_at

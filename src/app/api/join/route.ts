@@ -13,7 +13,7 @@ import { signupFormSchema } from "@/lib/validation/signup";
 export const dynamic = "force-dynamic";
 
 const GENERIC_SUCCESS_MESSAGE =
-  "Thank you. Check your email inbox for a verification link to confirm your registration.";
+  "Thank you. Your registration has been received. Message us on WhatsApp for batch timings, or check your email inbox for an optional confirmation link.";
 
 function getClientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -96,13 +96,13 @@ export async function POST(request: Request) {
       );
     }
 
-    const emailLimit = await enforceRateLimit("join-email", parsed.data.email, 3, 900);
+    const emailLimit = await enforceRateLimit("join-email", parsed.data.email, 5, 900);
     if (!emailLimit.allowed) {
       logWarn("signup_email_rate_limited");
       return NextResponse.json(
         {
           ok: false,
-          message: "Too many attempts for this email. Please check your inbox or wait a few minutes.",
+          message: "Too many attempts for this email. Please wait a few minutes or message us on WhatsApp.",
         },
         { status: 429, headers }
       );
@@ -115,16 +115,28 @@ export async function POST(request: Request) {
       full_name: parsed.data.fullName,
       email: parsed.data.email,
       phone: parsed.data.phone,
+      interested_class: parsed.data.interestedClass,
+      preferred_mode: parsed.data.preferredMode,
+      registering_for: parsed.data.registeringFor,
+      child_name: parsed.data.childName,
+      child_age: parsed.data.childAge,
+      waiver_accepted_at: nowIso,
+      parent_consent_at: parsed.data.registeringFor === "My child" ? nowIso : null,
       consent_at: nowIso,
       consent_policy_version: siteContent.legal.policyVersion,
     });
 
     if (insertError) {
       if (insertError.code === "23505") {
-        // Never reveal whether email or phone already exists
+        // Never reveal whether this combination already exists
         logInfo("signup_duplicate_masked");
         return NextResponse.json(
-          { ok: true, message: GENERIC_SUCCESS_MESSAGE },
+          {
+            ok: true,
+            message: GENERIC_SUCCESS_MESSAGE,
+            classId: parsed.data.interestedClass,
+            preferredMode: parsed.data.preferredMode,
+          },
           { status: 200, headers }
         );
       }
@@ -135,6 +147,7 @@ export async function POST(request: Request) {
       );
     }
 
+    // Optional non-blocking email verification magic link
     try {
       const authClient = getAnonAuthClient();
       const siteUrl = getPublicSiteUrl();
@@ -160,10 +173,19 @@ export async function POST(request: Request) {
       }
     });
 
-    logInfo("signup_recorded", { policyVersion: siteContent.legal.policyVersion });
+    logInfo("signup_recorded", {
+      policyVersion: siteContent.legal.policyVersion,
+      interestedClass: parsed.data.interestedClass,
+      registeringFor: parsed.data.registeringFor,
+    });
 
     return NextResponse.json(
-      { ok: true, message: GENERIC_SUCCESS_MESSAGE },
+      {
+        ok: true,
+        message: GENERIC_SUCCESS_MESSAGE,
+        classId: parsed.data.interestedClass,
+        preferredMode: parsed.data.preferredMode,
+      },
       { status: 201, headers }
     );
   } catch (err) {

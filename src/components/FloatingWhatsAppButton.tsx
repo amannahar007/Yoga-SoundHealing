@@ -1,0 +1,30 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+
+export function FloatingWhatsAppButton() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/join")) {
+    return null;
+  }
+
+  const href = buildWhatsAppUrl();
+  if (!href) {
+    return null;
+  }
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Message Ojaswani Yoga & Soundhealing on WhatsApp"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-40 inline-flex items-center gap-2 rounded-[3px] border border-[var(--cream-light)] bg-[var(--green)] px-4 py-2.5 font-ui text-xs uppercase tracking-[0.1em] text-[var(--cream-light)] shadow-sm transition-colors hover:bg-[var(--green-deep)]"
+    >
+      <WhatsAppIcon className="h-4 w-4 shrink-0" />
+      <span>WhatsApp</span>
+    </a>
+  );
+}

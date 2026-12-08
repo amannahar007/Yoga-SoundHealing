@@ -6,7 +6,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Terms of Service and health disclaimer for Ojaswani Yoga & Soundhealing in Rajkot.",
+    "Terms of Service, health acknowledgement, and safety notice for Ojaswani Yoga & Soundhealing in Rajkot.",
   alternates: {
     canonical: "/terms",
   },
@@ -34,29 +34,31 @@ export default function TermsPage() {
           <h2 className="text-2xl font-medium">1. Acceptance of Terms</h2>
           <p className="mt-3">
             By accessing this website or registering for classes offered by {entityDisplay} ({brand.name}),
-            you agree to these Terms of Service.
+            you agree to these Terms of Service and confirm the health and safety acknowledgement on
+            the registration form.
           </p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-medium">2. Class Participation</h2>
+          <h2 className="text-2xl font-medium">2. Class Participation and Children&apos;s Sessions</h2>
           <p className="mt-3">
-            {brand.name} provides online and offline classes in {location.city} covering yoga for
-            women, men and kids, sound healing, and Zumba. Participants are responsible for
-            practicing within their personal physical capacity and following instructor safety
-            guidance during sessions. For children&apos;s sessions, a parent or guardian is
-            responsible for enrollment and supervision where applicable.
+            {brand.name} provides online and offline sessions in {location.city} covering yoga for
+            women, men and kids, and sound healing. Participants practice within their personal
+            physical capacity and follow instructor safety guidance during sessions. When
+            registering a child, a parent or lawful guardian must submit the registration, grant
+            parental consent, and remain responsible for supervision during sessions.
           </p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-medium">3. Health and Medical Disclaimer</h2>
+          <h2 className="text-2xl font-medium">3. Health Disclaimer and Safety Waiver</h2>
           <p className="mt-3">
-            Yoga, Zumba, and sound healing sessions are wellness, fitness, and relaxation
-            activities. They are not medical treatment, therapy, or diagnosis, and they do not
-            replace professional medical advice. You should consult a qualified doctor before
-            starting any class, particularly if you have an injury, chronic condition, cardiovascular
-            concern, or are pregnant.
+            Yoga and sound healing are gentle wellness, fitness, and relaxation practices. They are
+            not medical treatment, therapy, or diagnosis, and they do not replace professional medical
+            advice. Before participating, you must consult a qualified doctor if you are pregnant,
+            recovering from recent injury or surgery, or have any medical condition. Before sound
+            healing sessions, consult a qualified doctor if you have epilepsy, a pacemaker or
+            implanted electronic medical device, or hearing sensitivity.
           </p>
         </section>
 

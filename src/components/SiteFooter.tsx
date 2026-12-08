@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { siteContent } from "@content/site";
 import { BrandLogo } from "@/components/BrandLogo";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export function SiteFooter() {
   const { contact, brand, location } = siteContent;
+  const whatsappUrl = buildWhatsAppUrl();
 
   return (
     <footer className="border-t hairline bg-[var(--cream)]">
@@ -31,6 +34,19 @@ export function SiteFooter() {
                     className="underline decoration-[var(--accent-rule)] underline-offset-4 hover:text-[var(--green-deep)]"
                   >
                     {contact.phoneDisplay}
+                  </a>
+                </li>
+              )}
+              {whatsappUrl && (
+                <li>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 underline decoration-[var(--accent-rule)] underline-offset-4 hover:text-[var(--green-deep)]"
+                  >
+                    <WhatsAppIcon className="h-3.5 w-3.5" />
+                    <span>Message on WhatsApp</span>
                   </a>
                 </li>
               )}

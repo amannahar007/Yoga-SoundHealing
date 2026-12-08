@@ -24,6 +24,7 @@ Create two Supabase projects in the **Mumbai (`ap-south-1`)** region: one **Stag
 In each project's SQL Editor, run the migrations in order:
 1. `supabase/migrations/0001_init_members.sql`
 2. `supabase/migrations/0002_rate_limits.sql`
+3. `supabase/migrations/0003_lead_details_and_waiver.sql`
 
 Add the studio owner's email(s) to the allowlist table:
 ```sql

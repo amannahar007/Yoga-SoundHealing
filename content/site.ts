@@ -242,7 +242,7 @@ export const siteContent: SiteContent = {
     entityName: "",
     grievanceContactName: "",
     effectiveDate: "",
-    policyVersion: "2026-12-07-v1",
+    policyVersion: "2026-12-08-v2",
     retentionPeriod: "",
     cancellationAndRefundPolicy: "",
   },
@@ -254,4 +254,13 @@ export const siteContent: SiteContent = {
 
 export function getEnabledClasses(content: SiteContent = siteContent): ClassOffering[] {
   return content.classes.filter((item) => item.enabled);
+}
+
+export function resolveClassLabel(
+  classId: string | null | undefined,
+  content: SiteContent = siteContent
+): string {
+  if (!classId) return "";
+  const match = content.classes.find((c) => c.id === classId);
+  return match?.title ?? classId;
 }

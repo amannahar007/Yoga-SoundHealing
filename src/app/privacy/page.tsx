@@ -45,14 +45,17 @@ export default function PrivacyPage() {
           <h2 className="text-2xl font-medium">2. Personal Data Collected</h2>
           <p className="mt-3">When you submit the registration form on the Join page, we collect:</p>
           <ul className="mt-3 list-disc space-y-1.5 pl-5">
-            <li>Full name</li>
+            <li>Full name (or parent or guardian full name when registering a child)</li>
             <li>Email address</li>
             <li>Phone or WhatsApp number (stored in international E.164 format)</li>
-            <li>Consent timestamp, policy version identifier, email verification timestamp, and signup timestamp</li>
+            <li>Class of interest, preferred mode (Online, Offline, or Either), and whether registering for yourself or a child</li>
+            <li>If registering a child: the child&apos;s name, age, and verifiable parental consent timestamp</li>
+            <li>Health and safety acknowledgement timestamp, privacy/terms consent timestamp, policy version identifier, optional email verification timestamp, and signup timestamp</li>
           </ul>
           <p className="mt-3">
-            Registration is intended for adults aged 18 years and above. For children&apos;s yoga
-            classes, registration must be completed by a parent or lawful guardian.
+            Registration for adults is intended for individuals aged 18 years and above. For
+            children&apos;s classes, registration must be submitted by a parent or lawful guardian
+            who affirms verifiable parental consent before submitting the child&apos;s name and age.
           </p>
         </section>
 
@@ -60,9 +63,10 @@ export default function PrivacyPage() {
           <h2 className="text-2xl font-medium">3. Purpose and Consent</h2>
           <p className="mt-3">
             Your personal data is collected solely with your explicit, affirmative consent for class
-            communication, sharing schedules and joining details for online and offline sessions,
-            and verifying your email address. Each consent record stores the timestamp and policy
-            version ({legal.policyVersion}).
+            communication, sharing schedules, fees, and joining details for online and offline
+            sessions, recording safety acknowledgements, and optionally verifying your email
+            address. Each submission records explicit consent and health acknowledgement timestamps
+            alongside policy version ({legal.policyVersion}).
           </p>
         </section>
 
@@ -73,11 +77,11 @@ export default function PrivacyPage() {
             to operate the service:
           </p>
           <ul className="mt-3 list-disc space-y-1.5 pl-5">
-            <li>Supabase (PostgreSQL database hosted in the Mumbai region and email link authentication)</li>
+            <li>Supabase (PostgreSQL database hosted in the Mumbai region and optional email link confirmation)</li>
             <li>Google (Google Sheets API via service account for internal studio member records)</li>
             <li>Cloudflare (Cloudflare Turnstile anti-spam verification on the signup form)</li>
             <li>Website hosting provider (delivering static pages, application routes, and security headers)</li>
-            <li>Transactional email provider (custom SMTP delivery for email verification links)</li>
+            <li>Transactional email provider (custom SMTP delivery for email confirmation links)</li>
           </ul>
         </section>
 
@@ -99,8 +103,9 @@ export default function PrivacyPage() {
           <h2 className="text-2xl font-medium">6. Your Rights and Deletion Requests</h2>
           <p className="mt-3">
             Under the DPDP Act 2023, you have the right to access information about your personal
-            data, request correction or completion of inaccurate data, withdraw consent, and request
-            erasure of your personal data from both our PostgreSQL database and synced Google Sheet.
+            data (or your child&apos;s data where you submitted parental consent), request correction
+            or completion of inaccurate data, withdraw consent, and request erasure of personal data
+            from both our PostgreSQL database and synced Google Sheet.
           </p>
           <p className="mt-3">
             To submit a data access, correction, withdrawal, or deletion request

@@ -1,4 +1,5 @@
 import { JWT } from "google-auth-library";
+import { resolveClassLabel } from "@content/site";
 import { logError, logInfo } from "@/lib/logger";
 import { getSupabaseServiceClient } from "@/lib/supabase/service";
 import type { MemberRow } from "@/lib/supabase/types";
@@ -7,10 +8,19 @@ export const SHEET_HEADERS = [
   "Name",
   "Email",
   "Phone",
+  "Class",
+  "Mode",
+  "Registering For",
+  "Child Name",
+  "Child Age",
   "Verified",
+  "Waiver Accepted",
+  "Parent Consent",
   "Consent Date",
   "Signup Date",
 ] as const;
+
+const LAST_COL = "M";
 
 export function escapeSpreadsheetCell(value: string): string {
   if (/^[=+\-@\t\r]/.test(value)) {
@@ -19,7 +29,7 @@ export function escapeSpreadsheetCell(value: string): string {
   return value;
 }
 
-export function formatIstTimestamp(iso: string | null): string {
+export function formatIstTimestamp(iso: string | null | undefined): string {
   if (!iso) return "";
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
@@ -38,12 +48,32 @@ export function formatIstTimestamp(iso: string | null): string {
   return `${get("year")}-${get("month")}-${get("day")} ${get("hour")}:${get("minute")}:${get("second")} IST`;
 }
 
+export { resolveClassLabel };
+
+export function buildMemberSheetKey(
+  email: string,
+  fullName: string,
+  childName?: string | null
+): string {
+  const normEmail = email.trim().toLowerCase();
+  const normName = fullName.replace(/^'/, "").trim().toLowerCase();
+  const normChild = (childName ?? "").replace(/^'/, "").trim().toLowerCase();
+  return `${normEmail}|${normName}|${normChild}`;
+}
+
 export function memberToSheetRow(member: MemberRow): string[] {
   return [
     escapeSpreadsheetCell(member.full_name),
     escapeSpreadsheetCell(member.email),
     member.phone,
+    escapeSpreadsheetCell(resolveClassLabel(member.interested_class)),
+    member.preferred_mode ?? "",
+    member.registering_for ?? "Myself",
+    member.child_name ? escapeSpreadsheetCell(member.child_name) : "",
+    member.child_age != null ? String(member.child_age) : "",
     member.email_verified_at ? "yes" : "no",
+    formatIstTimestamp(member.waiver_accepted_at),
+    formatIstTimestamp(member.parent_consent_at),
     formatIstTimestamp(member.consent_at),
     formatIstTimestamp(member.created_at),
   ];
@@ -142,7 +172,7 @@ async function ensureSheetHeader(
   tabName: string,
   accessToken: string
 ): Promise<void> {
-  const range = encodeURIComponent(`'${tabName}'!A1:F1`);
+  const range = encodeURIComponent(`'${tabName}'!A1:${LAST_COL}1`);
   const readRes = await fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${range}`,
     {
@@ -157,7 +187,10 @@ async function ensureSheetHeader(
   }
   const data = (await readRes.json()) as { values?: string[][] };
   const firstRow = data.values?.[0] ?? [];
-  if (firstRow.length >= 6 && firstRow[0] === SHEET_HEADERS[0]) {
+  const matchesAllHeaders =
+    firstRow.length >= SHEET_HEADERS.length &&
+    SHEET_HEADERS.every((header, index) => firstRow[index] === header);
+  if (matchesAllHeaders) {
     return;
   }
 
@@ -180,12 +213,12 @@ async function ensureSheetHeader(
   }
 }
 
-async function findExistingEmailRowMap(
+async function findExistingRowMap(
   sheetId: string,
   tabName: string,
   accessToken: string
 ): Promise<Map<string, number>> {
-  const range = encodeURIComponent(`'${tabName}'!B:B`);
+  const range = encodeURIComponent(`'${tabName}'!A:G`);
   const res = await fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${range}`,
     {
@@ -195,16 +228,19 @@ async function findExistingEmailRowMap(
   );
   if (!res.ok) {
     throw new Error(
-      `Sheets email lookup failed: HTTP ${res.status} ${await readErrorSummary(res)}`
+      `Sheets row lookup failed: HTTP ${res.status} ${await readErrorSummary(res)}`
     );
   }
   const data = (await res.json()) as { values?: string[][] };
   const map = new Map<string, number>();
   const rows = data.values ?? [];
   for (let i = 1; i < rows.length; i++) {
-    const cell = rows[i]?.[0]?.trim().toLowerCase();
-    if (cell) {
-      map.set(cell, i + 1); // 1-based sheet row number
+    const row = rows[i] ?? [];
+    const name = row[0] ?? "";
+    const email = row[1] ?? "";
+    const childName = row[6] ?? "";
+    if (email.trim()) {
+      map.set(buildMemberSheetKey(email, name, childName), i + 1);
     }
   }
   return map;
@@ -215,13 +251,14 @@ async function upsertMemberToSheet(
   sheetId: string,
   tabName: string,
   accessToken: string,
-  emailToRow: Map<string, number>
+  rowMap: Map<string, number>
 ): Promise<void> {
   const rowValues = memberToSheetRow(member);
-  const existingRow = emailToRow.get(member.email.trim().toLowerCase());
+  const key = buildMemberSheetKey(member.email, member.full_name, member.child_name);
+  const existingRow = rowMap.get(key);
 
   if (existingRow) {
-    const range = encodeURIComponent(`'${tabName}'!A${existingRow}:F${existingRow}`);
+    const range = encodeURIComponent(`'${tabName}'!A${existingRow}:${LAST_COL}${existingRow}`);
     const updateRes = await fetch(
       `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${range}?valueInputOption=RAW`,
       {
@@ -242,7 +279,7 @@ async function upsertMemberToSheet(
     return;
   }
 
-  const appendRange = encodeURIComponent(`'${tabName}'!A:F`);
+  const appendRange = encodeURIComponent(`'${tabName}'!A:${LAST_COL}`);
   const appendRes = await fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${appendRange}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
     {
@@ -293,7 +330,7 @@ export async function syncUnsyncedMembers(limit = 50): Promise<{
 
   let accessToken: string;
   let resolvedTab: string;
-  let emailToRow: Map<string, number>;
+  let rowMap: Map<string, number>;
 
   try {
     accessToken = await withExponentialBackoff(() =>
@@ -305,8 +342,8 @@ export async function syncUnsyncedMembers(limit = 50): Promise<{
     await withExponentialBackoff(() =>
       ensureSheetHeader(config.sheetId, resolvedTab, accessToken)
     );
-    emailToRow = await withExponentialBackoff(() =>
-      findExistingEmailRowMap(config.sheetId, resolvedTab, accessToken)
+    rowMap = await withExponentialBackoff(() =>
+      findExistingRowMap(config.sheetId, resolvedTab, accessToken)
     );
   } catch (setupErr) {
     logError("sheets_sync_setup_failed", setupErr, { pendingCount: pending.length });
@@ -330,7 +367,7 @@ export async function syncUnsyncedMembers(limit = 50): Promise<{
   for (const member of pending) {
     try {
       await withExponentialBackoff(() =>
-        upsertMemberToSheet(member, config.sheetId, resolvedTab, accessToken, emailToRow)
+        upsertMemberToSheet(member, config.sheetId, resolvedTab, accessToken, rowMap)
       );
 
       await service

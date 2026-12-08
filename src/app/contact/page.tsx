@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteContent } from "@content/site";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const revalidate = 3600;
 
@@ -15,9 +17,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const { brand, contact, location } = siteContent;
-  const whatsappUrl = contact.whatsappE164
-    ? `https://wa.me/${contact.whatsappE164.replace(/^\+/, "")}`
-    : "";
+  const whatsappUrl = buildWhatsAppUrl();
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20">
@@ -145,13 +145,24 @@ export default function ContactPage() {
             </ul>
           </div>
 
-          <div className="mt-8 border-t hairline pt-6">
+          <div className="mt-8 space-y-3 border-t hairline pt-6">
             <p className="text-sm text-[var(--green-muted)]">
-              Ready to register for classes?
+              Ready to register or ask about batch timings?
             </p>
-            <Link href="/join" className="btn-primary mt-4 w-full">
+            <Link href="/join" className="btn-primary w-full">
               Go to Registration
             </Link>
+            {whatsappUrl ? (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary w-full gap-2"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                <span>Message on WhatsApp</span>
+              </a>
+            ) : null}
           </div>
         </div>
       </div>
