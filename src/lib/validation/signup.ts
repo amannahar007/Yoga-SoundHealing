@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { getEnabledClasses } from "@content/site";
+import { isValidJoinTarget } from "@content/site";
 
 export const INDIAN_MOBILE_REGEX = /^\+91[6-9][0-9]{9}$/;
 export const E164_REGEX = /^\+[1-9][0-9]{7,14}$/;
@@ -53,7 +53,7 @@ export const signupFormSchema = z
       .trim()
       .min(1, "Please select a class of interest.")
       .refine(
-        (val) => getEnabledClasses().some((c) => c.id === val),
+        (val) => isValidJoinTarget(val),
         "Please select a valid available class."
       ),
     preferredMode: z.enum(PREFERRED_MODES, {

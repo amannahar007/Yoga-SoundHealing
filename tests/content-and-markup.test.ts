@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { getEnabledClasses, siteContent } from "../content/site";
+import { getEnabledClasses, getEnabledServices, shopProducts, siteContent } from "../content/site";
 import { GallerySection } from "../src/components/GallerySection";
 import { TestimonialsSection } from "../src/components/TestimonialsSection";
 import { auditHtmlContent } from "../scripts/launch-check";
@@ -32,6 +32,7 @@ describe("Brand copy and HTML hygiene rules", () => {
     );
     expect(auditHtmlContent("<p>Calm session 🧘</p>")).toContain("emoji codepoint");
     expect(auditHtmlContent("<p>Yoga for women, men and kids in Rajkot.</p>")).toEqual([]);
+    expect(auditHtmlContent("<p>Sound Healing TTC ₹24,000 (Save ₹11,000)</p>")).toEqual([]);
   });
 
   it("contains zero banned dashes, emoji, placeholder copy, or wellness clichés in src/ and content/", () => {
@@ -52,6 +53,7 @@ describe("Brand copy and HTML hygiene rules", () => {
       /\bholistic experience\b/i,
       /\bmade with\b/i,
       /\bpowered by\b/i,
+      /\brecorded workshops\b/i,
       /\b(cures?|treats|heals|diagnos(?:e|es|ing)|reduces?\s+(?:anxiety|pain|stress|depression|disease|illness))\b/i,
     ];
 
@@ -63,10 +65,23 @@ describe("Brand copy and HTML hygiene rules", () => {
     }
   });
 
-  it("excludes disabled classes and hides empty client-supplied sections", () => {
+  it("excludes disabled classes/services and hides empty client-supplied sections", () => {
     const enabledIds = getEnabledClasses().map((item) => item.id);
     expect(enabledIds).not.toContain("zumba");
     expect(enabledIds).toEqual(["yoga-women", "yoga-men", "yoga-kids", "sound-healing"]);
+
+    const enabledServiceSlugs = getEnabledServices().map((item) => item.slug);
+    expect(enabledServiceSlugs).not.toContain("zumba-classes");
+    expect(enabledServiceSlugs).toContain("dance-fitness");
+
+    expect(
+      shopProducts.some((p) => p.name.toLowerCase().includes("recorded workshop"))
+    ).toBe(false);
+
+    expect(siteContent.founder.qualifications).toEqual([
+      "200-Hour Yoga Teacher Training, Rishikesh, India",
+      "Sound Healing training, Naad Sanjeevani",
+    ]);
 
     expect(siteContent.testimonials).toEqual([]);
     expect(siteContent.packages).toEqual([]);

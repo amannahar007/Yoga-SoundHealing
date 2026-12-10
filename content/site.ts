@@ -1,3 +1,26 @@
+export * from "./founder";
+export * from "./services";
+export * from "./courses";
+export * from "./shop";
+
+import { courseItems, getCourseBySlug } from "./courses";
+import { founderContent, type FounderContent } from "./founder";
+import {
+  getServiceBySlug,
+  resolveServiceOrLegacy,
+  serviceCategories,
+  serviceItems,
+  type ServiceCategory,
+  type ServiceItem,
+} from "./services";
+import {
+  getShopProduct,
+  shopCategories,
+  shopProducts,
+  type ShopCategory,
+  type ShopProduct,
+} from "./shop";
+
 export interface ClassScheduleSlot {
   days: string;
   time: string;
@@ -49,6 +72,22 @@ export interface PricingPackage {
   paymentUrl?: string;
 }
 
+export interface ShippingConfig {
+  configured: boolean;
+  flatFeeInr: number | null;
+  freeAboveInr: number | null;
+  serviceablePinCodes: string[];
+  processingDaysText: string;
+  deliveryWindowText: string;
+  returnWindowDays: number | null;
+}
+
+export interface GstConfig {
+  configured: boolean;
+  gstin: string;
+  stateName: string;
+}
+
 export interface SiteContent {
   brand: {
     name: string;
@@ -96,6 +135,12 @@ export interface SiteContent {
     qualifications: string[];
     bio: string;
   };
+  founder: FounderContent;
+  serviceCategories: readonly ServiceCategory[];
+  services: readonly ServiceItem[];
+  courses: typeof courseItems;
+  shopCategories: readonly ShopCategory[];
+  shopProducts: readonly ShopProduct[];
   classes: ClassOffering[];
   offers: {
     freeTrialEnabled: boolean;
@@ -104,6 +149,8 @@ export interface SiteContent {
   packages: PricingPackage[];
   testimonials: TestimonialItem[];
   faq: FaqItem[];
+  shipping: ShippingConfig;
+  gst: GstConfig;
   legal: {
     entityName: string;
     grievanceContactName: string;
@@ -160,15 +207,21 @@ export const siteContent: SiteContent = {
     googleMapsUrl: "",
   },
   about: {
-    story: "",
-    approach: "",
+    story: founderContent.storyParagraphs.join(" "),
+    approach: founderContent.philosophyParagraphs.join(" "),
   },
   instructor: {
-    name: "",
-    role: "",
-    qualifications: [],
-    bio: "",
+    name: founderContent.name,
+    role: founderContent.role,
+    qualifications: [...founderContent.qualifications],
+    bio: founderContent.introductionParagraphs.join(" "),
   },
+  founder: founderContent,
+  serviceCategories,
+  services: serviceItems,
+  courses: courseItems,
+  shopCategories,
+  shopProducts,
   classes: [
     {
       id: "yoga-women",
@@ -241,7 +294,13 @@ export const siteContent: SiteContent = {
     {
       question: "What is sound healing?",
       answer:
-        "Sound healing at Ojaswani Yoga & Soundhealing is a gentle relaxation and listening practice using soothing sound resonance. Participants rest comfortably while focusing on breath, calm, and overall wellbeing. It is a wellness practice and not medical treatment.",
+        "Sound healing at Ojaswani Yoga & Soundhealing is a gentle relaxation and listening practice using soothing Tibetan singing bowls and acoustic instruments. Participants rest comfortably while focusing on breath, calm, and overall wellbeing. It is a wellness practice and not medical treatment.",
+      requiresClientFacts: false,
+    },
+    {
+      question: "What happens in a group sound bath?",
+      answer:
+        "During a group sound bath, participants sit or lie down comfortably on mats while resonant sound waves play slowly around the space. No movement experience is needed, making it approachable for first-time visitors.",
       requiresClientFacts: false,
     },
     {
@@ -251,9 +310,9 @@ export const siteContent: SiteContent = {
       requiresClientFacts: false,
     },
     {
-      question: "How does registration work?",
+      question: "How does registration or booking work?",
       answer:
-        "Choose a class on the website and complete the short registration form on the Join page, or message us directly on WhatsApp. Your enquiry is saved immediately so we can share relevant batch details.",
+        "Choose a service, course, or batch on the website and submit the short enquiry or registration form, or message us directly on WhatsApp. If you sign in with your account, your details pre-fill automatically.",
       requiresClientFacts: false,
     },
     {
@@ -265,20 +324,44 @@ export const siteContent: SiteContent = {
     {
       question: "How can I reach the studio quickly with questions?",
       answer:
-        "Tap any Message on WhatsApp button on the site or write to +91 72028 57427 to ask about online or offline classes in Rajkot.",
+        "Tap any Message on WhatsApp button on the site or write to +91 72028 57427 to ask about online or offline sessions in Rajkot.",
       requiresClientFacts: false,
     },
   ],
+  shipping: {
+    configured: false,
+    flatFeeInr: null,
+    freeAboveInr: null,
+    serviceablePinCodes: [],
+    processingDaysText: "",
+    deliveryWindowText: "",
+    returnWindowDays: null,
+  },
+  gst: {
+    configured: false,
+    gstin: "",
+    stateName: "Gujarat",
+  },
   legal: {
     entityName: "",
     grievanceContactName: "",
     effectiveDate: "",
-    policyVersion: "2026-12-08-v2",
+    policyVersion: "2026-12-10-v3",
     retentionPeriod: "",
     cancellationAndRefundPolicy: "",
   },
   media: {
-    photos: [],
+    photos: founderContent.photo
+      ? [
+          {
+            src: founderContent.photo.src,
+            alt: founderContent.photo.alt,
+            width: founderContent.photo.width,
+            height: founderContent.photo.height,
+            section: "instructor",
+          },
+        ]
+      : [],
     gallery: [],
   },
 };
@@ -287,13 +370,51 @@ export function getEnabledClasses(content: SiteContent = siteContent): ClassOffe
   return content.classes.filter((item) => item.enabled);
 }
 
+export function isValidJoinTarget(classId: string): boolean {
+  if (siteContent.classes.some((c) => c.enabled && c.id === classId)) {
+    return true;
+  }
+  return Boolean(resolveServiceOrLegacy(classId));
+}
+
+export function getJoinClassOptions(): Array<{ id: string; title: string }> {
+  const seen = new Set<string>();
+  const out: Array<{ id: string; title: string }> = [];
+
+  for (const legacy of siteContent.classes) {
+    if (legacy.enabled && !seen.has(legacy.id)) {
+      seen.add(legacy.id);
+      out.push({ id: legacy.id, title: legacy.title });
+    }
+  }
+  for (const svc of siteContent.services) {
+    if (!svc.enabled) continue;
+    const mapsToAlreadyIncludedLegacy = svc.legacyClassIds?.some((lid) => seen.has(lid));
+    if (mapsToAlreadyIncludedLegacy) continue;
+    if (!seen.has(svc.slug)) {
+      seen.add(svc.slug);
+      out.push({ id: svc.slug, title: svc.title });
+    }
+  }
+  return out;
+}
+
 export function resolveClassLabel(
   classId: string | null | undefined,
   content: SiteContent = siteContent
 ): string {
   if (!classId) return "";
-  const match = content.classes.find((c) => c.id === classId);
-  return match?.title ?? classId;
+  const legacyMatch = content.classes.find((c) => c.id === classId);
+  if (legacyMatch) return legacyMatch.title;
+  const serviceMatch = content.services.find(
+    (s) => s.slug === classId || s.legacyClassIds?.includes(classId)
+  );
+  if (serviceMatch) return serviceMatch.title;
+  const courseMatch = content.courses.find((c) => c.slug === classId);
+  if (courseMatch) return courseMatch.title;
+  const shopMatch = content.shopProducts.find((p) => p.id === classId || p.slug === classId);
+  if (shopMatch) return shopMatch.name;
+  return classId;
 }
 
 export function getVisibleFaqs(content: SiteContent = siteContent): FaqItem[] {
@@ -304,3 +425,49 @@ export function getVisibleFaqs(content: SiteContent = siteContent): FaqItem[] {
       !item.requiresClientFacts
   );
 }
+
+export interface PurchasableCatalogItem {
+  targetType: "course" | "product";
+  targetId: string;
+  title: string;
+  priceInr: number;
+  kind: "course" | "digital" | "physical";
+  buyEnabled: boolean;
+  digitalStoragePath?: string;
+}
+
+export function resolvePurchasableCatalogItem(
+  targetType: string,
+  targetId: string
+): PurchasableCatalogItem | null {
+  if (targetType === "course") {
+    const course = getCourseBySlug(targetId);
+    if (!course || typeof course.priceInr !== "number") return null;
+    return {
+      targetType: "course",
+      targetId: course.slug,
+      title: course.title,
+      priceInr: course.priceInr,
+      kind: "course",
+      buyEnabled: course.buyEnabled,
+    };
+  }
+  if (targetType === "product") {
+    const product = shopProducts.find(
+      (p) => p.enabled && (p.id === targetId || p.slug === targetId)
+    );
+    if (!product || typeof product.priceInr !== "number") return null;
+    return {
+      targetType: "product",
+      targetId: product.id,
+      title: product.name,
+      priceInr: product.priceInr,
+      kind: product.kind,
+      buyEnabled: product.buyEnabled,
+      digitalStoragePath: product.digitalStoragePath,
+    };
+  }
+  return null;
+}
+
+export { getCourseBySlug, getServiceBySlug, getShopProduct };
