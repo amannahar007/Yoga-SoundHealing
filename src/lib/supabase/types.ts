@@ -4,6 +4,8 @@ export type EnquiryMode = "Online" | "Offline" | "Home";
 export type EnquiryStatus = "new" | "contacted" | "enrolled" | "attended" | "not_interested";
 export type OrderStatus = "pending" | "paid" | "failed" | "refunded" | "cancelled";
 export type PaymentRecordStatus = "captured" | "authorized" | "failed" | "refunded";
+export type ReviewTargetType = "product" | "course" | "service";
+export type ReviewStatus = "pending" | "approved" | "rejected";
 
 export interface ProfileRow {
   id: string;
@@ -111,5 +113,18 @@ export interface PaymentRow {
   method: string;
   raw_payload: Record<string, unknown>;
   verified_at: string;
+  created_at: string;
+}
+
+export interface ReviewRow {
+  id: string;
+  user_id: string;
+  author_name: string;
+  target_type: ReviewTargetType;
+  target_id: string;
+  rating: number;
+  body: string;
+  status: ReviewStatus;
+  verified: boolean;
   created_at: string;
 }

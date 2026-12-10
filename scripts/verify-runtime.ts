@@ -264,6 +264,16 @@ async function main() {
       JSON.stringify({ route: "/api/account/downloads guard", status: downloadUnauth.status })
     );
     if (downloadUnauth.status !== 401) failed = true;
+
+    const reviewPostUnauth = await fetch(`${base}/api/reviews`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ targetType: "course", targetId: "self-healing-course", rating: 5, body: "Great calm sessions" }),
+    });
+    console.log(
+      JSON.stringify({ route: "/api/reviews POST unauth", status: reviewPostUnauth.status })
+    );
+    if (reviewPostUnauth.status !== 401) failed = true;
   } finally {
     child.kill();
   }

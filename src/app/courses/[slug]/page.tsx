@@ -9,10 +9,13 @@ import {
 } from "@content/site";
 import { BuyNowButton } from "@/components/BuyNowButton";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { ApprovedReviewsBlock } from "@/components/TargetReviewsSection";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
+import { VerifiedReviewPrompt } from "@/components/VerifiedReviewPrompt";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { calculateSavingsInr, formatInr } from "@/lib/format";
 import { getPublicSiteUrl } from "@/lib/site-config";
+import { getApprovedReviewsSummary } from "@/lib/supabase/reviews";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const revalidate = 3600;
@@ -65,6 +68,7 @@ export default async function CourseDetailPage({
   const courseWa = buildWhatsAppUrl({
     message: `Hi, I would like to know the next batch dates and enrolment details for ${course.title}.`,
   });
+  const reviewsSummary = await getApprovedReviewsSummary("course", course.slug);
   const siteUrl = getPublicSiteUrl();
 
   const breadcrumbJsonLd = {
@@ -101,6 +105,13 @@ export default async function CourseDetailPage({
       priceCurrency: "INR",
       availability: "https://schema.org/InStock",
       url: `${siteUrl}/courses/${course.slug}`,
+    };
+  }
+  if (reviewsSummary.count > 0) {
+    courseJsonLd.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: reviewsSummary.averageRating,
+      reviewCount: reviewsSummary.count,
     };
   }
 
@@ -249,6 +260,9 @@ export default async function CourseDetailPage({
           </div>
         </aside>
       </div>
+
+      <ApprovedReviewsBlock title="Participant Reviews" summary={reviewsSummary} />
+      <VerifiedReviewPrompt targetType="course" targetId={course.slug} targetTitle={course.title} />
 
       <section id="enquire" className="mt-14 border-t hairline pt-12">
         <EnquiryForm

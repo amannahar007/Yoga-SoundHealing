@@ -8,10 +8,13 @@ import {
   siteContent,
 } from "@content/site";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { ApprovedReviewsBlock } from "@/components/TargetReviewsSection";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
+import { VerifiedReviewPrompt } from "@/components/VerifiedReviewPrompt";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { formatInr } from "@/lib/format";
 import { getPublicSiteUrl } from "@/lib/site-config";
+import { getApprovedReviewsSummary } from "@/lib/supabase/reviews";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const revalidate = 3600;
@@ -67,6 +70,7 @@ export default async function ServiceDetailPage({
   const whatsappUrl = buildWhatsAppUrl({
     message: `Hi, I would like to book or ask about ${item.title} (${item.modes.join("/")}).`,
   });
+  const reviewsSummary = await getApprovedReviewsSummary("service", item.slug);
   const siteUrl = getPublicSiteUrl();
 
   const breadcrumbJsonLd = {
@@ -96,6 +100,28 @@ export default async function ServiceDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      {reviewsSummary.count > 0 ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Service",
+              name: item.title,
+              provider: {
+                "@type": "Organization",
+                name: siteContent.brand.name,
+                url: siteUrl,
+              },
+              aggregateRating: {
+                "@type": "AggregateRating",
+                ratingValue: reviewsSummary.averageRating,
+                reviewCount: reviewsSummary.count,
+              },
+            }),
+          }}
+        />
+      ) : null}
 
       <nav
         aria-label="Breadcrumb"
@@ -216,6 +242,9 @@ export default async function ServiceDetailPage({
           </div>
         </aside>
       </div>
+
+      <ApprovedReviewsBlock title="Session Reviews" summary={reviewsSummary} />
+      <VerifiedReviewPrompt targetType="service" targetId={item.slug} targetTitle={item.title} />
 
       <section id="enquire" className="mt-14 border-t hairline pt-12">
         <EnquiryForm

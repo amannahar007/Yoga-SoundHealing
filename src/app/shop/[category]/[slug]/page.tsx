@@ -12,10 +12,13 @@ import {
 import { BuyNowButton } from "@/components/BuyNowButton";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { ApprovedReviewsBlock } from "@/components/TargetReviewsSection";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
+import { VerifiedReviewPrompt } from "@/components/VerifiedReviewPrompt";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { calculateSavingsInr, formatInr } from "@/lib/format";
 import { getPublicSiteUrl } from "@/lib/site-config";
+import { getApprovedReviewsSummary } from "@/lib/supabase/reviews";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const revalidate = 3600;
@@ -87,6 +90,7 @@ export default async function ShopProductPage({
   const waHref = buildWhatsAppUrl({
     message: `Hi, I would like to enquire about ${product.name} (${cat.title}).`,
   });
+  const reviewsSummary = await getApprovedReviewsSummary("product", product.id);
   const siteUrl = getPublicSiteUrl();
 
   const breadcrumbJsonLd = {
@@ -128,6 +132,15 @@ export default async function ShopProductPage({
               : "https://schema.org/PreOrder",
             url: `${siteUrl}/shop/${cat.id}/${product.slug}`,
           },
+          ...(reviewsSummary.count > 0
+            ? {
+                aggregateRating: {
+                  "@type": "AggregateRating",
+                  ratingValue: reviewsSummary.averageRating,
+                  reviewCount: reviewsSummary.count,
+                },
+              }
+            : {}),
         }
       : null;
 
@@ -283,6 +296,9 @@ export default async function ShopProductPage({
           </div>
         </div>
       </div>
+
+      <ApprovedReviewsBlock title="Product Reviews" summary={reviewsSummary} />
+      <VerifiedReviewPrompt targetType="product" targetId={product.id} targetTitle={product.name} />
 
       {/* Product enquiry section */}
       <section id="enquire" className="mt-14 border-t hairline pt-12">
