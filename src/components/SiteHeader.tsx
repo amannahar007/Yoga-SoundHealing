@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useAuth } from "@/components/AuthProvider";
 import { BrandLogo } from "@/components/BrandLogo";
 
 const navLinks = [
@@ -16,7 +17,27 @@ const navLinks = [
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { user, profile, isAdmin, loading: authLoading, signOut } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const accountMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    function handleOutsideClick(event: MouseEvent) {
+      if (
+        accountMenuRef.current &&
+        !accountMenuRef.current.contains(event.target as Node)
+      ) {
+        setAccountOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
+
+  const displayLabel = profile?.full_name
+    ? profile.full_name.split(/\s+/)[0]
+    : user?.email?.split("@")[0] ?? "Account";
 
   return (
     <header className="border-b hairline bg-[var(--cream)]">
@@ -29,7 +50,7 @@ export function SiteHeader() {
           <BrandLogo variant="header" priority />
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:gap-7 md:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-4 lg:gap-6 md:flex">
           {navLinks.map((item) => {
             const active =
               item.href === "/"
@@ -49,6 +70,84 @@ export function SiteHeader() {
               </Link>
             );
           })}
+
+          {!authLoading && user ? (
+            <div className="relative" ref={accountMenuRef}>
+              <button
+                type="button"
+                aria-expanded={accountOpen}
+                aria-haspopup="menu"
+                onClick={() => setAccountOpen((prev) => !prev)}
+                className="font-ui text-sm uppercase tracking-[0.12em] text-[var(--green)] hover:underline underline-offset-4"
+              >
+                {displayLabel}
+              </button>
+              {accountOpen ? (
+                <div
+                  role="menu"
+                  className="absolute right-0 z-50 mt-2 w-48 rounded-[3px] border hairline bg-[var(--cream-light)] p-2 shadow-sm"
+                >
+                  <Link
+                    href="/account"
+                    role="menuitem"
+                    onClick={() => setAccountOpen(false)}
+                    className="block rounded-[3px] px-3 py-2 text-sm text-[var(--green)] hover:bg-[var(--cream)]"
+                  >
+                    My account
+                  </Link>
+                  <Link
+                    href="/account/orders"
+                    role="menuitem"
+                    onClick={() => setAccountOpen(false)}
+                    className="block rounded-[3px] px-3 py-2 text-sm text-[var(--green)] hover:bg-[var(--cream)]"
+                  >
+                    Orders
+                  </Link>
+                  <Link
+                    href="/account/downloads"
+                    role="menuitem"
+                    onClick={() => setAccountOpen(false)}
+                    className="block rounded-[3px] px-3 py-2 text-sm text-[var(--green)] hover:bg-[var(--cream)]"
+                  >
+                    Downloads
+                  </Link>
+                  {isAdmin ? (
+                    <Link
+                      href="/admin"
+                      role="menuitem"
+                      onClick={() => setAccountOpen(false)}
+                      className="block rounded-[3px] px-3 py-2 text-sm text-[var(--green)] hover:bg-[var(--cream)]"
+                    >
+                      Admin CRM
+                    </Link>
+                  ) : null}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setAccountOpen(false);
+                      void signOut();
+                    }}
+                    className="mt-1 block w-full border-t hairline px-3 py-2 text-left text-sm text-[var(--green)] hover:bg-[var(--cream)]"
+                  >
+                    Log out
+                  </button>
+                </div>
+              ) : null}
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              className={`font-ui text-sm uppercase tracking-[0.12em] transition-colors ${
+                pathname === "/login"
+                  ? "border-b border-[var(--green)] pb-0.5 text-[var(--green)]"
+                  : "text-[var(--green-muted)] hover:text-[var(--green)]"
+              }`}
+            >
+              Log in
+            </Link>
+          )}
+
           <Link href="/join" className="btn-primary">
             Join
           </Link>
@@ -97,6 +196,52 @@ export function SiteHeader() {
                 </li>
               );
             })}
+
+            {!authLoading && user ? (
+              <>
+                <li className="border-t hairline pt-2">
+                  <Link
+                    href="/account"
+                    onClick={() => setMenuOpen(false)}
+                    className="block py-2 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green)]"
+                  >
+                    My account
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/account/orders"
+                    onClick={() => setMenuOpen(false)}
+                    className="block py-2 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green-muted)]"
+                  >
+                    Orders
+                  </Link>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      void signOut();
+                    }}
+                    className="block py-2 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green-muted)]"
+                  >
+                    Log out
+                  </button>
+                </li>
+              </>
+            ) : (
+              <li className="border-t hairline pt-2">
+                <Link
+                  href="/login"
+                  onClick={() => setMenuOpen(false)}
+                  className="block py-2 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green)]"
+                >
+                  Log in
+                </Link>
+              </li>
+            )}
+
             <li className="pt-2">
               <Link
                 href="/join"

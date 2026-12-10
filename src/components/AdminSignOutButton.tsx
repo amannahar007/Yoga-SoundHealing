@@ -1,17 +1,13 @@
 "use client";
 
-import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { useAuth } from "@/components/AuthProvider";
 
 export function AdminSignOutButton() {
-  async function handleSignOut() {
-    const supabase = getSupabaseBrowserClient();
-    await supabase.auth.signOut();
-    window.location.reload();
-  }
+  const { signOut } = useAuth();
 
   return (
-    <button type="button" onClick={handleSignOut} className="btn-secondary">
-      Sign Out
+    <button type="button" onClick={() => void signOut()} className="btn-secondary">
+      Log out
     </button>
   );
 }

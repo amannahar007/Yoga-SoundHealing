@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { AdminDashboard } from "@/components/AdminDashboard";
-import { AdminSignInForm } from "@/components/AdminSignInForm";
 import { AdminSignOutButton } from "@/components/AdminSignOutButton";
 import { isAllowlistedAdmin } from "@/lib/security/admin-auth";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
@@ -44,20 +44,7 @@ export default async function AdminPage() {
   }
 
   if (!userEmail) {
-    return (
-      <div className="mx-auto max-w-md px-4 py-16 sm:px-6">
-        <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
-          Private Access
-        </p>
-        <h1 className="mt-3 text-4xl font-medium">Admin Sign In</h1>
-        <p className="mt-3 text-sm text-[var(--green-muted)]">
-          Sign in with an allowlisted owner email address.
-        </p>
-        <div className="mt-8 rounded-[3px] border hairline bg-[var(--cream-light)] p-6">
-          <AdminSignInForm />
-        </div>
-      </div>
-    );
+    redirect("/login?next=/admin");
   }
 
   const allowed = await isAllowlistedAdmin(userEmail);

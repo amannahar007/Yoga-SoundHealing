@@ -5,6 +5,7 @@ import { siteContent } from "@content/site";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
+import { AuthProvider } from "@/components/AuthProvider";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
@@ -147,21 +148,23 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       }
     >
       <body className="flex min-h-screen flex-col bg-[var(--cream)] text-[var(--green)]">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[3px] focus:bg-[var(--green)] focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--cream-light)]"
-        >
-          Skip to main content
-        </a>
-        <SiteHeader />
-        <main id="main-content" className="page-enter flex-1">
-          {children}
-        </main>
-        <SiteFooter />
-        <MobileStickyBar />
-        <FloatingWhatsAppButton />
-        <CookieConsentBanner />
-        <AnalyticsScripts />
+        <AuthProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[3px] focus:bg-[var(--green)] focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--cream-light)]"
+          >
+            Skip to main content
+          </a>
+          <SiteHeader />
+          <main id="main-content" className="page-enter flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+          <MobileStickyBar />
+          <FloatingWhatsAppButton />
+          <CookieConsentBanner />
+          <AnalyticsScripts />
+        </AuthProvider>
       </body>
     </html>
   );

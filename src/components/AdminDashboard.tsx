@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { getEnabledClasses, resolveClassLabel } from "@content/site";
+import { useAuth } from "@/components/AuthProvider";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
 import type { LeadStatus, MemberRow } from "@/lib/supabase/types";
@@ -34,6 +35,7 @@ function formatDateCell(iso: string | null): string {
 }
 
 export function AdminDashboard({ adminEmail, initialMembers }: AdminDashboardProps) {
+  const { signOut } = useAuth();
   const [members, setMembers] = useState<MemberRow[]>(initialMembers);
   const [search, setSearch] = useState("");
   const [classFilter, setClassFilter] = useState("");
@@ -191,9 +193,7 @@ export function AdminDashboard({ adminEmail, initialMembers }: AdminDashboardPro
   }
 
   async function handleSignOut() {
-    const supabase = getSupabaseBrowserClient();
-    await supabase.auth.signOut();
-    window.location.reload();
+    await signOut();
   }
 
   return (

@@ -1,27 +1,25 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { after, NextResponse } from "next/server";
 import { logError, logInfo } from "@/lib/logger";
+import { sanitizeNextPath } from "@/lib/security/redirect";
 import { syncUnsyncedMembers } from "@/lib/sheets/sync";
 import { getPublicSiteUrl } from "@/lib/site-config";
+import { syncUserProfileAndMemberLink } from "@/lib/supabase/profile";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { getSupabaseServiceClient } from "@/lib/supabase/service";
 
 export const dynamic = "force-dynamic";
-
-function sanitizeNextPath(raw: string | null): string {
-  if (!raw) return "/join?verified=1";
-  if (raw.startsWith("/") && !raw.startsWith("//")) {
-    return raw;
-  }
-  return "/join?verified=1";
-}
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const tokenHash = url.searchParams.get("token_hash");
   const type = url.searchParams.get("type") as EmailOtpType | null;
-  const nextPath = sanitizeNextPath(url.searchParams.get("next"));
+  const rawNext = url.searchParams.get("next");
+  const nextPath = sanitizeNextPath(rawNext, "/account");
+  const errorRedirectPath = nextPath.startsWith("/join")
+    ? "/join?error=verification"
+    : "/login?error=verification";
   const siteUrl = getPublicSiteUrl();
 
   const headers = { "Cache-Control": "no-store, private, max-age=0" };
@@ -33,21 +31,28 @@ export async function GET(request: Request) {
       const { error } = await supabase.auth.exchangeCodeForSession(code);
       if (error) {
         logError("auth_callback_code_exchange_failed", error);
-        return NextResponse.redirect(`${siteUrl}/join?error=verification`, { headers });
+        return NextResponse.redirect(`${siteUrl}${errorRedirectPath}`, { headers });
       }
     } else if (tokenHash && type) {
       const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
       if (error) {
         logError("auth_callback_otp_verify_failed", error);
-        return NextResponse.redirect(`${siteUrl}/join?error=verification`, { headers });
+        return NextResponse.redirect(`${siteUrl}${errorRedirectPath}`, { headers });
       }
     } else {
-      return NextResponse.redirect(`${siteUrl}/join?error=missing_token`, { headers });
+      return NextResponse.redirect(
+        `${siteUrl}${nextPath.startsWith("/join") ? "/join?error=missing_token" : "/login?error=missing_token"}`,
+        { headers }
+      );
     }
 
     const {
       data: { user },
     } = await supabase.auth.getUser();
+
+    if (user) {
+      await syncUserProfileAndMemberLink(user);
+    }
 
     if (user?.email) {
       const service = getSupabaseServiceClient();
@@ -78,6 +83,6 @@ export async function GET(request: Request) {
     return NextResponse.redirect(`${siteUrl}${nextPath}`, { headers });
   } catch (err) {
     logError("auth_callback_unhandled", err);
-    return NextResponse.redirect(`${siteUrl}/join?error=verification`, { headers });
+    return NextResponse.redirect(`${siteUrl}${errorRedirectPath}`, { headers });
   }
 }

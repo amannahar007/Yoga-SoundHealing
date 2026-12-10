@@ -41,7 +41,8 @@ async function main() {
       "/faq",
       "/contact",
       "/join",
-      "/admin",
+      "/login",
+      "/signup",
       "/privacy",
       "/terms",
       "/sitemap.xml",
@@ -100,8 +101,30 @@ async function main() {
         }
       }
 
-      if ((route === "/join" || route === "/admin") && (!cc || !cc.includes("no-store"))) {
+      if (
+        (route === "/join" || route === "/login" || route === "/signup") &&
+        (!cc || !cc.includes("no-store"))
+      ) {
         console.error(`Expected no-store Cache-Control on ${route}, got: ${cc}`);
+        failed = true;
+      }
+    }
+
+    for (const protectedPath of ["/account", "/account/orders", "/account/downloads", "/checkout", "/admin"]) {
+      const protectedRes = await fetch(`${base}${protectedPath}`, { redirect: "manual" });
+      const loc = protectedRes.headers.get("location") ?? "";
+      console.log(
+        JSON.stringify({
+          route: `${protectedPath} unauth`,
+          status: protectedRes.status,
+          location: loc,
+        })
+      );
+      if (
+        (protectedRes.status !== 307 && protectedRes.status !== 302) ||
+        !loc.includes("/login?next=")
+      ) {
+        console.error(`Expected login redirect on ${protectedPath}, got ${protectedRes.status} -> ${loc}`);
         failed = true;
       }
     }

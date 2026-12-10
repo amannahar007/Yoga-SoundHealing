@@ -7,6 +7,7 @@ import { verifyTurnstileToken } from "@/lib/security/turnstile";
 import { syncUnsyncedMembers } from "@/lib/sheets/sync";
 import { getPublicSiteUrl } from "@/lib/site-config";
 import { getSupabasePublicConfig } from "@/lib/supabase/config";
+import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { getSupabaseServiceClient } from "@/lib/supabase/service";
 import { signupFormSchema } from "@/lib/validation/signup";
 
@@ -108,10 +109,22 @@ export async function POST(request: Request) {
       );
     }
 
+    let authenticatedUserId: string | null = null;
+    try {
+      const serverClient = await getSupabaseServerClient();
+      const {
+        data: { user },
+      } = await serverClient.auth.getUser();
+      authenticatedUserId = user?.id ?? null;
+    } catch {
+      authenticatedUserId = null;
+    }
+
     const service = getSupabaseServiceClient();
     const nowIso = new Date().toISOString();
 
     const { error: insertError } = await service.from("members").insert({
+      user_id: authenticatedUserId,
       full_name: parsed.data.fullName,
       email: parsed.data.email,
       phone: parsed.data.phone,

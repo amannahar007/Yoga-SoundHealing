@@ -3,7 +3,8 @@
 import Link from "next/link";
 import Script from "next/script";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { getEnabledClasses } from "@content/site";
+import { getJoinClassOptions } from "@content/site";
+import { useAuth } from "@/components/AuthProvider";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { trackEvent } from "@/lib/analytics";
@@ -44,7 +45,8 @@ export function JoinForm({
   initialVerified,
   initialError,
 }: JoinFormProps) {
-  const enabledClasses = useMemo(() => getEnabledClasses(), []);
+  const { user, profile } = useAuth();
+  const enabledClasses = useMemo(() => getJoinClassOptions(), []);
   const defaultClass = useMemo(() => {
     if (initialClassId && enabledClasses.some((c) => c.id === initialClassId)) {
       return initialClassId;
@@ -57,7 +59,7 @@ export function JoinForm({
     useState<(typeof PREFERRED_MODES)[number]>("Either");
   const [registeringFor, setRegisteringFor] = useState<
     (typeof REGISTERING_FOR_OPTIONS)[number]
-  >(defaultClass === "yoga-kids" ? "My child" : "Myself");
+  >(defaultClass === "yoga-kids" || defaultClass === "kids-yoga" ? "My child" : "Myself");
   const [fullName, setFullName] = useState("");
   const [childName, setChildName] = useState("");
   const [childAge, setChildAge] = useState("");
@@ -82,10 +84,29 @@ export function JoinForm({
   const widgetIdRef = useRef<string | null>(null);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
 
+  const hasPrefilledRef = useRef(false);
+
+  useEffect(() => {
+    if (hasPrefilledRef.current) return;
+    if (!user && !profile) return;
+    hasPrefilledRef.current = true;
+    if (!fullName && profile?.full_name) {
+      setFullName(profile.full_name);
+    }
+    const knownEmail = profile?.email ?? user?.email;
+    if (!email && knownEmail) {
+      setEmail(knownEmail);
+    }
+    const knownPhone = profile?.phone ?? user?.phone;
+    if ((phone === "+91" || !phone) && knownPhone) {
+      setPhone(knownPhone);
+    }
+  }, [email, fullName, phone, profile, user]);
+
   useEffect(() => {
     if (initialClassId && enabledClasses.some((c) => c.id === initialClassId)) {
       setInterestedClass(initialClassId);
-      if (initialClassId === "yoga-kids") {
+      if (initialClassId === "yoga-kids" || initialClassId === "kids-yoga") {
         setRegisteringFor("My child");
       }
     }
@@ -350,7 +371,7 @@ export function JoinForm({
               onChange={(e) => {
                 const nextClass = e.target.value;
                 setInterestedClass(nextClass);
-                if (nextClass === "yoga-kids") {
+                if (nextClass === "yoga-kids" || nextClass === "kids-yoga") {
                   setRegisteringFor("My child");
                 }
               }}

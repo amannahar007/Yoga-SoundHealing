@@ -26,6 +26,32 @@ In each project's SQL Editor, run the migrations in order:
 2. `supabase/migrations/0002_rate_limits.sql`
 3. `supabase/migrations/0003_lead_details_and_waiver.sql`
 4. `supabase/migrations/0004_admin_crm_status_notes.sql`
+5. `supabase/migrations/0005_auth_profiles_and_member_link.sql`
+
+### Persistent Auth & OTP Settings in Supabase Dashboard
+Keep users logged in cleanly across hours and browser restarts:
+1. **Authentication -> Sessions:**
+   - Keep **Time-box user sessions** **OFF**.
+   - Keep **Inactivity timeout** **OFF**.
+   - Keep **Single session per user** **OFF**.
+   - Keep default JWT expiry (`3600` seconds) because `src/middleware.ts` refreshes rotating refresh tokens automatically into `400`-day cookies (`maxAge: 34560000`).
+2. **Authentication -> Email Templates:**
+   - Include `{{ .Token }}` inside both **Magic Link** and **Confirm signup** email templates alongside `{{ .ConfirmationURL }}` so users can sign in with a 6-digit OTP code or by clicking the email link.
+3. **Authentication -> URL Configuration:**
+   - Set **Site URL** to `https://your-canonical-domain`.
+   - Add production, Vercel Preview, and `http://localhost:3000/auth/callback` (plus `http://localhost:3000/**` for staging/local) to **Redirect URLs**.
+4. **Optional Phone / SMS Login (`NEXT_PUBLIC_PHONE_LOGIN_ENABLED=1`):**
+   - Requires configuring an SMS provider in Supabase (Twilio, MessageBird, Vonage, or Textlocal).
+   - Sending transactional SMS in India requires **DLT registration**; using **Twilio WhatsApp OTP** is a compliant alternative before enabling `NEXT_PUBLIC_PHONE_LOGIN_ENABLED=1`.
+
+### Auth Persistence Manual Test Matrix (Staging)
+Verify before go-live:
+1. Sign in via `/login` using email 6-digit OTP -> confirm redirect to `/account` and session persists across reload.
+2. Close browser completely, wait more than 1 hour, reopen site -> confirm header still shows your account menu and `/account` loads without prompting for login.
+3. Click **Log out** in the account menu -> confirm session clears cleanly and `/account` redirects to `/login?next=%2Faccount`.
+4. Log in again with the same email -> confirm the same permanent `auth.users.id`, profile details, and historical registrations load intact.
+5. Link email + phone on one account -> confirm either identifier resolves to the same user ID (and never creates a duplicate account).
+6. Automated staging check (requires `.env.local` staging keys): `npx tsx scripts/verify-auth.ts`.
 
 Add the studio owner's email(s) to the allowlist table:
 ```sql
