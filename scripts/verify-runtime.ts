@@ -1,5 +1,11 @@
 import { spawn } from "node:child_process";
-import { getEnabledCourses, getEnabledServices, serviceCategories } from "../content/site";
+import {
+  getEnabledCourses,
+  getEnabledServices,
+  serviceCategories,
+  shopCategories,
+  shopProducts,
+} from "../content/site";
 import { auditHtmlContent } from "./launch-check";
 
 async function waitForHealth(url: string, timeoutMs = 15000): Promise<void> {
@@ -41,6 +47,8 @@ async function main() {
       "/courses",
       ...getEnabledCourses().map((c) => `/courses/${c.slug}`),
       "/shop",
+      ...shopCategories.map((c) => `/shop/${c.id}`),
+      ...shopProducts.filter((p) => p.enabled).slice(0, 4).map((p) => `/shop/${p.categoryId}/${p.slug}`),
       "/pricing",
       "/faq",
       "/contact",
@@ -182,6 +190,31 @@ async function main() {
     if (
       badJoinRes.status !== 400 ||
       !(badJoinRes.headers.get("cache-control") ?? "").includes("no-store")
+    ) {
+      failed = true;
+    }
+
+    const badEnquiryRes = await fetch(`${base}/api/enquiries`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        kind: "corporate",
+        fullName: "Raj",
+        email: "raj@example.com",
+        phone: "12345",
+        consent: false,
+      }),
+    });
+    console.log(
+      JSON.stringify({
+        route: "/api/enquiries invalid",
+        status: badEnquiryRes.status,
+        cacheControl: badEnquiryRes.headers.get("cache-control"),
+      })
+    );
+    if (
+      badEnquiryRes.status !== 400 ||
+      !(badEnquiryRes.headers.get("cache-control") ?? "").includes("no-store")
     ) {
       failed = true;
     }

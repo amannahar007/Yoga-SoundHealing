@@ -470,4 +470,22 @@ export function resolvePurchasableCatalogItem(
   return null;
 }
 
+export function isCatalogItemDirectPurchaseEnabled(item: {
+  kind: "course" | "digital" | "physical";
+  buyEnabled: boolean;
+  priceInr?: number;
+  digitalStoragePath?: string;
+}): boolean {
+  if (process.env.NEXT_PUBLIC_PAYMENTS_ENABLED !== "1") return false;
+  if (!item.buyEnabled) return false;
+  if (typeof item.priceInr !== "number" || item.priceInr <= 0) return false;
+  if (item.kind === "digital") {
+    return Boolean(item.digitalStoragePath?.trim());
+  }
+  if (item.kind === "physical") {
+    return siteContent.shipping.configured;
+  }
+  return true;
+}
+
 export { getCourseBySlug, getServiceBySlug, getShopProduct };

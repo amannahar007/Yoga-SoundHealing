@@ -3,6 +3,8 @@ import {
   getEnabledCourses,
   getEnabledServices,
   serviceCategories,
+  shopCategories,
+  shopProducts,
 } from "@content/site";
 import { getPublicSiteUrl } from "@/lib/site-config";
 
@@ -29,12 +31,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     (s) => `/services/${s.categoryId}/${s.slug}`
   );
   const courseRoutes = getEnabledCourses().map((c) => `/courses/${c.slug}`);
+  const shopCategoryRoutes = shopCategories.map((c) => `/shop/${c.id}`);
+  const shopProductRoutes = shopProducts
+    .filter((p) => p.enabled)
+    .map((p) => `/shop/${p.categoryId}/${p.slug}`);
 
   const allRoutes = [
     ...staticRoutes,
     ...serviceCategoryRoutes,
     ...serviceDetailRoutes,
     ...courseRoutes,
+    ...shopCategoryRoutes,
+    ...shopProductRoutes,
   ];
 
   return allRoutes.map((route) => ({
