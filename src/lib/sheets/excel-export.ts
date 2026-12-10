@@ -1,5 +1,11 @@
 import ExcelJS from "exceljs";
-import type { EnquiryRow, MemberRow } from "@/lib/supabase/types";
+import type {
+  EnquiryRow,
+  MemberRow,
+  OrderRow,
+  ProfileRow,
+  ReviewRow,
+} from "@/lib/supabase/types";
 import {
   ENQUIRY_SHEET_HEADERS,
   escapeSpreadsheetCell,
@@ -95,6 +101,91 @@ function addEnquiriesWorksheet(workbook: ExcelJS.Workbook, enquiries: EnquiryRow
   }
 }
 
+function addOrdersWorksheet(workbook: ExcelJS.Workbook, orders: OrderRow[]) {
+  const sheet = workbook.addWorksheet("Orders");
+  sheet.columns = [
+    { header: "Order ID", key: "id", width: 38 },
+    { header: "Created At (IST)", key: "createdAt", width: 24 },
+    { header: "Status", key: "status", width: 14 },
+    { header: "Subtotal (INR)", key: "subtotal", width: 14 },
+    { header: "Shipping (INR)", key: "shipping", width: 14 },
+    { header: "Total (INR)", key: "total", width: 14 },
+    { header: "Razorpay Order ID", key: "rzpOrderId", width: 26 },
+    { header: "Paid At (IST)", key: "paidAt", width: 24 },
+    { header: "Shipping City / PIN", key: "cityPin", width: 24 },
+  ];
+
+  sheet.getRow(1).font = { bold: true };
+
+  for (const order of orders) {
+    sheet.addRow({
+      id: order.id,
+      createdAt: formatIstTimestamp(order.created_at),
+      status: order.status,
+      subtotal: order.subtotal_inr,
+      shipping: order.shipping_inr,
+      total: order.total_inr,
+      rzpOrderId: order.razorpay_order_id ?? "",
+      paidAt: formatIstTimestamp(order.paid_at),
+      cityPin: [order.shipping_city, order.shipping_pincode].filter(Boolean).join(" "),
+    });
+  }
+}
+
+function addReviewsWorksheet(workbook: ExcelJS.Workbook, reviews: ReviewRow[]) {
+  const sheet = workbook.addWorksheet("Reviews");
+  sheet.columns = [
+    { header: "Submitted At (IST)", key: "createdAt", width: 24 },
+    { header: "Author Name", key: "authorName", width: 24 },
+    { header: "Target Type", key: "targetType", width: 14 },
+    { header: "Target ID", key: "targetId", width: 26 },
+    { header: "Rating", key: "rating", width: 10 },
+    { header: "Verified", key: "verified", width: 10 },
+    { header: "Status", key: "status", width: 14 },
+    { header: "Review Body", key: "body", width: 48 },
+  ];
+
+  sheet.getRow(1).font = { bold: true };
+
+  for (const rev of reviews) {
+    sheet.addRow({
+      createdAt: formatIstTimestamp(rev.created_at),
+      authorName: escapeSpreadsheetCell(rev.author_name),
+      targetType: rev.target_type,
+      targetId: rev.target_id,
+      rating: rev.rating,
+      verified: rev.verified ? "yes" : "no",
+      status: rev.status,
+      body: escapeSpreadsheetCell(rev.body),
+    });
+  }
+}
+
+function addCustomersWorksheet(workbook: ExcelJS.Workbook, profiles: ProfileRow[]) {
+  const sheet = workbook.addWorksheet("Customers");
+  sheet.columns = [
+    { header: "Customer ID", key: "id", width: 38 },
+    { header: "Name", key: "name", width: 26 },
+    { header: "Email", key: "email", width: 30 },
+    { header: "Phone", key: "phone", width: 18 },
+    { header: "Policy Version", key: "policyVersion", width: 20 },
+    { header: "Joined At (IST)", key: "createdAt", width: 24 },
+  ];
+
+  sheet.getRow(1).font = { bold: true };
+
+  for (const profile of profiles) {
+    sheet.addRow({
+      id: profile.id,
+      name: escapeSpreadsheetCell(profile.full_name || ""),
+      email: escapeSpreadsheetCell(profile.email || ""),
+      phone: profile.phone ?? "",
+      policyVersion: profile.consent_policy_version ?? "",
+      createdAt: formatIstTimestamp(profile.created_at),
+    });
+  }
+}
+
 export async function buildMembersWorkbookBuffer(members: MemberRow[]): Promise<Buffer> {
   const workbook = new ExcelJS.Workbook();
   workbook.creator = "Ojaswani Yoga & Soundhealing";
@@ -108,6 +199,9 @@ export async function buildMembersWorkbookBuffer(members: MemberRow[]): Promise<
 export async function buildAdminExportWorkbookBuffer(options: {
   members: MemberRow[];
   enquiries?: EnquiryRow[];
+  orders?: OrderRow[];
+  reviews?: ReviewRow[];
+  profiles?: ProfileRow[];
 }): Promise<Buffer> {
   const workbook = new ExcelJS.Workbook();
   workbook.creator = "Ojaswani Yoga & Soundhealing";
@@ -116,6 +210,15 @@ export async function buildAdminExportWorkbookBuffer(options: {
   addMembersWorksheet(workbook, options.members);
   if (options.enquiries) {
     addEnquiriesWorksheet(workbook, options.enquiries);
+  }
+  if (options.orders) {
+    addOrdersWorksheet(workbook, options.orders);
+  }
+  if (options.reviews) {
+    addReviewsWorksheet(workbook, options.reviews);
+  }
+  if (options.profiles) {
+    addCustomersWorksheet(workbook, options.profiles);
   }
 
   const arrayBuffer = await workbook.xlsx.writeBuffer();

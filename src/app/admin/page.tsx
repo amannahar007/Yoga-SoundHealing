@@ -5,13 +5,19 @@ import { AdminSignOutButton } from "@/components/AdminSignOutButton";
 import { isAllowlistedAdmin } from "@/lib/security/admin-auth";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { getSupabaseServiceClient } from "@/lib/supabase/service";
-import type { MemberRow } from "@/lib/supabase/types";
+import type {
+  EnquiryRow,
+  MemberRow,
+  OrderRow,
+  ProfileRow,
+  ReviewRow,
+} from "@/lib/supabase/types";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Admin",
-  description: "Private member administration for Ojaswani Yoga & Soundhealing.",
+  description: "Private studio administration for Ojaswani Yoga & Soundhealing.",
   robots: {
     index: false,
     follow: false,
@@ -63,21 +69,34 @@ export default async function AdminPage() {
   }
 
   const service = getSupabaseServiceClient();
-  const { data } = await service
-    .from("members")
-    .select("*")
-    .order("created_at", { ascending: false });
+  const [
+    { data: membersData },
+    { data: enquiriesData },
+    { data: ordersData },
+    { data: reviewsData },
+    { data: profilesData },
+  ] = await Promise.all([
+    service.from("members").select("*").order("created_at", { ascending: false }),
+    service.from("enquiries").select("*").order("created_at", { ascending: false }),
+    service.from("orders").select("*").order("created_at", { ascending: false }),
+    service.from("reviews").select("*").order("created_at", { ascending: false }),
+    service.from("profiles").select("*").order("created_at", { ascending: false }),
+  ]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
         Private Dashboard
       </p>
-      <h1 className="mt-2 text-4xl font-medium">Member Directory</h1>
+      <h1 className="mt-2 text-4xl font-medium">Studio Administration</h1>
       <div className="my-6 h-px bg-[var(--accent-rule)]" />
       <AdminDashboard
         adminEmail={userEmail}
-        initialMembers={(data ?? []) as MemberRow[]}
+        initialMembers={(membersData ?? []) as MemberRow[]}
+        initialEnquiries={(enquiriesData ?? []) as EnquiryRow[]}
+        initialOrders={(ordersData ?? []) as OrderRow[]}
+        initialReviews={(reviewsData ?? []) as ReviewRow[]}
+        initialProfiles={(profilesData ?? []) as ProfileRow[]}
       />
     </div>
   );

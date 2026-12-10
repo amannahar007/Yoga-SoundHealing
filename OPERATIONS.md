@@ -30,6 +30,7 @@ In each project's SQL Editor, run the migrations in order:
 6. `supabase/migrations/0006_enquiries.sql`
 7. `supabase/migrations/0007_orders_payments_digital_delivery.sql`
 8. `supabase/migrations/0008_reviews.sql`
+9. `supabase/migrations/0009_admin_crm_policies.sql`
 
 ### Private Digital Product Delivery Bucket
 When enabling online digital product purchases (`kind: "digital"` + `buyEnabled: true`), create a private Storage bucket named `digital-products` (**Public = OFF**) in Supabase Dashboard -> Storage and upload files at paths matching `shopProducts[].digitalStoragePath`. Signed URLs are generated server-side for 60 seconds via `/api/account/downloads/[orderItemId]` only for paid orders.

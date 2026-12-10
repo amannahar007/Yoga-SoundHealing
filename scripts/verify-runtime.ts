@@ -274,6 +274,26 @@ async function main() {
       JSON.stringify({ route: "/api/reviews POST unauth", status: reviewPostUnauth.status })
     );
     if (reviewPostUnauth.status !== 401) failed = true;
+
+    const adminEnquiryUnauth = await fetch(`${base}/api/admin/enquiries/test-id`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ status: "contacted" }),
+    });
+    console.log(
+      JSON.stringify({ route: "/api/admin/enquiries unauth", status: adminEnquiryUnauth.status })
+    );
+    if (adminEnquiryUnauth.status !== 403) failed = true;
+
+    const adminReviewUnauth = await fetch(`${base}/api/admin/reviews/test-id`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ status: "approved" }),
+    });
+    console.log(
+      JSON.stringify({ route: "/api/admin/reviews unauth", status: adminReviewUnauth.status })
+    );
+    if (adminReviewUnauth.status !== 403) failed = true;
   } finally {
     child.kill();
   }
