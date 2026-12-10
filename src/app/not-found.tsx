@@ -20,8 +20,8 @@ export default function NotFound() {
         <Link href="/" className="btn-primary">
           Return Home
         </Link>
-        <Link href="/classes" className="btn-secondary">
-          View Classes
+        <Link href="/services" className="btn-secondary">
+          Explore Services
         </Link>
       </div>
     </section>

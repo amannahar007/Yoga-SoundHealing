@@ -89,8 +89,18 @@ export function SiteFooter() {
             </h2>
             <ul className="mt-4 space-y-2 text-sm text-[var(--green)]">
               <li>
-                <Link href="/classes" className="hover:underline underline-offset-4">
-                  Classes
+                <Link href="/services" className="hover:underline underline-offset-4">
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link href="/courses" className="hover:underline underline-offset-4">
+                  Courses
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop" className="hover:underline underline-offset-4">
+                  Shop
                 </Link>
               </li>
               <li>
@@ -110,7 +120,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/join" className="hover:underline underline-offset-4">
-                  Join
+                  Book &amp; Join
                 </Link>
               </li>
               <li>
@@ -126,6 +136,16 @@ export function SiteFooter() {
               <li>
                 <Link href="/terms" className="hover:underline underline-offset-4">
                   Terms of Service
+                </Link>
+              </li>
+              <li>
+                <Link href="/shipping-returns" className="hover:underline underline-offset-4">
+                  Shipping &amp; Returns
+                </Link>
+              </li>
+              <li>
+                <Link href="/refund-policy" className="hover:underline underline-offset-4">
+                  Refund Policy
                 </Link>
               </li>
             </ul>

@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { getEnabledClasses } from "../content/site";
+import { getEnabledCourses, getEnabledServices, serviceCategories } from "../content/site";
 import { auditHtmlContent } from "./launch-check";
 
 async function waitForHealth(url: string, timeoutMs = 15000): Promise<void> {
@@ -35,8 +35,12 @@ async function main() {
     const routes = [
       "/",
       "/about",
-      "/classes",
-      ...getEnabledClasses().map((item) => `/classes/${item.id}`),
+      "/services",
+      ...serviceCategories.map((c) => `/services/${c.id}`),
+      ...getEnabledServices().slice(0, 4).map((s) => `/services/${s.categoryId}/${s.slug}`),
+      "/courses",
+      ...getEnabledCourses().map((c) => `/courses/${c.slug}`),
+      "/shop",
       "/pricing",
       "/faq",
       "/contact",
@@ -45,6 +49,8 @@ async function main() {
       "/signup",
       "/privacy",
       "/terms",
+      "/shipping-returns",
+      "/refund-policy",
       "/sitemap.xml",
       "/robots.txt",
     ];
@@ -136,6 +142,24 @@ async function main() {
     const disabledClassRes = await fetch(`${base}/classes/zumba`);
     console.log(JSON.stringify({ route: "/classes/zumba disabled", status: disabledClassRes.status }));
     if (disabledClassRes.status !== 404) failed = true;
+
+    const disabledServiceRes = await fetch(`${base}/services/fitness-movement/zumba-classes`);
+    console.log(
+      JSON.stringify({
+        route: "/services/fitness-movement/zumba-classes disabled",
+        status: disabledServiceRes.status,
+      })
+    );
+    if (disabledServiceRes.status !== 404) failed = true;
+
+    const classesRedirect = await fetch(`${base}/classes`, { redirect: "manual" });
+    const classesLoc = classesRedirect.headers.get("location") ?? "";
+    console.log(
+      JSON.stringify({ route: "/classes redirect", status: classesRedirect.status, location: classesLoc })
+    );
+    if (classesRedirect.status !== 308 || !classesLoc.endsWith("/services")) {
+      failed = true;
+    }
 
     const badJoinRes = await fetch(`${base}/api/join`, {
       method: "POST",

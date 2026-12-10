@@ -1,5 +1,9 @@
 import type { MetadataRoute } from "next";
-import { getEnabledClasses } from "@content/site";
+import {
+  getEnabledCourses,
+  getEnabledServices,
+  serviceCategories,
+} from "@content/site";
 import { getPublicSiteUrl } from "@/lib/site-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -7,28 +11,44 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "/",
     "/about",
-    "/classes",
+    "/services",
+    "/courses",
+    "/shop",
     "/pricing",
     "/faq",
     "/contact",
     "/join",
     "/privacy",
     "/terms",
+    "/shipping-returns",
+    "/refund-policy",
   ];
 
-  const classRoutes = getEnabledClasses().map((c) => `/classes/${c.id}`);
-  const allRoutes = [...staticRoutes, ...classRoutes];
+  const serviceCategoryRoutes = serviceCategories.map((c) => `/services/${c.id}`);
+  const serviceDetailRoutes = getEnabledServices().map(
+    (s) => `/services/${s.categoryId}/${s.slug}`
+  );
+  const courseRoutes = getEnabledCourses().map((c) => `/courses/${c.slug}`);
+
+  const allRoutes = [
+    ...staticRoutes,
+    ...serviceCategoryRoutes,
+    ...serviceDetailRoutes,
+    ...courseRoutes,
+  ];
 
   return allRoutes.map((route) => ({
     url: `${baseUrl}${route === "/" ? "" : route}`,
     changeFrequency:
-      route === "/" || route.startsWith("/classes") || route === "/pricing"
+      route === "/" ||
+      route.startsWith("/services") ||
+      route.startsWith("/courses")
         ? "weekly"
         : "monthly",
     priority:
       route === "/"
         ? 1
-        : route.startsWith("/classes") || route === "/join" || route === "/pricing"
+        : route === "/services" || route === "/courses" || route === "/join"
           ? 0.9
           : 0.7,
   }));

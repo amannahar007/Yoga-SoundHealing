@@ -6,9 +6,15 @@ import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
+const HIDDEN_PREFIXES = ["/admin", "/join", "/login", "/signup", "/checkout"];
+
 export function MobileStickyBar() {
   const pathname = usePathname();
-  if (pathname?.startsWith("/admin") || pathname?.startsWith("/join")) {
+  if (
+    HIDDEN_PREFIXES.some(
+      (prefix) => pathname === prefix || pathname?.startsWith(`${prefix}/`)
+    )
+  ) {
     return null;
   }
 
@@ -22,7 +28,7 @@ export function MobileStickyBar() {
     >
       <div className="mx-auto grid max-w-md grid-cols-2 gap-3">
         <Link href="/join" className="btn-primary w-full py-2.5 text-xs">
-          Join
+          Book
         </Link>
         {waHref ? (
           <TrackedWhatsAppLink

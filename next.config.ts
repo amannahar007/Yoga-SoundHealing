@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { legacyClassRedirects } from "./content/services";
 import { siteContent } from "./content/site";
 
 const cspDirectives = [
@@ -33,17 +34,28 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   async redirects() {
+    const redirectsList: Array<{
+      source: string;
+      destination: string;
+      permanent: boolean;
+      has?: Array<{ type: "host"; value: string }>;
+    }> = legacyClassRedirects.map((item) => ({
+      source: item.source,
+      destination: item.destination,
+      permanent: true,
+    }));
+
     const canonical = siteContent.domain.canonicalHost.trim();
-    if (!canonical) return [];
-    const altHost = canonical.startsWith("www.") ? canonical.slice(4) : `www.${canonical}`;
-    return [
-      {
+    if (canonical) {
+      const altHost = canonical.startsWith("www.") ? canonical.slice(4) : `www.${canonical}`;
+      redirectsList.push({
         source: "/:path*",
         has: [{ type: "host", value: altHost }],
         destination: `https://${canonical}/:path*`,
         permanent: true,
-      },
-    ];
+      });
+    }
+    return redirectsList;
   },
   async headers() {
     const noStoreHeader = [

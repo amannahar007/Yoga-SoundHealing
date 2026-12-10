@@ -3,73 +3,170 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { serviceCategories } from "@content/site";
 import { useAuth } from "@/components/AuthProvider";
 import { BrandLogo } from "@/components/BrandLogo";
-
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/classes", label: "Classes" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/contact", label: "Contact" },
-] as const;
 
 export function SiteHeader() {
   const pathname = usePathname();
   const { user, profile, isAdmin, loading: authLoading, signOut } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+
+  const servicesMenuRef = useRef<HTMLDivElement | null>(null);
   const accountMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
-      if (
-        accountMenuRef.current &&
-        !accountMenuRef.current.contains(event.target as Node)
-      ) {
+      const target = event.target as Node;
+      if (servicesMenuRef.current && !servicesMenuRef.current.contains(target)) {
+        setServicesOpen(false);
+      }
+      if (accountMenuRef.current && !accountMenuRef.current.contains(target)) {
         setAccountOpen(false);
       }
     }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setServicesOpen(false);
+        setAccountOpen(false);
+        setMenuOpen(false);
+      }
+    }
     document.addEventListener("mousedown", handleOutsideClick);
-    return () => document.removeEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   const displayLabel = profile?.full_name
     ? profile.full_name.split(/\s+/)[0]
     : user?.email?.split("@")[0] ?? "Account";
 
+  const isServicesActive =
+    pathname === "/services" || pathname?.startsWith("/services/");
+
   return (
     <header className="border-b hairline bg-[var(--cream)]">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6 sm:py-5">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 sm:py-5">
         <Link
           href="/"
-          className="inline-flex items-center py-2 pr-4 focus-visible:outline-2"
+          className="inline-flex items-center py-1 pr-3 focus-visible:outline-2"
           aria-label="Ojaswani Yoga & Soundhealing home"
         >
           <BrandLogo variant="header" priority />
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-4 lg:gap-6 md:flex">
-          {navLinks.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname === item.href || pathname?.startsWith(`${item.href}/`);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`font-ui text-sm uppercase tracking-[0.12em] transition-colors ${
-                  active
-                    ? "border-b border-[var(--green)] pb-0.5 text-[var(--green)]"
-                    : "text-[var(--green-muted)] hover:text-[var(--green)]"
-                }`}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-4 lg:gap-5 md:flex">
+          <Link
+            href="/"
+            className={`font-ui text-xs lg:text-sm uppercase tracking-[0.11em] transition-colors ${
+              pathname === "/"
+                ? "border-b border-[var(--green)] pb-0.5 text-[var(--green)]"
+                : "text-[var(--green-muted)] hover:text-[var(--green)]"
+            }`}
+          >
+            Home
+          </Link>
+
+          <Link
+            href="/about"
+            className={`font-ui text-xs lg:text-sm uppercase tracking-[0.11em] transition-colors ${
+              pathname === "/about"
+                ? "border-b border-[var(--green)] pb-0.5 text-[var(--green)]"
+                : "text-[var(--green-muted)] hover:text-[var(--green)]"
+            }`}
+          >
+            About
+          </Link>
+
+          <div className="relative" ref={servicesMenuRef}>
+            <button
+              type="button"
+              aria-expanded={servicesOpen}
+              aria-controls="desktop-services-menu"
+              onClick={() => setServicesOpen((prev) => !prev)}
+              className={`inline-flex items-center gap-1 font-ui text-xs lg:text-sm uppercase tracking-[0.11em] transition-colors ${
+                isServicesActive
+                  ? "border-b border-[var(--green)] pb-0.5 text-[var(--green)]"
+                  : "text-[var(--green-muted)] hover:text-[var(--green)]"
+              }`}
+            >
+              <span>Services</span>
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                aria-hidden="true"
+                className={`transition-transform ${servicesOpen ? "rotate-180" : ""}`}
               >
-                {item.label}
-              </Link>
-            );
-          })}
+                <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            {servicesOpen ? (
+              <div
+                id="desktop-services-menu"
+                className="absolute left-0 z-50 mt-2 w-64 rounded-[3px] border hairline bg-[var(--cream-light)] p-2 shadow-sm"
+              >
+                <Link
+                  href="/services"
+                  onClick={() => setServicesOpen(false)}
+                  className="block rounded-[3px] border-b hairline px-3 py-2 font-ui text-xs uppercase tracking-[0.12em] text-[var(--green)] hover:bg-[var(--cream)]"
+                >
+                  All Services
+                </Link>
+                {serviceCategories.map((cat) => (
+                  <Link
+                    key={cat.id}
+                    href={`/services/${cat.id}`}
+                    onClick={() => setServicesOpen(false)}
+                    className="block rounded-[3px] px-3 py-2 text-sm text-[var(--green)] hover:bg-[var(--cream)]"
+                  >
+                    {cat.title}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+          </div>
+
+          <Link
+            href="/courses"
+            className={`font-ui text-xs lg:text-sm uppercase tracking-[0.11em] transition-colors ${
+              pathname === "/courses" || pathname?.startsWith("/courses/")
+                ? "border-b border-[var(--green)] pb-0.5 text-[var(--green)]"
+                : "text-[var(--green-muted)] hover:text-[var(--green)]"
+            }`}
+          >
+            Courses
+          </Link>
+
+          <Link
+            href="/shop"
+            className={`font-ui text-xs lg:text-sm uppercase tracking-[0.11em] transition-colors ${
+              pathname === "/shop" || pathname?.startsWith("/shop/")
+                ? "border-b border-[var(--green)] pb-0.5 text-[var(--green)]"
+                : "text-[var(--green-muted)] hover:text-[var(--green)]"
+            }`}
+          >
+            Shop
+          </Link>
+
+          <Link
+            href="/contact"
+            className={`font-ui text-xs lg:text-sm uppercase tracking-[0.11em] transition-colors ${
+              pathname === "/contact"
+                ? "border-b border-[var(--green)] pb-0.5 text-[var(--green)]"
+                : "text-[var(--green-muted)] hover:text-[var(--green)]"
+            }`}
+          >
+            Contact
+          </Link>
 
           {!authLoading && user ? (
             <div className="relative" ref={accountMenuRef}>
@@ -78,7 +175,7 @@ export function SiteHeader() {
                 aria-expanded={accountOpen}
                 aria-haspopup="menu"
                 onClick={() => setAccountOpen((prev) => !prev)}
-                className="font-ui text-sm uppercase tracking-[0.12em] text-[var(--green)] hover:underline underline-offset-4"
+                className="font-ui text-xs lg:text-sm uppercase tracking-[0.11em] text-[var(--green)] hover:underline underline-offset-4"
               >
                 {displayLabel}
               </button>
@@ -138,8 +235,8 @@ export function SiteHeader() {
           ) : (
             <Link
               href="/login"
-              className={`font-ui text-sm uppercase tracking-[0.12em] transition-colors ${
-                pathname === "/login"
+              className={`font-ui text-xs lg:text-sm uppercase tracking-[0.11em] transition-colors ${
+                pathname === "/login" || pathname === "/signup"
                   ? "border-b border-[var(--green)] pb-0.5 text-[var(--green)]"
                   : "text-[var(--green-muted)] hover:text-[var(--green)]"
               }`}
@@ -148,8 +245,8 @@ export function SiteHeader() {
             </Link>
           )}
 
-          <Link href="/join" className="btn-primary">
-            Join
+          <Link href="/join" className="btn-primary px-4 py-2 text-xs">
+            Book
           </Link>
         </nav>
 
@@ -179,23 +276,83 @@ export function SiteHeader() {
           aria-label="Mobile navigation"
           className="border-t hairline bg-[var(--cream-soft)] px-4 py-4 md:hidden"
         >
-          <ul className="flex flex-col gap-3">
-            {navLinks.map((item) => {
-              const active = pathname === item.href;
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    className={`block py-2 font-ui text-sm uppercase tracking-[0.12em] ${
-                      active ? "font-medium text-[var(--green)]" : "text-[var(--green-muted)]"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
+          <ul className="flex flex-col gap-2.5">
+            <li>
+              <Link
+                href="/"
+                onClick={() => setMenuOpen(false)}
+                className="block py-1.5 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green)]"
+              >
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/about"
+                onClick={() => setMenuOpen(false)}
+                className="block py-1.5 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green)]"
+              >
+                About
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/services"
+                onClick={() => setMenuOpen(false)}
+                className="block py-1.5 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green)]"
+              >
+                Services
+              </Link>
+              <ul className="mt-1 space-y-1 border-l hairline pl-3">
+                {serviceCategories.map((cat) => (
+                  <li key={cat.id}>
+                    <Link
+                      href={`/services/${cat.id}`}
+                      onClick={() => setMenuOpen(false)}
+                      className="block py-1 text-xs text-[var(--green-muted)]"
+                    >
+                      {cat.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
+            <li>
+              <Link
+                href="/courses"
+                onClick={() => setMenuOpen(false)}
+                className="block py-1.5 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green)]"
+              >
+                Courses
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/shop"
+                onClick={() => setMenuOpen(false)}
+                className="block py-1.5 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green)]"
+              >
+                Shop
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/faq"
+                onClick={() => setMenuOpen(false)}
+                className="block py-1.5 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green-muted)]"
+              >
+                FAQ
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/contact"
+                onClick={() => setMenuOpen(false)}
+                className="block py-1.5 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green)]"
+              >
+                Contact
+              </Link>
+            </li>
 
             {!authLoading && user ? (
               <>
@@ -203,7 +360,7 @@ export function SiteHeader() {
                   <Link
                     href="/account"
                     onClick={() => setMenuOpen(false)}
-                    className="block py-2 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green)]"
+                    className="block py-1.5 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green)]"
                   >
                     My account
                   </Link>
@@ -212,7 +369,7 @@ export function SiteHeader() {
                   <Link
                     href="/account/orders"
                     onClick={() => setMenuOpen(false)}
-                    className="block py-2 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green-muted)]"
+                    className="block py-1.5 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green-muted)]"
                   >
                     Orders
                   </Link>
@@ -224,7 +381,7 @@ export function SiteHeader() {
                       setMenuOpen(false);
                       void signOut();
                     }}
-                    className="block py-2 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green-muted)]"
+                    className="block py-1.5 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green-muted)]"
                   >
                     Log out
                   </button>
@@ -235,7 +392,7 @@ export function SiteHeader() {
                 <Link
                   href="/login"
                   onClick={() => setMenuOpen(false)}
-                  className="block py-2 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green)]"
+                  className="block py-1.5 font-ui text-sm uppercase tracking-[0.12em] text-[var(--green)]"
                 >
                   Log in
                 </Link>
@@ -248,7 +405,7 @@ export function SiteHeader() {
                 onClick={() => setMenuOpen(false)}
                 className="btn-primary w-full"
               >
-                Join a class
+                Book a Session
               </Link>
             </li>
           </ul>
