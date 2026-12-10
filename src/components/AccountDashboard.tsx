@@ -5,7 +5,7 @@ import { useState } from "react";
 import { resolveClassLabel } from "@content/site";
 import { useAuth } from "@/components/AuthProvider";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
-import type { MemberRow, ProfileRow } from "@/lib/supabase/types";
+import type { EnquiryRow, MemberRow, ProfileRow } from "@/lib/supabase/types";
 import { E164_REGEX, INDIAN_MOBILE_REGEX, normalizePhoneNumber } from "@/lib/validation/signup";
 
 interface AccountDashboardProps {
@@ -13,6 +13,7 @@ interface AccountDashboardProps {
   authEmail: string | null;
   authPhone: string | null;
   initialMembers: MemberRow[];
+  initialEnquiries: EnquiryRow[];
   isAdmin: boolean;
   showOnboarding: boolean;
   afterOnboardingNext: string | null;
@@ -23,6 +24,7 @@ export function AccountDashboard({
   authEmail,
   authPhone,
   initialMembers,
+  initialEnquiries,
   isAdmin,
   showOnboarding,
   afterOnboardingNext,
@@ -523,6 +525,43 @@ export function AccountDashboard({
                 </div>
                 <p className="font-ui text-xs uppercase tracking-[0.12em] text-[var(--green-muted)]">
                   Status: {m.status ?? "New"}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Studio & Service Enquiries */}
+      <section className="rounded-[3px] border hairline bg-[var(--cream-light)] p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-2xl font-medium">My Enquiries &amp; Booking Requests</h2>
+          <Link href="/services" className="btn-secondary">
+            Explore Services
+          </Link>
+        </div>
+
+        {initialEnquiries.length === 0 ? (
+          <p className="mt-4 text-sm text-[var(--green-muted)]">
+            No booking, corporate, retreat, course, or product enquiries submitted yet.
+          </p>
+        ) : (
+          <div className="mt-4 divide-y divide-[var(--accent-rule)] border-t hairline">
+            {initialEnquiries.map((eq) => (
+              <div key={eq.id} className="flex flex-wrap justify-between gap-4 py-3 text-sm">
+                <div>
+                  <p className="font-medium text-[var(--green)]">
+                    {eq.target_title || eq.kind}
+                    {eq.mode ? ` (${eq.mode})` : ""}
+                  </p>
+                  {eq.preferred_date_text ? (
+                    <p className="text-xs text-[var(--green-muted)]">
+                      Preferred timing: {eq.preferred_date_text}
+                    </p>
+                  ) : null}
+                </div>
+                <p className="font-ui text-xs uppercase tracking-[0.12em] text-[var(--green-muted)]">
+                  Status: {eq.status.replace("_", " ")}
                 </p>
               </div>
             ))}

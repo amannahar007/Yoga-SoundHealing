@@ -1,17 +1,14 @@
 import ExcelJS from "exceljs";
-import type { MemberRow } from "@/lib/supabase/types";
+import type { EnquiryRow, MemberRow } from "@/lib/supabase/types";
 import {
+  ENQUIRY_SHEET_HEADERS,
   escapeSpreadsheetCell,
   formatIstTimestamp,
   resolveClassLabel,
   SHEET_HEADERS,
 } from "@/lib/sheets/sync";
 
-export async function buildMembersWorkbookBuffer(members: MemberRow[]): Promise<Buffer> {
-  const workbook = new ExcelJS.Workbook();
-  workbook.creator = "Ojaswani Yoga & Soundhealing";
-  workbook.created = new Date();
-
+function addMembersWorksheet(workbook: ExcelJS.Workbook, members: MemberRow[]) {
   const sheet = workbook.addWorksheet("Members");
   sheet.columns = [
     { header: SHEET_HEADERS[0], key: "name", width: 26 },
@@ -31,8 +28,7 @@ export async function buildMembersWorkbookBuffer(members: MemberRow[]): Promise<
     { header: SHEET_HEADERS[14], key: "notes", width: 36 },
   ];
 
-  const headerRow = sheet.getRow(1);
-  headerRow.font = { bold: true };
+  sheet.getRow(1).font = { bold: true };
 
   for (const member of members) {
     sheet.addRow({
@@ -52,6 +48,74 @@ export async function buildMembersWorkbookBuffer(members: MemberRow[]): Promise<
       status: member.status ?? "New",
       notes: member.notes ? escapeSpreadsheetCell(member.notes) : "",
     });
+  }
+}
+
+function addEnquiriesWorksheet(workbook: ExcelJS.Workbook, enquiries: EnquiryRow[]) {
+  const sheet = workbook.addWorksheet("Enquiries");
+  sheet.columns = [
+    { header: ENQUIRY_SHEET_HEADERS[0], key: "createdAt", width: 24 },
+    { header: ENQUIRY_SHEET_HEADERS[1], key: "kind", width: 14 },
+    { header: ENQUIRY_SHEET_HEADERS[2], key: "topic", width: 28 },
+    { header: ENQUIRY_SHEET_HEADERS[3], key: "name", width: 24 },
+    { header: ENQUIRY_SHEET_HEADERS[4], key: "email", width: 28 },
+    { header: ENQUIRY_SHEET_HEADERS[5], key: "phone", width: 18 },
+    { header: ENQUIRY_SHEET_HEADERS[6], key: "mode", width: 12 },
+    { header: ENQUIRY_SHEET_HEADERS[7], key: "preferredDate", width: 24 },
+    { header: ENQUIRY_SHEET_HEADERS[8], key: "locality", width: 22 },
+    { header: ENQUIRY_SHEET_HEADERS[9], key: "company", width: 24 },
+    { header: ENQUIRY_SHEET_HEADERS[10], key: "teamSize", width: 14 },
+    { header: ENQUIRY_SHEET_HEADERS[11], key: "status", width: 16 },
+    { header: ENQUIRY_SHEET_HEADERS[12], key: "notes", width: 40 },
+  ];
+
+  sheet.getRow(1).font = { bold: true };
+
+  for (const row of enquiries) {
+    const combinedNotes = [row.message, row.notes]
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .join(" | ");
+
+    sheet.addRow({
+      createdAt: formatIstTimestamp(row.created_at),
+      kind: row.kind,
+      topic: escapeSpreadsheetCell(row.target_title || row.target_id || ""),
+      name: escapeSpreadsheetCell(row.full_name),
+      email: escapeSpreadsheetCell(row.email),
+      phone: row.phone,
+      mode: row.mode ?? "",
+      preferredDate: escapeSpreadsheetCell(row.preferred_date_text),
+      locality: escapeSpreadsheetCell(row.locality),
+      company: escapeSpreadsheetCell(row.company_name),
+      teamSize: escapeSpreadsheetCell(row.team_size),
+      status: row.status,
+      notes: escapeSpreadsheetCell(combinedNotes),
+    });
+  }
+}
+
+export async function buildMembersWorkbookBuffer(members: MemberRow[]): Promise<Buffer> {
+  const workbook = new ExcelJS.Workbook();
+  workbook.creator = "Ojaswani Yoga & Soundhealing";
+  workbook.created = new Date();
+  addMembersWorksheet(workbook, members);
+
+  const arrayBuffer = await workbook.xlsx.writeBuffer();
+  return Buffer.from(arrayBuffer);
+}
+
+export async function buildAdminExportWorkbookBuffer(options: {
+  members: MemberRow[];
+  enquiries?: EnquiryRow[];
+}): Promise<Buffer> {
+  const workbook = new ExcelJS.Workbook();
+  workbook.creator = "Ojaswani Yoga & Soundhealing";
+  workbook.created = new Date();
+
+  addMembersWorksheet(workbook, options.members);
+  if (options.enquiries) {
+    addEnquiriesWorksheet(workbook, options.enquiries);
   }
 
   const arrayBuffer = await workbook.xlsx.writeBuffer();

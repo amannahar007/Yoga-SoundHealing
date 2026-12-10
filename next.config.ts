@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 import { legacyClassRedirects } from "./content/services";
 import { siteContent } from "./content/site";
 
+const isLocalHttpOrigin =
+  (process.env.NEXT_PUBLIC_SITE_URL ?? "").startsWith("http://localhost") ||
+  (process.env.NEXT_PUBLIC_SITE_URL ?? "").startsWith("http://127.0.0.1");
+
 const cspDirectives = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com https://connect.facebook.net",
@@ -14,7 +18,7 @@ const cspDirectives = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  "upgrade-insecure-requests",
+  ...(isLocalHttpOrigin ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 const securityHeaders = [

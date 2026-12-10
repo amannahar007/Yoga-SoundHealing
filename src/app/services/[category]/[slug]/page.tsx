@@ -7,6 +7,7 @@ import {
   serviceCategories,
   siteContent,
 } from "@content/site";
+import { EnquiryForm } from "@/components/EnquiryForm";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { formatInr } from "@/lib/format";
@@ -215,6 +216,31 @@ export default async function ServiceDetailPage({
           </div>
         </aside>
       </div>
+
+      <section id="enquire" className="mt-14 border-t hairline pt-12">
+        <EnquiryForm
+          kind={item.enquiryKind}
+          targetType="service"
+          targetId={item.slug}
+          targetTitle={item.title}
+          allowedModes={item.modes}
+          heading={
+            item.enquiryKind === "corporate"
+              ? `Request a Corporate Proposal for ${item.title}`
+              : item.enquiryKind === "retreat"
+                ? `Register Retreat Interest: ${item.title}`
+                : `Request Booking for ${item.title}`
+          }
+          description="Submit your preferred format and timing, or register directly from the button above."
+          submitLabel={
+            item.enquiryKind === "corporate"
+              ? "Send Corporate Enquiry"
+              : item.enquiryKind === "retreat"
+                ? "Submit Retreat Interest"
+                : "Submit Booking Request"
+          }
+        />
+      </section>
     </div>
   );
 }

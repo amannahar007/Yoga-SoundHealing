@@ -27,6 +27,7 @@ In each project's SQL Editor, run the migrations in order:
 3. `supabase/migrations/0003_lead_details_and_waiver.sql`
 4. `supabase/migrations/0004_admin_crm_status_notes.sql`
 5. `supabase/migrations/0005_auth_profiles_and_member_link.sql`
+6. `supabase/migrations/0006_enquiries.sql`
 
 ### Persistent Auth & OTP Settings in Supabase Dashboard
 Keep users logged in cleanly across hours and browser restarts:

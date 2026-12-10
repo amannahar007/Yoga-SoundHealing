@@ -1,4 +1,7 @@
 export type LeadStatus = "New" | "Contacted" | "Enrolled" | "Not interested";
+export type EnquiryKind = "booking" | "corporate" | "retreat" | "course" | "product" | "general";
+export type EnquiryMode = "Online" | "Offline" | "Home";
+export type EnquiryStatus = "new" | "contacted" | "enrolled" | "attended" | "not_interested";
 
 export interface ProfileRow {
   id: string;
@@ -33,4 +36,27 @@ export interface MemberRow {
   sheet_sync_attempts: number;
   status?: LeadStatus;
   notes?: string;
+}
+
+export interface EnquiryRow {
+  id: string;
+  user_id: string | null;
+  kind: EnquiryKind;
+  target_type: string | null;
+  target_id: string | null;
+  target_title: string;
+  full_name: string;
+  email: string;
+  phone: string;
+  mode: EnquiryMode | null;
+  preferred_date_text: string;
+  locality: string;
+  team_size: string;
+  company_name: string;
+  message: string;
+  status: EnquiryStatus;
+  notes: string;
+  consent_at: string;
+  consent_policy_version: string;
+  created_at: string;
 }

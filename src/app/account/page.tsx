@@ -5,7 +5,7 @@ import { isAllowlistedAdmin } from "@/lib/security/admin-auth";
 import { sanitizeNextPath } from "@/lib/security/redirect";
 import { syncUserProfileAndMemberLink } from "@/lib/supabase/profile";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
-import type { MemberRow, ProfileRow } from "@/lib/supabase/types";
+import type { EnquiryRow, MemberRow, ProfileRow } from "@/lib/supabase/types";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +37,12 @@ export default async function AccountPage({
     .eq("user_id", user.id)
     .order("created_at", { ascending: false });
 
+  const { data: enquiries } = await supabase
+    .from("enquiries")
+    .select("*")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false });
+
   const isAdmin = await isAllowlistedAdmin(user.email);
 
   const safeFallbackProfile: ProfileRow = profile ?? {
@@ -64,6 +70,7 @@ export default async function AccountPage({
           authEmail={user.email ?? null}
           authPhone={user.phone ?? null}
           initialMembers={(members ?? []) as MemberRow[]}
+          initialEnquiries={(enquiries ?? []) as EnquiryRow[]}
           isAdmin={isAdmin}
           showOnboarding={params.onboarding === "1"}
           afterOnboardingNext={params.next ? sanitizeNextPath(params.next, "/account") : null}

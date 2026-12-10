@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteContent } from "@content/site";
+import { EnquiryForm } from "@/components/EnquiryForm";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -173,6 +174,15 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
+
+      <section id="enquire" className="mt-12 border-t hairline pt-12">
+        <EnquiryForm
+          kind="general"
+          heading="Send a General Enquiry"
+          description="Have a question about classes, retreats, corporate wellness, courses, or store items? Write to us below."
+          submitLabel="Send Message"
+        />
+      </section>
     </div>
   );
 }

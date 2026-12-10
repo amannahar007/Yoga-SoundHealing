@@ -84,6 +84,22 @@ export async function syncUserProfileAndMemberLink(
     if (linkErr) {
       logError("members_user_id_link_failed", linkErr, { code: linkErr.code });
     }
+
+    const { error: enquiryLinkErr } = await service
+      .from("enquiries")
+      .update({ user_id: user.id })
+      .ilike("email", normalizedEmail)
+      .is("user_id", null);
+
+    if (
+      enquiryLinkErr &&
+      enquiryLinkErr.code !== "PGRST205" &&
+      enquiryLinkErr.code !== "42P01"
+    ) {
+      logError("enquiries_user_id_link_failed", enquiryLinkErr, {
+        code: enquiryLinkErr.code,
+      });
+    }
   }
 
   return profile;

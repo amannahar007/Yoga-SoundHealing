@@ -2,7 +2,7 @@ import { JWT } from "google-auth-library";
 import { resolveClassLabel } from "@content/site";
 import { logError, logInfo } from "@/lib/logger";
 import { getSupabaseServiceClient } from "@/lib/supabase/service";
-import type { MemberRow } from "@/lib/supabase/types";
+import type { EnquiryRow, MemberRow } from "@/lib/supabase/types";
 
 export const SHEET_HEADERS = [
   "Name",
@@ -406,4 +406,143 @@ export async function syncUnsyncedMembers(limit = 50): Promise<{
   });
 
   return { configured: true, processed: pending.length, synced, failed };
+}
+
+export const ENQUIRY_SHEET_HEADERS = [
+  "Submitted At (IST)",
+  "Kind",
+  "Topic",
+  "Name",
+  "Email",
+  "Phone",
+  "Mode",
+  "Preferred Date / Timing",
+  "Locality",
+  "Company",
+  "Team Size",
+  "Status",
+  "Notes / Message",
+] as const;
+
+export function enquiryToSheetRow(enquiry: EnquiryRow): string[] {
+  const combinedNotes = [enquiry.message, enquiry.notes]
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .join(" | ");
+
+  return [
+    formatIstTimestamp(enquiry.created_at),
+    enquiry.kind,
+    escapeSpreadsheetCell(enquiry.target_title || enquiry.target_id || ""),
+    escapeSpreadsheetCell(enquiry.full_name),
+    escapeSpreadsheetCell(enquiry.email),
+    enquiry.phone,
+    enquiry.mode ?? "",
+    escapeSpreadsheetCell(enquiry.preferred_date_text),
+    escapeSpreadsheetCell(enquiry.locality),
+    escapeSpreadsheetCell(enquiry.company_name),
+    escapeSpreadsheetCell(enquiry.team_size),
+    enquiry.status,
+    escapeSpreadsheetCell(combinedNotes),
+  ];
+}
+
+export async function syncEnquiryToGoogleSheet(enquiry: EnquiryRow): Promise<boolean> {
+  if (process.env.GOOGLE_SHEETS_SYNC_ENQUIRIES !== "1") {
+    return false;
+  }
+
+  const config = getSheetsConfig();
+  if (!config) {
+    return false;
+  }
+
+  const tabName = process.env.GOOGLE_SHEETS_ENQUIRIES_TAB_NAME?.trim() || "Enquiries";
+
+  try {
+    const accessToken = await getAccessToken(config.email, config.privateKey);
+    const metaRes = await fetch(
+      `https://sheets.googleapis.com/v4/spreadsheets/${config.sheetId}?fields=sheets.properties.title`,
+      {
+        headers: { Authorization: `Bearer ${accessToken}` },
+        cache: "no-store",
+      }
+    );
+    if (!metaRes.ok) {
+      throw new Error(`Sheets metadata error: HTTP ${metaRes.status}`);
+    }
+
+    const meta = (await metaRes.json()) as {
+      sheets?: Array<{ properties?: { title?: string } }>;
+    };
+    const existingTabs = (meta.sheets ?? []).map((s) => s.properties?.title?.trim() ?? "");
+
+    if (!existingTabs.includes(tabName)) {
+      const addRes = await fetch(
+        `https://sheets.googleapis.com/v4/spreadsheets/${config.sheetId}:batchUpdate`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            requests: [{ addSheet: { properties: { title: tabName } } }],
+          }),
+          cache: "no-store",
+        }
+      );
+      if (!addRes.ok) {
+        throw new Error(`Sheets create tab failed: HTTP ${addRes.status}`);
+      }
+    }
+
+    const headerRange = encodeURIComponent(`'${tabName}'!A1:M1`);
+    const headerReadRes = await fetch(
+      `https://sheets.googleapis.com/v4/spreadsheets/${config.sheetId}/values/${headerRange}`,
+      {
+        headers: { Authorization: `Bearer ${accessToken}` },
+        cache: "no-store",
+      }
+    );
+    const headerData = (headerReadRes.ok ? await headerReadRes.json() : {}) as {
+      values?: string[][];
+    };
+    if ((headerData.values?.[0] ?? []).length < ENQUIRY_SHEET_HEADERS.length) {
+      await fetch(
+        `https://sheets.googleapis.com/v4/spreadsheets/${config.sheetId}/values/${headerRange}?valueInputOption=RAW`,
+        {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ values: [[...ENQUIRY_SHEET_HEADERS]] }),
+          cache: "no-store",
+        }
+      );
+    }
+
+    const appendRange = encodeURIComponent(`'${tabName}'!A:M`);
+    const appendRes = await fetch(
+      `https://sheets.googleapis.com/v4/spreadsheets/${config.sheetId}/values/${appendRange}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ values: [enquiryToSheetRow(enquiry)] }),
+        cache: "no-store",
+      }
+    );
+    if (!appendRes.ok) {
+      throw new Error(`Sheets enquiry append failed: HTTP ${appendRes.status}`);
+    }
+
+    return true;
+  } catch (err) {
+    logError("sheets_sync_enquiry_failed", err, { enquiryId: enquiry.id });
+    return false;
+  }
 }

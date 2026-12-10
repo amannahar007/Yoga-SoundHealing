@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCourseBySlug, getEnabledCourses, siteContent } from "@content/site";
+import { EnquiryForm } from "@/components/EnquiryForm";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { calculateSavingsInr, formatInr } from "@/lib/format";
@@ -223,13 +224,25 @@ export default async function CourseDetailPage({
                   <span>Ask Next Batch Dates on WhatsApp</span>
                 </TrackedWhatsAppLink>
               ) : null}
-              <Link href="/contact" className="btn-secondary w-full">
+              <a href="#enquire" className="btn-secondary w-full">
                 Enquire by Form
-              </Link>
+              </a>
             </div>
           </div>
         </aside>
       </div>
+
+      <section id="enquire" className="mt-14 border-t hairline pt-12">
+        <EnquiryForm
+          kind="course"
+          targetType="course"
+          targetId={course.slug}
+          targetTitle={course.title}
+          heading={`Enquire About ${course.title}`}
+          description="Share your contact details to receive upcoming batch dates, timings, and enrolment guidance."
+          submitLabel="Submit Course Enquiry"
+        />
+      </section>
     </div>
   );
 }
