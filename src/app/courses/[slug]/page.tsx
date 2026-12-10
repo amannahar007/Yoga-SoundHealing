@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCourseBySlug, getEnabledCourses, siteContent } from "@content/site";
+import {
+  getCourseBySlug,
+  getEnabledCourses,
+  isCatalogItemDirectPurchaseEnabled,
+  siteContent,
+} from "@content/site";
+import { BuyNowButton } from "@/components/BuyNowButton";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
@@ -51,6 +57,11 @@ export default async function CourseDetailPage({
   }
 
   const saving = calculateSavingsInr(course.priceInr, course.compareAtInr);
+  const directPurchaseReady = isCatalogItemDirectPurchaseEnabled({
+    kind: "course",
+    buyEnabled: course.buyEnabled,
+    priceInr: course.priceInr,
+  });
   const courseWa = buildWhatsAppUrl({
     message: `Hi, I would like to know the next batch dates and enrolment details for ${course.title}.`,
   });
@@ -213,12 +224,19 @@ export default async function CourseDetailPage({
             </dl>
 
             <div className="mt-6 flex flex-col gap-3">
+              {directPurchaseReady ? (
+                <BuyNowButton
+                  targetType="course"
+                  targetId={course.slug}
+                  label={`Enrol & Pay ${formatInr(course.priceInr!)}`}
+                />
+              ) : null}
               {courseWa ? (
                 <TrackedWhatsAppLink
                   href={courseWa}
                   location="course_detail"
                   classId={course.slug}
-                  className="btn-primary w-full gap-2"
+                  className={directPurchaseReady ? "btn-secondary w-full gap-2" : "btn-primary w-full gap-2"}
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>Ask Next Batch Dates on WhatsApp</span>

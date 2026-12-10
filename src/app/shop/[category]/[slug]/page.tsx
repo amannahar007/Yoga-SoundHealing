@@ -9,6 +9,7 @@ import {
   shopProducts,
   siteContent,
 } from "@content/site";
+import { BuyNowButton } from "@/components/BuyNowButton";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
@@ -257,12 +258,19 @@ export default async function ShopProductPage({
             ) : null}
 
             <div className="mt-6 flex flex-col gap-3">
+              {directPurchaseReady && typeof product.priceInr === "number" ? (
+                <BuyNowButton
+                  targetType="product"
+                  targetId={product.id}
+                  label={`Buy Now (${formatInr(product.priceInr)})`}
+                />
+              ) : null}
               {waHref ? (
                 <TrackedWhatsAppLink
                   href={waHref}
                   location="shop_product_detail"
                   classId={product.id}
-                  className="btn-primary w-full gap-2"
+                  className={directPurchaseReady ? "btn-secondary w-full gap-2" : "btn-primary w-full gap-2"}
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>WhatsApp Enquiry</span>

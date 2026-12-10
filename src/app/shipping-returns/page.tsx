@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function ShippingReturnsPage() {
-  const { brand, contact, legal, shipping } = siteContent;
+  const { brand, contact, legal, location, shipping } = siteContent;
   const entityDisplay = legal.entityName || brand.name;
 
   return (
@@ -21,7 +21,11 @@ export default function ShippingReturnsPage() {
       </p>
       <h1 className="mt-3 text-4xl font-medium sm:text-5xl">Shipping &amp; Returns</h1>
       <p className="mt-3 text-sm text-[var(--green-muted)]">
-        Applies to {entityDisplay}. Policy version: {legal.policyVersion}
+        Applies to {entityDisplay}
+        {contact.addressLine
+          ? `, ${contact.addressLine}, ${location.city}${contact.postalCode ? ` ${contact.postalCode}` : ""}`
+          : `, ${location.city}`}
+        . Policy version: {legal.policyVersion}
         {legal.effectiveDate ? `, effective ${legal.effectiveDate}` : ""}
       </p>
 
@@ -61,6 +65,9 @@ export default function ShippingReturnsPage() {
             </p>
           ) : null}
           <p className="mt-3">
+            {legal.grievanceContactName
+              ? `Grievance officer: ${legal.grievanceContactName}. `
+              : ""}
             For order questions, contact{" "}
             <a
               href={`mailto:${contact.email}`}

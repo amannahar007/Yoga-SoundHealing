@@ -9,8 +9,17 @@ function isBlank(value: string | null | undefined): boolean {
   return !value || value.trim().length === 0;
 }
 
-export function validateSiteContent(content: SiteContent = siteContent): ValidationIssue[] {
+export interface ValidateSiteContentOptions {
+  paymentsEnabled?: boolean;
+}
+
+export function validateSiteContent(
+  content: SiteContent = siteContent,
+  options: ValidateSiteContentOptions = {}
+): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
+  const paymentsEnabled =
+    options.paymentsEnabled ?? process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "1";
 
   if (isBlank(content.domain.siteUrl)) {
     issues.push({ field: "domain.siteUrl", reason: "Production domain URL is empty." });
@@ -103,14 +112,41 @@ export function validateSiteContent(content: SiteContent = siteContent): Validat
     });
   }
 
+  if (paymentsEnabled) {
+    if (isBlank(content.legal.grievanceContactName)) {
+      issues.push({
+        field: "legal.grievanceContactName",
+        reason:
+          "Grievance contact name is required when online payments are enabled (Consumer Protection E-Commerce Rules).",
+      });
+    }
+    if (isBlank(content.legal.cancellationAndRefundPolicy)) {
+      issues.push({
+        field: "legal.cancellationAndRefundPolicy",
+        reason: "Cancellation and refund policy text is required when online payments are enabled.",
+      });
+    }
+    if (
+      content.shipping.configured &&
+      (isBlank(content.shipping.processingDaysText) || isBlank(content.shipping.deliveryWindowText))
+    ) {
+      issues.push({
+        field: "shipping.processingDaysText",
+        reason:
+          "Shipping processing and delivery window details are required when physical shipping is configured.",
+      });
+    }
+  }
+
   return issues;
 }
 
 export function runContentGate(
   content: SiteContent = siteContent,
-  allowPendingContent = process.env.ALLOW_PENDING_CONTENT === "1"
+  allowPendingContent = process.env.ALLOW_PENDING_CONTENT === "1",
+  options: ValidateSiteContentOptions = {}
 ): { passed: boolean; issues: ValidationIssue[] } {
-  const issues = validateSiteContent(content);
+  const issues = validateSiteContent(content, options);
 
   if (issues.length === 0) {
     console.log("[prebuild] All required fields in content/site.ts are populated.");

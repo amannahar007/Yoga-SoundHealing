@@ -238,6 +238,32 @@ async function main() {
       JSON.stringify({ route: "/api/admin/members/test-id unauth", status: adminPatchUnauth.status })
     );
     if (adminPatchUnauth.status !== 403) failed = true;
+
+    const paymentCreateUnauth = await fetch(`${base}/api/payments/create-order`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ items: [{ targetType: "course", targetId: "self-healing-course", quantity: 1 }] }),
+    });
+    console.log(
+      JSON.stringify({ route: "/api/payments/create-order guard", status: paymentCreateUnauth.status })
+    );
+    if (paymentCreateUnauth.status !== 401 && paymentCreateUnauth.status !== 503) failed = true;
+
+    const webhookBad = await fetch(`${base}/api/payments/webhook`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-razorpay-signature": "invalid" },
+      body: "{}",
+    });
+    console.log(
+      JSON.stringify({ route: "/api/payments/webhook guard", status: webhookBad.status })
+    );
+    if (webhookBad.status !== 400 && webhookBad.status !== 503) failed = true;
+
+    const downloadUnauth = await fetch(`${base}/api/account/downloads/test-id`);
+    console.log(
+      JSON.stringify({ route: "/api/account/downloads guard", status: downloadUnauth.status })
+    );
+    if (downloadUnauth.status !== 401) failed = true;
   } finally {
     child.kill();
   }

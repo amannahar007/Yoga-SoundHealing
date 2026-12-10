@@ -28,6 +28,10 @@ In each project's SQL Editor, run the migrations in order:
 4. `supabase/migrations/0004_admin_crm_status_notes.sql`
 5. `supabase/migrations/0005_auth_profiles_and_member_link.sql`
 6. `supabase/migrations/0006_enquiries.sql`
+7. `supabase/migrations/0007_orders_payments_digital_delivery.sql`
+
+### Private Digital Product Delivery Bucket
+When enabling online digital product purchases (`kind: "digital"` + `buyEnabled: true`), create a private Storage bucket named `digital-products` (**Public = OFF**) in Supabase Dashboard -> Storage and upload files at paths matching `shopProducts[].digitalStoragePath`. Signed URLs are generated server-side for 60 seconds via `/api/account/downloads/[orderItemId]` only for paid orders.
 
 ### Persistent Auth & OTP Settings in Supabase Dashboard
 Keep users logged in cleanly across hours and browser restarts:

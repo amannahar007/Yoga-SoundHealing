@@ -21,7 +21,11 @@ export default function RefundPolicyPage() {
       </p>
       <h1 className="mt-3 text-4xl font-medium sm:text-5xl">Cancellation &amp; Refund Policy</h1>
       <p className="mt-3 text-sm text-[var(--green-muted)]">
-        Issued by {entityDisplay}, {location.city}. Policy version: {legal.policyVersion}
+        Issued by {entityDisplay}
+        {contact.addressLine
+          ? `, ${contact.addressLine}, ${location.city}${contact.postalCode ? ` ${contact.postalCode}` : ""}`
+          : `, ${location.city}`}
+        . Policy version: {legal.policyVersion}
         {legal.effectiveDate ? `, effective ${legal.effectiveDate}` : ""}
       </p>
 

@@ -33,4 +33,23 @@ describe("content gate (scripts/check-content.ts)", () => {
     errSpy.mockRestore();
     warnSpy.mockRestore();
   });
+
+  it("enforces e-commerce legal and grievance fields when payments are enabled", () => {
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const baseResult = validateSiteContent(siteContent, { paymentsEnabled: false });
+    const paymentsResult = validateSiteContent(siteContent, { paymentsEnabled: true });
+
+    const paymentFields = paymentsResult.map((i) => i.field);
+    expect(paymentFields).toContain("legal.entityName");
+    expect(paymentFields).toContain("contact.addressLine");
+    expect(paymentFields).toContain("legal.grievanceContactName");
+    expect(paymentFields).toContain("legal.cancellationAndRefundPolicy");
+    expect(paymentsResult.length).toBeGreaterThan(baseResult.length);
+
+    const prodWithPayments = runContentGate(siteContent, false, { paymentsEnabled: true });
+    expect(prodWithPayments.passed).toBe(false);
+
+    errSpy.mockRestore();
+  });
 });
