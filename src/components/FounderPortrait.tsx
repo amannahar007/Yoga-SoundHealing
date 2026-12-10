@@ -22,9 +22,11 @@ export function FounderPortrait({
             alt={photo.alt}
             width={photo.width}
             height={photo.height}
-            sizes="(max-width: 768px) 100vw, 380px"
+            sizes="(max-width: 640px) 340px, 380px"
+            quality={70}
             className="h-full w-full object-cover object-top"
             priority={priority}
+            fetchPriority={priority ? "high" : undefined}
           />
         </div>
       ) : (

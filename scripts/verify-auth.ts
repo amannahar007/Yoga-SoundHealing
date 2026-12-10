@@ -35,11 +35,12 @@ async function main() {
     });
     assert.ifError(link1.error);
     const tokenHash1 = link1.data?.properties?.hashed_token;
+    const verificationType1 = link1.data?.properties?.verification_type ?? "magiclink";
     assert.ok(tokenHash1, "Expected hashed_token on first login");
 
     const login1 = await client.auth.verifyOtp({
       token_hash: tokenHash1,
-      type: "magiclink",
+      type: verificationType1 as "magiclink" | "signup" | "email",
     });
     assert.ifError(login1.error);
     assert.ok(login1.data.user?.id, "Expected user id after first verifyOtp");
@@ -73,11 +74,12 @@ async function main() {
     });
     assert.ifError(link2.error);
     const tokenHash2 = link2.data?.properties?.hashed_token;
+    const verificationType2 = link2.data?.properties?.verification_type ?? "magiclink";
     assert.ok(tokenHash2, "Expected hashed_token on second login");
 
     const login2 = await client.auth.verifyOtp({
       token_hash: tokenHash2,
-      type: "magiclink",
+      type: verificationType2 as "magiclink" | "signup" | "email",
     });
     assert.ifError(login2.error);
     assert.equal(

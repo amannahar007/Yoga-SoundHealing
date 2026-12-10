@@ -1,6 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { getEnabledCourses, getEnabledServices, siteContent } from "../content/site";
+import {
+  getEnabledCourses,
+  getEnabledServices,
+  shopCategories,
+  siteContent,
+} from "../content/site";
 
 interface GateCheck {
   name: string;
@@ -70,6 +75,7 @@ async function checkRemoteUrl(baseUrl: string): Promise<GateCheck[]> {
     "/courses",
     ...getEnabledCourses().map((item) => `/courses/${item.slug}`),
     "/shop",
+    ...shopCategories.slice(0, 3).map((item) => `/shop/${item.id}`),
     "/pricing",
     "/faq",
     "/contact",

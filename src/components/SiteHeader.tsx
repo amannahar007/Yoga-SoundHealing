@@ -57,7 +57,7 @@ export function SiteHeader() {
           className="inline-flex items-center py-1 pr-3 focus-visible:outline-2"
           aria-label="Ojaswani Yoga & Soundhealing home"
         >
-          <BrandLogo variant="header" priority />
+          <BrandLogo variant="header" />
         </Link>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-4 lg:gap-5 md:flex">

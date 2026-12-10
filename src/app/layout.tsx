@@ -24,11 +24,6 @@ const cormorant = localFont({
       weight: "500",
       style: "normal",
     },
-    {
-      path: "../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2",
-      weight: "600",
-      style: "normal",
-    },
   ],
   variable: "--font-heading",
   display: "swap",
@@ -37,11 +32,6 @@ const cormorant = localFont({
 
 const jost = localFont({
   src: [
-    {
-      path: "../../node_modules/@fontsource/jost/files/jost-latin-300-normal.woff2",
-      weight: "300",
-      style: "normal",
-    },
     {
       path: "../../node_modules/@fontsource/jost/files/jost-latin-400-normal.woff2",
       weight: "400",
@@ -63,11 +53,6 @@ const sourceSans = localFont({
     {
       path: "../../node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2",
       weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-500-normal.woff2",
-      weight: "500",
       style: "normal",
     },
     {
@@ -156,7 +141,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             Skip to main content
           </a>
           <SiteHeader />
-          <main id="main-content" className="page-enter flex-1">
+          <main id="main-content" className="flex-1">
             {children}
           </main>
           <SiteFooter />

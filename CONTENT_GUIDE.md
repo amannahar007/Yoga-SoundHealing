@@ -1,85 +1,48 @@
 # Content Guide
 
-All website copy, offerings, pricing, FAQs, photos, and testimonials live in `content/site.ts`. Never add fake or placeholder data; empty arrays and empty strings cause sections to stay hidden automatically.
+All website copy, founder details, services, courses, shop products, pricing, FAQs, photos, and testimonials live under `content/` (`founder.ts`, `services.ts`, `courses.ts`, `shop.ts`, re-exported from `site.ts`). Never add fake or placeholder data; empty arrays and empty strings cause sections or purchase controls to stay hidden automatically.
 
 ---
 
-## 1. Enabling or Disabling a Class (`classes[]`)
-Each item in `siteContent.classes` has `enabled: true | false`.
-- Keep `zumba` set to `enabled: false` until the client confirms Zumba licence/authorisation.
-- When `enabled` is `false`, the class is omitted from Home, `/classes`, `/classes/[id]`, `/join`, and `sitemap.xml`.
-- Fill `duration`, `priceInr`, and `schedule` once confirmed:
-```ts
-{
-  id: "yoga-women",
-  enabled: true,
-  title: "Yoga for Women",
-  audience: "Women",
-  category: "Yoga",
-  modes: ["Online", "Offline"],
-  summary: "Yoga sessions for women focused on fitness, relaxation, and wellness.",
-  duration: "60 minutes",
-  priceInr: "INR 2,000 / month",
-  schedule: [
-    { days: "Monday to Friday", time: "07:00 AM to 08:00 AM", mode: "Offline" },
-  ],
-}
-```
+## 1. Enabling Services & Confirming Zumba (`content/services.ts`)
+Each item in `serviceItems` has `enabled: true | false`, `priceInr?: number`, `duration: string`, and `schedule: ServiceScheduleSlot[]`.
+- Keep `zumba-classes` set to `enabled: false` (`needsClientConfirmation: "zumba-licence"`) until written Zumba licence/authorisation confirmation is received from the client. `"Dance Fitness"` remains enabled cleanly without trademark infringement.
+- Disabled items return HTTP `404` and are automatically omitted from navigation, `/services`, `/join`, and `sitemap.xml`.
+- Fill `duration`, `priceInr` (number), and `schedule` once timings and fees are confirmed.
 
 ---
 
-## 2. Packages & Pricing (`packages[]` and `offers`)
-- Leave `packages: []` until fees are finalised (the site displays `"Fees shared on WhatsApp"` cleanly).
-- Add packages like this:
-```ts
-packages: [
-  {
-    id: "monthly-yoga",
-    title: "Monthly Group Yoga",
-    description: "Access to regular weekday group sessions.",
-    priceInr: "INR 2,500",
-    validity: "1 month",
-    classIds: ["yoga-women", "yoga-men"],
-    paymentUrl: "", // Optional Razorpay or UPI link; button only appears if non-empty
-  },
-],
-offers: {
-  freeTrialEnabled: false, // Set to true only if client explicitly offers a free trial
-  freeTrialLabel: "", // Example: "Book a complimentary trial class"
-},
-```
+## 2. Courses & Teacher Training (`content/courses.ts`)
+- Each entry in `courseItems` supports `priceInr`, `compareAtInr` (only set when the higher reference price was genuinely charged previously; rendered via `<s>` with derived `Save ₹...` calculation), `durationLabel`, `nextBatchText`, `curriculum`, `buyEnabled`, and `enabled`.
+- Omit `curriculum` whenever a curriculum has not yet been provided (do not invent syllabus modules).
+- Keep the nutrition module note factual and educational (not medical advice).
 
 ---
 
-## 3. Photos & Gallery (`media.photos` and `media.gallery`)
-- Place real, client-approved photos inside `public/photos/` with explicit pixel `width` and `height`.
-- Add entries to `media.photos` (`section`: `"home"`, `"about"`, `"classes"`, `"instructor"`) or `media.gallery` (`section: "gallery"`).
+## 3. Shop Products & Digital Files (`content/shop.ts`)
+- Physical products show `"Price on WhatsApp"` until `priceInr` is supplied.
+- Direct `"Buy Now"` checkout unlocks only when ALL conditions hold:
+  1. `NEXT_PUBLIC_PAYMENTS_ENABLED=1`
+  2. `product.buyEnabled = true` and numeric `product.priceInr > 0`
+  3. For `kind: "digital"`: `product.digitalStoragePath` is set and uploaded to the private Supabase Storage bucket `digital-products`.
+  4. For `kind: "physical"`: `siteContent.shipping.configured = true` (along with flat/free shipping rates and serviceable PIN codes in `content/site.ts`).
+- Do **not** add `"Recorded Workshops"` to digital products.
+
+---
+
+## 4. Photos & Gallery (`public/founder/`, `public/photos/`, `content/shop.ts`)
+- The current founder portrait lives at `public/founder/ojaswani-sharma.jpg.jpeg` (`1086 x 1448`). Replace only with a client-supplied photo and update exact dimensions in `content/founder.ts`.
+- Place studio/session photos in `public/photos/` and add entries to `siteContent.media.photos` or `siteContent.media.gallery` with exact pixel `width` and `height`.
+- Add real product images into `shopProducts[].images` (`src`, `alt`, `width`, `height`). When `images` is empty, branded typographic tiles with line icons render automatically.
 - Never use stock photos or AI-generated imagery.
 
 ---
 
-## 4. FAQs (`faq[]`)
-- Items with `requiresClientFacts: false` appear immediately when added.
-- Items with `requiresClientFacts: true` should only be added after the client confirms the exact facts (fees, cancellation terms, missed class policy, studio address).
-- Avoid em dashes, en dashes, emojis, and medical claims (`cures`, `heals`, `treats`).
+## 5. Collecting Genuine Testimonials (`testimonials[]` & Verified Reviews)
+Verified students and paid buyers can submit reviews directly when signed in via product/course/service pages (`public.reviews`), moderated under `/admin` -> `Reviews`. Never invent or paraphrase fake reviews. For external written testimonials in `siteContent.testimonials`:
 
----
-
-## 5. Collecting Genuine Testimonials (`testimonials[]`)
-**Never invent or paraphrase fake reviews.** Follow these steps to add real student reviews:
-
-1. **Ask after 4+ weeks of classes:** Send a short message on WhatsApp:
-   > "Hi [Name], thank you for practicing with Ojaswani Yoga & Soundhealing. If you would like to share a few genuine lines about your class experience for our website, please reply with your short review and confirm if we may show your first name."
-2. **Keep written consent:** Save a screenshot or archived export of the student's message confirming permission to publish their review and name (or initials).
-3. **Verify copy rules:** Keep the student's genuine wording, do not add medical treatment claims (remove or ask them to clarify claims of curing illness), and avoid em/en dashes.
-4. **Add to `content/site.ts`:**
-```ts
-testimonials: [
-  {
-    name: "Priya M.",
-    text: "The evening sessions help me unwind after work and keep my routine consistent.",
-    classId: "yoga-women",
-    date: "2026-12",
-  },
-],
-```
+1. **Ask after 4+ weeks of classes:**
+   > "Hi [Name], thank you for practicing with Ojaswani Yoga & Soundhealing. If you would like to share a few genuine lines about your session experience for our website, please reply with your short review and confirm if we may display your first name."
+2. **Keep written consent:** Archive a screenshot or export of written permission.
+3. **Follow copy rules:** Avoid em/en dashes, emojis, and medical claims (`cures`, `heals`, `treats`, or promises about relieving medical conditions).
+4. **Update `content/site.ts`** cleanly under `testimonials`.

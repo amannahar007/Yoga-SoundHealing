@@ -93,17 +93,25 @@ Create two separate Google Sheets (one **Staging** sheet, one **Production** she
 5. How automatic sync works:
    - On `/join` submit: Postgres (`members`) saves the row immediately (`sheet_synced_at` is `null`), then Next.js `after()` triggers an asynchronous background sync to append columns `A` through `O` (`Verified = no`, `Status = New`) and sets `sheet_synced_at`.
    - On email verification (`/auth/callback`): `email_verified_at` is set and `sheet_synced_at` is reset to `null`, triggering `after()` to update that exact email/name/child composite key row in Google Sheets from `no` to `yes` without duplicating the row.
-   - On Admin CRM edits (`PATCH /api/admin/members/[id]`): `status` and `notes` updates reset `sheet_synced_at` to `null` and trigger `after()` sync so columns `N` (`Status`) and `O` (`Notes`) stay up to date.
+- On Admin CRM edits (`PATCH /api/admin/members/[id]`): `status` and `notes` updates reset `sheet_synced_at` to `null` and trigger `after()` sync so columns `N` (`Status`) and `O` (`Notes`) stay up to date.
+   - Optional Enquiries tab sync: set `GOOGLE_SHEETS_SYNC_ENQUIRIES=1` and `GOOGLE_SHEETS_ENQUIRIES_TAB_NAME=Enquiries` to append `/api/enquiries` leads asynchronously as well.
    - Reliability safety net: `vercel.json` schedules `/api/cron/sync-sheets` every 5 minutes (authenticated via `CRON_SECRET`) to retry any unsynced rows (`sheet_synced_at is null`).
-   - Admins can also view live Realtime updates, filter by class/status, edit status and notes, click WhatsApp quick-reply per lead, trigger manual sync, and download `.xlsx` from `/admin`.
+   - Admins manage Leads, Enquiries, Orders, Reviews moderation, and Customers from `/admin` and download a multi-sheet `.xlsx` export from `/api/admin/export`.
 
-## 5. Cloudflare Turnstile & Hosting (Vercel Pro)
+## 5. Razorpay Payments (UPI & Cards)
+1. Complete Razorpay Merchant KYC and set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `NEXT_PUBLIC_RAZORPAY_KEY_ID`, and `RAZORPAY_WEBHOOK_SECRET` in Vercel environment variables.
+2. Register `https://your-canonical-domain/api/payments/webhook` in the Razorpay Dashboard Webhooks panel for events `payment.captured`, `order.paid`, `payment.failed`, and `refund.processed`.
+3. Only set `NEXT_PUBLIC_PAYMENTS_ENABLED=1` after filling required e-commerce legal fields (`legal.entityName`, `contact.addressLine`, `legal.grievanceContactName`, `legal.cancellationAndRefundPolicy`) so `npm run prebuild` succeeds in production.
+
+## 6. Cloudflare Turnstile & Hosting (Vercel Pro)
 1. Create Turnstile widgets in Cloudflare (separate Staging and Production keys; set allowed hostnames).
 2. Connect the GitHub repository to **Vercel Pro** (allows commercial use).
 3. Configure all variables from `.env.example` in Vercel Environment Variables (`Production` vs `Preview`/Staging). Set optional `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_META_PIXEL_ID` only if analytics are wanted; scripts remain blocked until visitors click Accept on the cookie banner.
 4. Attach the custom domain in Vercel Project -> Settings -> Domains, enable HTTPS, and configure `www` <-> apex redirect to match `siteContent.domain.canonicalHost`.
 
-## 6. Monitoring & Backups
-- **Sentry**: Set `NEXT_PUBLIC_SENTRY_DSN` and `SENTRY_DSN` (PII scrubbing is enabled in `src/instrumentation.ts` and `src/instrumentation-client.ts`).
-- **Uptime monitor**: Point external monitor (e.g. Better Stack / UptimeRobot) at `https://your-domain/` and `https://your-domain/api/health`, plus `/join`.
-- **Daily backup**: Set GitHub repository secrets `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `BACKUP_ENCRYPTION_PASSPHRASE` for `.github/workflows/daily-backup.yml`.
+## 7. Verification, Monitoring & Backups
+- **Auth verification script (staging):** Run `npx tsx scripts/verify-auth.ts` against staging credentials.
+- **Mobile Lighthouse:** Run `npx tsx scripts/run-lighthouse.ts` against a clean build (requires Chrome/Edge) and verify >= 90 across Performance, Accessibility, Best Practices, and SEO.
+- **Sentry:** Set `NEXT_PUBLIC_SENTRY_DSN` and `SENTRY_DSN` (PII scrubbing is enabled in `src/instrumentation.ts` and `src/instrumentation-client.ts`).
+- **Uptime monitor:** Point external monitor (e.g. Better Stack / UptimeRobot) at `https://your-domain/`, `https://your-domain/api/health`, and `/join`.
+- **Daily backup:** Set GitHub repository secrets `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `BACKUP_ENCRYPTION_PASSPHRASE` for `.github/workflows/daily-backup.yml`.

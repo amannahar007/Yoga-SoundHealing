@@ -9,7 +9,6 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
 import { getSupabasePublicConfig } from "@/lib/supabase/config";
 import type { ProfileRow } from "@/lib/supabase/types";
 
@@ -77,33 +76,51 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void refreshSession();
-
     if (!getSupabasePublicConfig()) {
       setLoading(false);
       return;
     }
 
-    const supabase = getSupabaseBrowserClient();
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_OUT") {
-        setUser(null);
-        setProfile(null);
-        setIsAdmin(false);
-        return;
-      }
-      if (
-        (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "USER_UPDATED") &&
-        session?.user
-      ) {
-        void refreshSession();
-      }
+    // Skip eager network fetch & Supabase JS hydration on unauthenticated initial page loads.
+    // Any active Supabase SSR session has at least one `sb-` cookie readable in document.cookie.
+    const hasSessionCookie =
+      typeof document !== "undefined" && /(?:^|;\s*)sb-[^=]+=/.test(document.cookie);
+
+    if (!hasSessionCookie) {
+      setLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+
+    void refreshSession();
+
+    void import("@/lib/supabase/browser").then(({ getSupabaseBrowserClient }) => {
+      if (cancelled) return;
+      const supabase = getSupabaseBrowserClient();
+      const {
+        data: { subscription },
+      } = supabase.auth.onAuthStateChange((event, session) => {
+        if (event === "SIGNED_OUT") {
+          setUser(null);
+          setProfile(null);
+          setIsAdmin(false);
+          return;
+        }
+        if (
+          (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "USER_UPDATED") &&
+          session?.user
+        ) {
+          void refreshSession();
+        }
+      });
+      unsubscribe = () => subscription.unsubscribe();
     });
 
     return () => {
-      subscription.unsubscribe();
+      cancelled = true;
+      unsubscribe?.();
     };
   }, [refreshSession]);
 
@@ -112,6 +129,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
    */
   const signOut = useCallback(async () => {
     if (getSupabasePublicConfig()) {
+      const { getSupabaseBrowserClient } = await import("@/lib/supabase/browser");
       const supabase = getSupabaseBrowserClient();
       await supabase.auth.signOut();
     }

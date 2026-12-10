@@ -45,6 +45,7 @@ async function main() {
   try {
     if (shouldStartLocal) {
       await waitForHealth(`${targetUrl}/api/health`);
+      await fetch(targetUrl).catch(() => {});
     }
 
     const chromePath = findChromePath();
