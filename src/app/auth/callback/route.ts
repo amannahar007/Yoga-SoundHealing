@@ -3,7 +3,7 @@ import { after, NextResponse } from "next/server";
 import { logError, logInfo } from "@/lib/logger";
 import { sanitizeNextPath } from "@/lib/security/redirect";
 import { syncUnsyncedMembers } from "@/lib/sheets/sync";
-import { getPublicSiteUrl } from "@/lib/site-config";
+import { resolveRequestOrigin } from "@/lib/site-config";
 import { syncUserProfileAndMemberLink } from "@/lib/supabase/profile";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { getSupabaseServiceClient } from "@/lib/supabase/service";
@@ -20,7 +20,7 @@ export async function GET(request: Request) {
   const errorRedirectPath = nextPath.startsWith("/join")
     ? "/join?error=verification"
     : "/login?error=verification";
-  const siteUrl = getPublicSiteUrl();
+  const siteUrl = resolveRequestOrigin(request);
 
   const headers = { "Cache-Control": "no-store, private, max-age=0" };
 

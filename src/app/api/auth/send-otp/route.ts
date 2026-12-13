@@ -4,7 +4,7 @@ import { logError, logWarn } from "@/lib/logger";
 import { enforceRateLimit } from "@/lib/security/rate-limit";
 import { sanitizeNextPath } from "@/lib/security/redirect";
 import { verifyTurnstileToken } from "@/lib/security/turnstile";
-import { getPublicSiteUrl } from "@/lib/site-config";
+import { resolveRequestOrigin } from "@/lib/site-config";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { E164_REGEX, INDIAN_MOBILE_REGEX, normalizePhoneNumber } from "@/lib/validation/signup";
 
@@ -119,7 +119,7 @@ export async function POST(request: Request) {
     const safeNext = sanitizeNextPath(parsed.data.nextPath, "/account");
 
     if (parsed.data.channel === "email") {
-      const siteUrl = getPublicSiteUrl();
+      const siteUrl = resolveRequestOrigin(request);
       const { error } = await supabase.auth.signInWithOtp({
         email: parsed.data.identifier,
         options: {

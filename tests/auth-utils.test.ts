@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { sanitizeNextPath } from "../src/lib/security/redirect";
+import { resolveRequestOrigin } from "../src/lib/site-config";
 import {
   applyPersistentCookieOptions,
   LONG_SESSION_MAX_AGE,
@@ -60,5 +61,13 @@ describe("Auth persistence, redirect sanitization, and signOut safety", () => {
       readFileSync(file, "utf8").includes(".auth.signOut(")
     );
     expect(matches.map((m) => path.basename(m))).toEqual(["AuthProvider.tsx"]);
+  });
+
+  it("keeps callback origins constrained to trusted local or preview hosts", () => {
+    const localReq = new Request("http://127.0.0.1:3000/api/auth/send-otp", { method: "POST" });
+    expect(resolveRequestOrigin(localReq)).toBe("http://127.0.0.1:3000");
+
+    const spoofedReq = new Request("https://evil.example/api/auth/send-otp", { method: "POST" });
+    expect(resolveRequestOrigin(spoofedReq)).toBe("http://localhost:3000");
   });
 });

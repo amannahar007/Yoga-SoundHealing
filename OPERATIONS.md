@@ -43,7 +43,29 @@ Keep users logged in cleanly across hours and browser restarts:
    - Keep **Single session per user** **OFF**.
    - Keep default JWT expiry (`3600` seconds) because `src/middleware.ts` refreshes rotating refresh tokens automatically into `400`-day cookies (`maxAge: 34560000`).
 2. **Authentication -> Email Templates:**
-   - Include `{{ .Token }}` inside both **Magic Link** and **Confirm signup** email templates alongside `{{ .ConfirmationURL }}` so users can sign in with a 6-digit OTP code or by clicking the email link.
+   - Default Supabase templates only show a `"Sign in"` link (`{{ .ConfirmationURL }}`) and omit the 6-digit OTP code.
+   - Open **Supabase Dashboard -> Authentication -> Email Templates** and update **both** **Magic Link** and **Confirm signup** so they display `{{ .Token }}` (and remove default boilerplate):
+     - **Magic Link** subject: `Your 6-digit sign-in code | Ojaswani Yoga & Soundhealing`
+     - **Magic Link** body:
+       ```html
+       <h2>Sign in to Ojaswani Yoga &amp; Soundhealing</h2>
+       <p>Enter this 6-digit code on the login page:</p>
+       <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px; margin: 16px 0;">{{ .Token }}</p>
+       <p>Or sign in directly from the link below:</p>
+       <p><a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=magiclink">Sign in to your account</a></p>
+       <p>This code expires shortly and can be used once.</p>
+       ```
+     - **Confirm signup** subject: `Confirm your email | Ojaswani Yoga & Soundhealing`
+     - **Confirm signup** body:
+       ```html
+       <h2>Welcome to Ojaswani Yoga &amp; Soundhealing</h2>
+       <p>Enter this 6-digit verification code to confirm your account:</p>
+       <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px; margin: 16px 0;">{{ .Token }}</p>
+       <p>Or confirm via link:</p>
+       <p><a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup">Confirm your account</a></p>
+       <p>This code expires shortly and can be used once.</p>
+       ```
+   - *(Note: Ensure your Supabase Dashboard **URL Configuration -> Site URL** is set to `http://localhost:3000` in staging/local or your live canonical `https://...` domain in production so `{{ .SiteURL }}` matches.)*
 3. **Authentication -> URL Configuration:**
    - Set **Site URL** to `https://your-canonical-domain`.
    - Add production, Vercel Preview, and `http://localhost:3000/auth/callback` (plus `http://localhost:3000/**` for staging/local) to **Redirect URLs**.
