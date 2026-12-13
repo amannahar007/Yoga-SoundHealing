@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { founderContent, siteContent } from "@content/site";
 import { FounderPortrait } from "@/components/FounderPortrait";
+import { GallerySection } from "@/components/GallerySection";
 import { LotusOrnament } from "@/components/LotusOrnament";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
@@ -45,8 +46,9 @@ export default function AboutPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
-      <script
+    <>
+      <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+        <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
@@ -183,7 +185,12 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-      </section>
-    </div>
+        </section>
+      </div>
+
+      <div className="border-t hairline">
+        <GallerySection />
+      </div>
+    </>
   );
 }

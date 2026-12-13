@@ -85,10 +85,14 @@ describe("Brand copy and HTML hygiene rules", () => {
 
     expect(siteContent.testimonials).toEqual([]);
     expect(siteContent.packages).toEqual([]);
-    expect(siteContent.media.gallery).toEqual([]);
+    expect(siteContent.media.gallery).toHaveLength(5);
+    expect(
+      siteContent.media.gallery.every((photo) => photo.src.startsWith("/founder/"))
+    ).toBe(true);
     expect(siteContent.offers.freeTrialEnabled).toBe(false);
 
     expect(TestimonialsSection()).toBeNull();
-    expect(GallerySection()).toBeNull();
+    expect(GallerySection({ photos: [] })).toBeNull();
+    expect(GallerySection()).not.toBeNull();
   });
 });

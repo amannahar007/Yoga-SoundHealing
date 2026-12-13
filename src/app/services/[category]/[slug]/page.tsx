@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -151,6 +152,27 @@ export default async function ServiceDetailPage({
 
       <div className="grid gap-8 md:grid-cols-12">
         <div className="space-y-8 md:col-span-7">
+          {item.image && item.image.aspect !== "portrait" ? (
+            <div className="overflow-hidden rounded-2xl border hairline bg-[var(--cream-light)] p-2 shadow-[var(--shadow-card)]">
+              <div className="overflow-hidden rounded-xl bg-[var(--cream-soft)] aspect-[16/9]">
+                <Image
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  width={item.image.width}
+                  height={item.image.height}
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  quality={75}
+                  style={
+                    item.image.objectPosition
+                      ? { objectPosition: item.image.objectPosition }
+                      : undefined
+                  }
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          ) : null}
+
           <section>
             <h2 className="text-2xl font-medium">Who It Is For</h2>
             <p className="mt-3 text-base leading-relaxed text-[var(--green)]">{item.whoItIsFor}</p>
@@ -185,7 +207,28 @@ export default async function ServiceDetailPage({
           ) : null}
         </div>
 
-        <aside className="md:col-span-5">
+        <aside className="space-y-6 md:col-span-5">
+          {item.image && item.image.aspect === "portrait" ? (
+            <div className="overflow-hidden rounded-2xl border hairline bg-[var(--cream-light)] p-2 shadow-[var(--shadow-card)]">
+              <div className="overflow-hidden rounded-xl bg-[var(--cream-soft)] aspect-[3/4]">
+                <Image
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  width={item.image.width}
+                  height={item.image.height}
+                  sizes="(max-width: 768px) 100vw, 380px"
+                  quality={75}
+                  style={
+                    item.image.objectPosition
+                      ? { objectPosition: item.image.objectPosition }
+                      : undefined
+                  }
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          ) : null}
+
           <div className="card-elevated p-6 sm:p-7">
             <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green-muted)]">
               Session Details

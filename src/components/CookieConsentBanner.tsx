@@ -15,14 +15,7 @@ export function CookieConsentBanner() {
 
   useEffect(() => {
     const existing = getCookieConsent();
-    if (existing) {
-      setChoice(existing);
-      return;
-    }
-    const timer = window.setTimeout(() => {
-      setChoice("pending" as unknown as CookieConsentChoice);
-    }, 150);
-    return () => window.clearTimeout(timer);
+    setChoice(existing ?? ("pending" as unknown as CookieConsentChoice));
   }, []);
 
   if (pathname?.startsWith("/admin")) {

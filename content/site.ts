@@ -44,9 +44,12 @@ export interface ClassOffering {
 export interface ClientPhoto {
   src: string;
   alt: string;
+  caption?: string;
   width: number;
   height: number;
   section: "home" | "about" | "classes" | "instructor" | "gallery";
+  orientation?: "portrait" | "landscape";
+  objectPosition?: string;
 }
 
 export interface TestimonialItem {
@@ -362,7 +365,58 @@ export const siteContent: SiteContent = {
           },
         ]
       : [],
-    gallery: [],
+    gallery: [
+      {
+        src: "/founder/IMG-20261003-WA0030.jpg.jpeg",
+        alt: "Ojaswani Sharma practicing Ustrasana camel pose outdoors on a yoga mat",
+        caption: "Ustrasana: Mindful outdoor practice",
+        width: 720,
+        height: 1280,
+        section: "gallery",
+        orientation: "portrait",
+        objectPosition: "50% 58%",
+      },
+      {
+        src: "/founder/WhatsApp Image 2026-12-13 at 6.44.58 PM.jpeg",
+        alt: "Ojaswani Sharma seated front-facing in meditation posture with singing bowls and chimes",
+        caption: "Studio setup: Seated awareness & singing bowls",
+        width: 1280,
+        height: 720,
+        section: "gallery",
+        orientation: "landscape",
+        objectPosition: "50% 50%",
+      },
+      {
+        src: "/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg",
+        alt: "Close-up of six Tibetan singing bowls, striker mallet, drum, and floor bolster",
+        caption: "Sound healing instruments in studio",
+        width: 1280,
+        height: 720,
+        section: "gallery",
+        orientation: "landscape",
+        objectPosition: "32% 58%",
+      },
+      {
+        src: "/founder/IMG-20261003-WA0032.jpg.jpeg",
+        alt: "Ojaswani Sharma practicing Anjaneyasana crescent lunge outdoors beneath green trees",
+        caption: "Anjaneyasana: Guided posture & breath alignment",
+        width: 1280,
+        height: 720,
+        section: "gallery",
+        orientation: "landscape",
+        objectPosition: "50% 45%",
+      },
+      {
+        src: "/founder/WhatsApp Image 2026-12-13 at 6.24.15 PM.jpeg",
+        alt: "Ojaswani Sharma practicing Uttanasana standing forward fold outdoors",
+        caption: "Uttanasana: Mindful flexibility practice",
+        width: 1600,
+        height: 900,
+        section: "gallery",
+        orientation: "landscape",
+        objectPosition: "50% 50%",
+      },
+    ],
   },
 };
 

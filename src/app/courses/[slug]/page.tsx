@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -148,6 +149,22 @@ export default async function CourseDetailPage({
 
       <div className="grid gap-8 md:grid-cols-12">
         <div className="space-y-8 md:col-span-7">
+          {course.image ? (
+            <div className="overflow-hidden rounded-2xl border hairline bg-[var(--cream-light)] p-2 shadow-[var(--shadow-card)]">
+              <div className="overflow-hidden rounded-xl bg-[var(--cream-soft)] aspect-[16/9]">
+                <Image
+                  src={course.image.src}
+                  alt={course.image.alt}
+                  width={course.image.width}
+                  height={course.image.height}
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  quality={75}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          ) : null}
+
           {course.curriculum.length > 0 ? (
             <section>
               <h2 className="text-2xl font-medium">Curriculum Overview</h2>

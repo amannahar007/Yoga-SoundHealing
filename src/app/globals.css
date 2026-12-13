@@ -15,8 +15,8 @@
   --radius-control: 9999px;
   --radius-input: 8px;
   --radius-card: 16px;
-  --shadow-soft: 0 8px 20px -8px rgba(12, 49, 36, 0.08);
-  --shadow-card: 0 3px 10px -4px rgba(12, 49, 36, 0.06);
+  --shadow-soft: 0 8px 18px -8px rgba(12, 49, 36, 0.08);
+  --shadow-card: 0 2px 8px rgba(12, 49, 36, 0.04);
 }
 
 @layer base {
@@ -65,26 +65,18 @@
 }
 
 .hero-atmospheric {
-  background: radial-gradient(
-      ellipse 70% 80% at 72% 45%,
-      rgba(227, 214, 191, 0.68) 0%,
-      rgba(246, 241, 231, 0.96) 65%,
-      var(--cream) 100%
-    ),
-    var(--cream);
+  background-color: var(--cream);
 }
 
 .card-elevated {
   border-radius: var(--radius-card);
   border: 1px solid var(--border-rule);
   background-color: var(--cream-light);
-  box-shadow: var(--shadow-card);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transition: border-color 180ms ease;
 }
 
 .card-elevated:hover {
   border-color: var(--accent-rule);
-  box-shadow: var(--shadow-soft);
 }
 
 .btn-primary {
@@ -101,14 +93,12 @@
   font-size: 0.8125rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  box-shadow: 0 4px 12px -4px rgba(12, 49, 36, 0.24);
-  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
 .btn-primary:hover {
   background-color: var(--green-deep);
   border-color: var(--green-deep);
-  transform: translateY(-1px);
 }
 
 .btn-primary:focus-visible,
@@ -159,11 +149,8 @@ button:focus-visible {
   border-color: var(--green);
 }
 
-@media (min-width: 1024px) {
-  .hero-image-fade {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.28) 20%, #000 46%, #000 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.28) 20%, #000 46%, #000 100%);
-  }
+.section-contain {
+  contain: layout style;
 }
 
 @media (prefers-reduced-motion: reduce) {

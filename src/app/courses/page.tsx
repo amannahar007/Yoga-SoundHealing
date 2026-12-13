@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { getEnabledCourses, siteContent } from "@content/site";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
@@ -59,6 +60,19 @@ export default function CoursesPage() {
                 className="card-elevated flex flex-col justify-between p-6 sm:p-8"
               >
                 <div>
+                  {course.image ? (
+                    <div className="mb-5 overflow-hidden rounded-xl border hairline bg-[var(--cream-soft)] aspect-[16/9]">
+                      <Image
+                        src={course.image.src}
+                        alt={course.image.alt}
+                        width={course.image.width}
+                        height={course.image.height}
+                        sizes="(max-width: 768px) 100vw, 480px"
+                        quality={75}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  ) : null}
                   <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green-muted)]">
                     {course.durationLabel}
                   </p>

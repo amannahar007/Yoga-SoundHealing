@@ -89,62 +89,62 @@ export function SiteFooter() {
             </h2>
             <ul className="mt-4 space-y-2 text-sm text-[var(--green)]">
               <li>
-                <Link href="/services" className="hover:underline underline-offset-4">
+                <Link href="/services" prefetch={false} className="hover:underline underline-offset-4">
                   Services
                 </Link>
               </li>
               <li>
-                <Link href="/courses" className="hover:underline underline-offset-4">
+                <Link href="/courses" prefetch={false} className="hover:underline underline-offset-4">
                   Courses
                 </Link>
               </li>
               <li>
-                <Link href="/shop" className="hover:underline underline-offset-4">
+                <Link href="/shop" prefetch={false} className="hover:underline underline-offset-4">
                   Shop
                 </Link>
               </li>
               <li>
-                <Link href="/pricing" className="hover:underline underline-offset-4">
+                <Link href="/pricing" prefetch={false} className="hover:underline underline-offset-4">
                   Pricing
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:underline underline-offset-4">
+                <Link href="/faq" prefetch={false} className="hover:underline underline-offset-4">
                   FAQ
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:underline underline-offset-4">
+                <Link href="/about" prefetch={false} className="hover:underline underline-offset-4">
                   About
                 </Link>
               </li>
               <li>
-                <Link href="/join" className="hover:underline underline-offset-4">
+                <Link href="/join" prefetch={false} className="hover:underline underline-offset-4">
                   Book &amp; Join
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:underline underline-offset-4">
+                <Link href="/contact" prefetch={false} className="hover:underline underline-offset-4">
                   Contact
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" className="hover:underline underline-offset-4">
+                <Link href="/privacy" prefetch={false} className="hover:underline underline-offset-4">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:underline underline-offset-4">
+                <Link href="/terms" prefetch={false} className="hover:underline underline-offset-4">
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <Link href="/shipping-returns" className="hover:underline underline-offset-4">
+                <Link href="/shipping-returns" prefetch={false} className="hover:underline underline-offset-4">
                   Shipping &amp; Returns
                 </Link>
               </li>
               <li>
-                <Link href="/refund-policy" className="hover:underline underline-offset-4">
+                <Link href="/refund-policy" prefetch={false} className="hover:underline underline-offset-4">
                   Refund Policy
                 </Link>
               </li>

@@ -12,7 +12,6 @@ import {
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { FaqList } from "@/components/FaqList";
 import { FounderPortrait } from "@/components/FounderPortrait";
-import { GallerySection } from "@/components/GallerySection";
 import { LotusOrnament } from "@/components/LotusOrnament";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import {
@@ -247,58 +246,61 @@ export default function HomePage() {
         />
       ))}
 
-      {/* 1. Botanical Ivory Hero with Front-Facing Founder Yoga Posture */}
+      {/* 1. Botanical Ivory Hero with Authentic Front-Facing Studio Photo */}
       <section className="hero-atmospheric relative overflow-hidden">
         <HeroWaveArcs />
 
-        <div className="relative z-10 mx-auto max-w-6xl px-4 pt-10 pb-8 sm:px-6 lg:py-24 lg:pb-28">
-          <div className="max-w-xl">
-            <div className="flex items-center gap-4">
-              <p className="font-ui text-xs uppercase tracking-[0.22em] text-[var(--green-muted)]">
-                Yoga &middot; Sound Healing &middot; Mindful Living
+        <div className="relative z-10 mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 lg:py-20 lg:pb-24">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-6">
+              <div className="flex items-center gap-4">
+                <p className="font-ui text-xs uppercase tracking-[0.22em] text-[var(--green-muted)]">
+                  Yoga &middot; Sound Healing &middot; Mindful Living
+                </p>
+                <span className="hidden h-px w-16 bg-[var(--accent-rule)] sm:inline-block" />
+              </div>
+
+              <h1 className="mt-5 text-4xl font-medium leading-[1.12] sm:text-5xl lg:text-[3.4rem]">
+                Find Your Balance.
+                <br />
+                Reconnect With Yourself.
+              </h1>
+
+              <p className="mt-5 max-w-lg text-lg leading-relaxed text-[var(--green)]">
+                Online and offline yoga for women, men and kids, resonant sound healing, and guided
+                training courses with founder {founderContent.name} in {siteContent.location.city}.
               </p>
-              <span className="hidden h-px w-16 bg-[var(--accent-rule)] sm:inline-block" />
+
+              <div className="mt-8 flex flex-wrap gap-3.5">
+                <Link href="/services" className="btn-primary gap-2">
+                  <span>Explore Services</span>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-3.5 w-3.5" aria-hidden="true">
+                    <path d="M3 8h10m-3.5-3.5L13 8l-3.5 3.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Link>
+                <Link href="/about" className="btn-secondary">
+                  About Ojaswani
+                </Link>
+              </div>
             </div>
 
-            <h1 className="mt-5 text-4xl font-medium leading-[1.12] sm:text-5xl lg:text-[3.5rem]">
-              Find Your Balance.
-              <br />
-              Reconnect With Yourself.
-            </h1>
-
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-[var(--green)]">
-              Online and offline yoga for women, men and kids, resonant sound healing, and guided
-              training courses with founder {founderContent.name} in {siteContent.location.city}.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3.5">
-              <Link href="/services" className="btn-primary gap-2">
-                <span>Explore Services</span>
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-3.5 w-3.5" aria-hidden="true">
-                  <path d="M3 8h10m-3.5-3.5L13 8l-3.5 3.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </Link>
-              <Link href="/about" className="btn-secondary">
-                About Ojaswani
-              </Link>
+            <div className="lg:col-span-6">
+              <figure className="overflow-hidden rounded-2xl border hairline bg-[var(--cream-light)] p-2.5 shadow-[var(--shadow-soft)]">
+                <div className="overflow-hidden rounded-xl bg-[var(--cream-soft)] aspect-[16/10]">
+                  <Image
+                    src="/founder/WhatsApp Image 2026-12-13 at 6.44.58 PM.jpeg"
+                    alt="Ojaswani Sharma seated front-facing in meditation posture with seven Tibetan singing bowls and chimes in her studio"
+                    width={1280}
+                    height={720}
+                    sizes="(max-width: 1023px) 94vw, 560px"
+                    quality={75}
+                    priority
+                    fetchPriority="high"
+                    className="h-full w-full object-cover object-center"
+                  />
+                </div>
+              </figure>
             </div>
-          </div>
-        </div>
-
-        {/* Single responsive founder portrait image: card below text on mobile/tablet, seamless alpha-masked backdrop on desktop */}
-        <div className="relative z-10 mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:pointer-events-none lg:static lg:z-auto lg:max-w-none lg:px-0 lg:pb-0">
-          <div className="hero-image-fade relative overflow-hidden rounded-2xl border hairline bg-[var(--cream-light)] shadow-[var(--shadow-soft)] lg:absolute lg:inset-y-0 lg:right-0 lg:z-0 lg:w-[64%] lg:rounded-none lg:border-0 lg:bg-transparent lg:shadow-none">
-            <Image
-              src="/theme/hero-founder-asana.jpg"
-              alt="Ojaswani Sharma seated front-facing in a calm yoga posture beside singing bowls"
-              width={1248}
-              height={832}
-              sizes="(max-width: 1023px) 92vw, 65vw"
-              quality={72}
-              priority
-              fetchPriority="high"
-              className="aspect-[3/2] w-full object-cover object-[70%_18%] lg:aspect-auto lg:h-full lg:object-[72%_25%]"
-            />
           </div>
         </div>
       </section>
@@ -311,6 +313,7 @@ export default function HomePage() {
               <Link
                 key={item.label}
                 href={item.href}
+                prefetch={false}
                 className="group flex flex-col items-center justify-center px-4 py-5 text-center transition-colors hover:bg-[var(--cream-soft)]/50 first:rounded-tl-2xl last:col-span-2 sm:last:col-span-1 lg:first:rounded-l-2xl lg:last:rounded-r-2xl"
               >
                 <CategoryIcon
@@ -334,15 +337,15 @@ export default function HomePage() {
             {/* Dark Botanical Forest Card matching mockup bottom-left */}
             <div className="overflow-hidden rounded-2xl bg-[#17382B] text-[#FCF9F2] shadow-[var(--shadow-soft)] lg:col-span-6">
               <div className="grid h-full sm:grid-cols-12">
-                <div className="relative min-h-[210px] sm:col-span-5">
+                <div className="relative min-h-[220px] sm:col-span-5">
                   <Image
-                    src="/theme/sound-bowl-feature.jpg"
-                    alt="Hammered antique brass Tibetan singing bowl with wooden mallet on natural linen"
-                    width={1152}
-                    height={864}
+                    src="/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg"
+                    alt="Tibetan singing bowls, striker mallet, drum, and floor bolster arranged for studio sound healing"
+                    width={1280}
+                    height={720}
                     sizes="(max-width: 640px) 100vw, 280px"
                     quality={75}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-[14%_80%]"
                   />
                   <div
                     aria-hidden="true"
@@ -392,6 +395,7 @@ export default function HomePage() {
                   <Link
                     key={item.label}
                     href={item.href}
+                    prefetch={false}
                     className="group flex flex-col items-center text-center"
                   >
                     <span className="flex h-16 w-16 items-center justify-center rounded-full border hairline bg-[var(--cream)] shadow-sm transition-transform group-hover:-translate-y-0.5 group-hover:border-[var(--accent-rule)]">
@@ -412,7 +416,7 @@ export default function HomePage() {
       <GreenWaveRibbon text="MOVE  ·  BREATHE  ·  BALANCE" />
 
       {/* 5. Trust Highlights Strip */}
-      <section aria-label="Studio highlights" className="border-b hairline bg-[var(--cream-light)]">
+      <section aria-label="Studio highlights" className="section-contain border-b hairline bg-[var(--cream-light)]">
         <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[var(--border-rule)] px-4 sm:grid-cols-2 lg:grid-cols-4 sm:divide-x sm:divide-y-0 sm:px-6">
           <div className="py-5 sm:pr-5">
             <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green)]">
@@ -450,7 +454,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. Meet the Founder (with real portrait card preserved cleanly) */}
-      <section className="border-b hairline bg-[var(--cream)]">
+      <section className="section-contain border-b hairline bg-[var(--cream)]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -478,7 +482,7 @@ export default function HomePage() {
               </div>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link href="/about" className="btn-secondary">
-                  Read Her Full Story
+                  Story &amp; Studio Gallery
                 </Link>
                 <Link href="/join" className="btn-primary">
                   Book a Session
@@ -494,7 +498,7 @@ export default function HomePage() {
       </section>
 
       {/* 7. New here? Start here */}
-      <section className="border-b hairline bg-[var(--cream-light)]">
+      <section className="section-contain border-b hairline bg-[var(--cream-light)]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
             Guidance for First-Time Visitors
@@ -509,7 +513,7 @@ export default function HomePage() {
             {quickStartCards.map((card) => (
               <div
                 key={card.title}
-                className="flex flex-col justify-between rounded-2xl border hairline bg-[var(--cream)] p-6 shadow-[var(--shadow-card)]"
+                className="flex flex-col justify-between rounded-2xl border hairline bg-[var(--cream)] p-6"
               >
                 <div>
                   <p className="font-ui text-xs uppercase tracking-[0.15em] text-[var(--green-muted)]">
@@ -541,7 +545,7 @@ export default function HomePage() {
       </section>
 
       {/* 8. What We Offer */}
-      <section className="border-b hairline bg-[var(--cream)]">
+      <section className="section-contain border-b hairline bg-[var(--cream)]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="flex flex-col justify-between gap-4 border-b hairline pb-6 sm:flex-row sm:items-end">
             <div>
@@ -563,6 +567,7 @@ export default function HomePage() {
               <Link
                 key={tile.id}
                 href={tile.href}
+                prefetch={false}
                 className="card-elevated group flex flex-col justify-between p-6"
               >
                 <div>
@@ -585,7 +590,7 @@ export default function HomePage() {
 
       {/* 9. Featured Courses */}
       {featuredCourses.length > 0 ? (
-        <section className="border-b hairline bg-[var(--cream-light)]">
+        <section className="section-contain border-b hairline bg-[var(--cream-light)]">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
             <div className="flex flex-col justify-between gap-4 border-b hairline pb-6 sm:flex-row sm:items-end">
               <div>
@@ -611,7 +616,7 @@ export default function HomePage() {
                 return (
                   <article
                     key={course.slug}
-                    className="flex flex-col justify-between rounded-2xl border hairline bg-[var(--cream)] p-6 shadow-[var(--shadow-card)] sm:p-7"
+                    className="flex flex-col justify-between rounded-2xl border hairline bg-[var(--cream)] p-6 sm:p-7"
                   >
                     <div>
                       <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green-muted)]">
@@ -671,7 +676,7 @@ export default function HomePage() {
       ) : null}
 
       {/* 10. How to Start */}
-      <section className="border-b hairline bg-[var(--cream)]">
+      <section className="section-contain border-b hairline bg-[var(--cream)]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
             Getting Started
@@ -697,7 +702,7 @@ export default function HomePage() {
       </section>
 
       {/* 11. Shop Category Tiles */}
-      <section className="border-b hairline bg-[var(--cream-light)]">
+      <section className="section-contain border-b hairline bg-[var(--cream-light)]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="flex flex-col justify-between gap-4 border-b hairline pb-6 sm:flex-row sm:items-end">
             <div>
@@ -719,7 +724,8 @@ export default function HomePage() {
               <Link
                 key={cat.id}
                 href={`/shop/${cat.id}`}
-                className="flex flex-col justify-between rounded-2xl border hairline bg-[var(--cream)] p-6 shadow-[var(--shadow-card)] transition-colors hover:border-[var(--accent-rule)]"
+                prefetch={false}
+                className="flex flex-col justify-between rounded-2xl border hairline bg-[var(--cream)] p-6 transition-colors hover:border-[var(--accent-rule)]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
@@ -744,12 +750,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 12. Reviews / Gallery (rendered only when approved items exist) */}
+      {/* 12. Testimonials (rendered only when approved reviews exist; studio gallery lives on /about) */}
       <TestimonialsSection />
-      <GallerySection />
 
       {/* 13. Philosophy & Vision Quote Band */}
-      <section className="border-b hairline bg-[var(--cream)]">
+      <section className="section-contain border-b hairline bg-[var(--cream)]">
         <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-20">
           <LotusOrnament className="h-7 w-24" />
           <p className="mt-8 font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
@@ -769,7 +774,7 @@ export default function HomePage() {
 
       {/* 14. Short Home FAQ */}
       {homeFaqs.length > 0 ? (
-        <section className="border-b hairline bg-[var(--cream-light)]">
+        <section className="section-contain border-b hairline bg-[var(--cream-light)]">
           <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20">
             <div className="flex flex-col justify-between gap-4 pb-6 sm:flex-row sm:items-end">
               <div>
@@ -791,7 +796,7 @@ export default function HomePage() {
       ) : null}
 
       {/* 15. Final CTA Wave Band */}
-      <section className="bg-[#17382B] text-[#FCF9F2]">
+      <section className="section-contain bg-[#17382B] text-[#FCF9F2]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="grid items-center gap-8 md:grid-cols-12">
             <div className="md:col-span-8">

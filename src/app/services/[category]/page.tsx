@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -88,11 +89,38 @@ export default async function ServiceCategoryPage({
         <span className="text-[var(--green)]">{cat.title}</span>
       </nav>
 
-      <div className="mt-4 flex items-center gap-3">
-        <CategoryIcon name={cat.id} className="h-7 w-7 text-[var(--green)]" />
-        <h1 className="text-4xl font-medium sm:text-5xl">{cat.title}</h1>
+      <div className="mt-4 grid gap-6 md:grid-cols-12 md:items-center">
+        <div className={cat.image ? "md:col-span-7" : "md:col-span-12"}>
+          <div className="flex items-center gap-3">
+            <CategoryIcon name={cat.id} className="h-7 w-7 text-[var(--green)]" />
+            <h1 className="text-4xl font-medium sm:text-5xl">{cat.title}</h1>
+          </div>
+          <p className="mt-4 max-w-2xl text-base text-[var(--green-muted)]">{cat.summary}</p>
+        </div>
+
+        {cat.image ? (
+          <div className="md:col-span-5">
+            <div className="overflow-hidden rounded-2xl border hairline bg-[var(--cream-light)] p-2 shadow-[var(--shadow-card)]">
+              <div className="overflow-hidden rounded-xl bg-[var(--cream-soft)] aspect-[16/9]">
+                <Image
+                  src={cat.image.src}
+                  alt={cat.image.alt}
+                  width={cat.image.width}
+                  height={cat.image.height}
+                  sizes="(max-width: 768px) 100vw, 440px"
+                  quality={75}
+                  style={
+                    cat.image.objectPosition
+                      ? { objectPosition: cat.image.objectPosition }
+                      : undefined
+                  }
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        ) : null}
       </div>
-      <p className="mt-4 max-w-2xl text-base text-[var(--green-muted)]">{cat.summary}</p>
 
       <div className="my-10 h-px bg-[var(--accent-rule)]" />
 

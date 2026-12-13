@@ -9,11 +9,21 @@ export interface ServiceScheduleSlot {
   locationNote?: string;
 }
 
+export interface MediaImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  objectPosition?: string;
+  aspect?: "landscape" | "portrait";
+}
+
 export interface ServiceCategory {
   id: string;
   title: string;
   summary: string;
   defaultEnquiryKind: ServiceEnquiryKind;
+  image?: MediaImage;
 }
 
 export interface ServiceItem {
@@ -31,6 +41,7 @@ export interface ServiceItem {
   priceInr?: number;
   duration: string;
   schedule: readonly ServiceScheduleSlot[];
+  image?: MediaImage;
 }
 
 export const serviceCategories: readonly ServiceCategory[] = [
@@ -40,6 +51,14 @@ export const serviceCategories: readonly ServiceCategory[] = [
     summary:
       "Guided yoga sessions tailored to women, men, kids, beginners, seniors, and expecting mothers.",
     defaultEnquiryKind: "booking",
+    image: {
+      src: "/founder/IMG-20261003-WA0032.jpg.jpeg",
+      alt: "Ojaswani Sharma practicing a crescent lunge yoga posture outdoors on a yoga mat",
+      width: 1280,
+      height: 720,
+      objectPosition: "50% 45%",
+      aspect: "landscape",
+    },
   },
   {
     id: "sound-healing",
@@ -47,6 +66,14 @@ export const serviceCategories: readonly ServiceCategory[] = [
     summary:
       "Acoustic sound bath and singing bowl listening sessions centered on calm, rest, and awareness.",
     defaultEnquiryKind: "booking",
+    image: {
+      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg",
+      alt: "Handcrafted Tibetan singing bowls, striker mallet, drum, and cushions arranged in the studio",
+      width: 1280,
+      height: 720,
+      objectPosition: "35% 58%",
+      aspect: "landscape",
+    },
   },
   {
     id: "fitness-movement",
@@ -54,6 +81,14 @@ export const serviceCategories: readonly ServiceCategory[] = [
     summary:
       "Energetic movement and group fitness formats designed to build stamina and joyful consistency.",
     defaultEnquiryKind: "booking",
+    image: {
+      src: "/founder/WhatsApp Image 2026-12-13 at 6.24.15 PM.jpeg",
+      alt: "Ojaswani Sharma practicing a standing forward fold posture on a yoga mat",
+      width: 1600,
+      height: 900,
+      objectPosition: "50% 50%",
+      aspect: "landscape",
+    },
   },
   {
     id: "corporate-wellness",
@@ -68,6 +103,14 @@ export const serviceCategories: readonly ServiceCategory[] = [
     summary:
       "Immersive weekend, private group, yoga, and sound healing experiences focused on quiet renewal.",
     defaultEnquiryKind: "retreat",
+    image: {
+      src: "/founder/IMG-20261003-WA0032.jpg.jpeg",
+      alt: "Outdoor yoga practice framed by green trees for retreat sessions",
+      width: 1280,
+      height: 720,
+      objectPosition: "50% 45%",
+      aspect: "landscape",
+    },
   },
   {
     id: "booking-types",
@@ -96,6 +139,13 @@ export const serviceItems: readonly ServiceItem[] = [
     enquiryKind: "booking",
     duration: "",
     schedule: [],
+    image: {
+      src: "/founder/IMG-20261003-WA0032.jpg.jpeg",
+      alt: "Guided crescent lunge yoga posture practiced outdoors",
+      width: 1280,
+      height: 720,
+      aspect: "landscape",
+    },
   },
   {
     slug: "womens-yoga",
@@ -114,6 +164,14 @@ export const serviceItems: readonly ServiceItem[] = [
     legacyClassIds: ["yoga-women"],
     duration: "",
     schedule: [],
+    image: {
+      src: "/founder/IMG-20261003-WA0030.jpg.jpeg",
+      alt: "Camel posture backbend practice on a yoga mat",
+      width: 720,
+      height: 1280,
+      objectPosition: "50% 56%",
+      aspect: "portrait",
+    },
   },
   {
     slug: "mens-yoga",
@@ -167,6 +225,13 @@ export const serviceItems: readonly ServiceItem[] = [
     enquiryKind: "booking",
     duration: "",
     schedule: [],
+    image: {
+      src: "/founder/WhatsApp Image 2026-12-13 at 6.24.15 PM.jpeg",
+      alt: "Foundational standing forward fold posture on a yoga mat",
+      width: 1600,
+      height: 900,
+      aspect: "landscape",
+    },
   },
   {
     slug: "hatha-yoga",
@@ -184,6 +249,14 @@ export const serviceItems: readonly ServiceItem[] = [
     enquiryKind: "booking",
     duration: "",
     schedule: [],
+    image: {
+      src: "/founder/IMG-20261003-WA0030.jpg.jpeg",
+      alt: "Traditional Ustrasana backbend practiced outdoors",
+      width: 720,
+      height: 1280,
+      objectPosition: "50% 56%",
+      aspect: "portrait",
+    },
   },
   {
     slug: "gentle-yoga",
@@ -255,6 +328,13 @@ export const serviceItems: readonly ServiceItem[] = [
     legacyClassIds: ["sound-healing"],
     duration: "",
     schedule: [],
+    image: {
+      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.58 PM.jpeg",
+      alt: "Ojaswani Sharma seated in meditation posture with seven singing bowls and chime bars",
+      width: 1280,
+      height: 720,
+      aspect: "landscape",
+    },
   },
   {
     slug: "group-sound-bath",
@@ -272,6 +352,13 @@ export const serviceItems: readonly ServiceItem[] = [
     enquiryKind: "booking",
     duration: "",
     schedule: [],
+    image: {
+      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg",
+      alt: "Studio Tibetan singing bowls, striker mallet, drum, and floor bolster ready for group sound bath",
+      width: 1280,
+      height: 720,
+      aspect: "landscape",
+    },
   },
   {
     slug: "private-sound-healing",
@@ -289,6 +376,13 @@ export const serviceItems: readonly ServiceItem[] = [
     enquiryKind: "booking",
     duration: "",
     schedule: [],
+    image: {
+      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.58 PM.jpeg",
+      alt: "Studio sound healing setup with Ojaswani Sharma",
+      width: 1280,
+      height: 720,
+      aspect: "landscape",
+    },
   },
   {
     slug: "couple-sound-healing",
@@ -306,6 +400,13 @@ export const serviceItems: readonly ServiceItem[] = [
     enquiryKind: "booking",
     duration: "",
     schedule: [],
+    image: {
+      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg",
+      alt: "Singing bowls and comfortable floor cushions arranged in the studio",
+      width: 1280,
+      height: 720,
+      aspect: "landscape",
+    },
   },
   {
     slug: "corporate-sound-healing",
@@ -340,6 +441,13 @@ export const serviceItems: readonly ServiceItem[] = [
     enquiryKind: "booking",
     duration: "",
     schedule: [],
+    image: {
+      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg",
+      alt: "Handcrafted Tibetan singing bowls arranged on ivory studio linen",
+      width: 1280,
+      height: 720,
+      aspect: "landscape",
+    },
   },
 
   // Fitness & Movement
@@ -534,6 +642,13 @@ export const serviceItems: readonly ServiceItem[] = [
     enquiryKind: "retreat",
     duration: "",
     schedule: [],
+    image: {
+      src: "/founder/IMG-20261003-WA0032.jpg.jpeg",
+      alt: "Outdoor yoga retreat posture framed by trees and open sky",
+      width: 1280,
+      height: 720,
+      aspect: "landscape",
+    },
   },
   {
     slug: "self-healing-retreats",
@@ -551,6 +666,13 @@ export const serviceItems: readonly ServiceItem[] = [
     enquiryKind: "retreat",
     duration: "",
     schedule: [],
+    image: {
+      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.58 PM.jpeg",
+      alt: "Ojaswani Sharma seated with singing bowls and acoustic chimes",
+      width: 1280,
+      height: 720,
+      aspect: "landscape",
+    },
   },
   {
     slug: "sound-healing-retreats",
@@ -568,6 +690,13 @@ export const serviceItems: readonly ServiceItem[] = [
     enquiryKind: "retreat",
     duration: "",
     schedule: [],
+    image: {
+      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg",
+      alt: "Graduated bronze Tibetan singing bowls, striker mallet, and cushion",
+      width: 1280,
+      height: 720,
+      aspect: "landscape",
+    },
   },
   {
     slug: "weekend-wellness-retreats",

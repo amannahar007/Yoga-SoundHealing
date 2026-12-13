@@ -4,6 +4,13 @@ export interface CourseModule {
   note?: string;
 }
 
+export interface CourseImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface CourseItem {
   slug: string;
   title: string;
@@ -18,6 +25,7 @@ export interface CourseItem {
   curriculum: readonly CourseModule[];
   nextBatchText: string;
   needsClientConfirmation?: readonly string[];
+  image?: CourseImage;
 }
 
 export const courseItems: readonly CourseItem[] = [
@@ -35,6 +43,12 @@ export const courseItems: readonly CourseItem[] = [
     buyEnabled: true,
     curriculum: [],
     nextBatchText: "Next batch dates on WhatsApp",
+    image: {
+      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.58 PM.jpeg",
+      alt: "Ojaswani Sharma with seven Tibetan singing bowls, chime bars, bell, and drum",
+      width: 1280,
+      height: 720,
+    },
     needsClientConfirmation: [
       "strike-price-history",
       "batch-dates",
@@ -71,6 +85,12 @@ export const courseItems: readonly CourseItem[] = [
       { number: 9, title: "Bhakti Sangeet" },
     ],
     nextBatchText: "Next batch dates on WhatsApp",
+    image: {
+      src: "/founder/WhatsApp Image 2026-12-13 at 6.24.15 PM.jpeg",
+      alt: "Mindful yoga alignment practice outdoors on a mat",
+      width: 1600,
+      height: 900,
+    },
     needsClientConfirmation: [
       "strike-price-history",
       "batch-dates",
@@ -102,6 +122,12 @@ export const courseItems: readonly CourseItem[] = [
     buyEnabled: false,
     curriculum: [],
     nextBatchText: "Next batch dates on WhatsApp",
+    image: {
+      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg",
+      alt: "Singing bowls and floor cushions prepared for group sound workshops",
+      width: 1280,
+      height: 720,
+    },
   },
   {
     slug: "singing-bowl-introduction-workshop",
@@ -114,6 +140,12 @@ export const courseItems: readonly CourseItem[] = [
     buyEnabled: false,
     curriculum: [],
     nextBatchText: "Next batch dates on WhatsApp",
+    image: {
+      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg",
+      alt: "Graduated handcrafted Tibetan singing bowls and wooden striker mallet",
+      width: 1280,
+      height: 720,
+    },
   },
   {
     slug: "meditation-and-mindfulness",
@@ -126,6 +158,12 @@ export const courseItems: readonly CourseItem[] = [
     buyEnabled: false,
     curriculum: [],
     nextBatchText: "Next batch dates on WhatsApp",
+    image: {
+      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.58 PM.jpeg",
+      alt: "Ojaswani Sharma seated in calm meditation posture inside the studio",
+      width: 1280,
+      height: 720,
+    },
   },
   {
     slug: "yoga-beginners-program",
@@ -138,6 +176,12 @@ export const courseItems: readonly CourseItem[] = [
     buyEnabled: false,
     curriculum: [],
     nextBatchText: "Next batch dates on WhatsApp",
+    image: {
+      src: "/founder/IMG-20261003-WA0032.jpg.jpeg",
+      alt: "Beginner-friendly low lunge alignment practice outdoors",
+      width: 1280,
+      height: 720,
+    },
   },
   {
     slug: "kids-yoga-workshop",
