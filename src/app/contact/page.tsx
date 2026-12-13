@@ -43,7 +43,7 @@ export default function ContactPage() {
       <div className="my-10 h-px bg-[var(--accent-rule)]" />
 
       <div className="grid gap-8 md:grid-cols-2">
-        <div className="rounded-[3px] border hairline bg-[var(--cream-light)] p-6">
+        <div className="card-elevated p-6 sm:p-8">
           <h2 className="text-2xl font-medium">Location and Direct Contact</h2>
           <dl className="mt-5 space-y-4 text-sm">
             <div>
@@ -121,7 +121,7 @@ export default function ContactPage() {
           </dl>
         </div>
 
-        <div className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream-light)] p-6">
+        <div className="card-elevated flex flex-col justify-between p-6 sm:p-8">
           <div>
             <h2 className="text-2xl font-medium">Social Channels</h2>
             <ul className="mt-5 space-y-4 text-sm">

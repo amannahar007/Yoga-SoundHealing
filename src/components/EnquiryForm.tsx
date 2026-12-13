@@ -208,7 +208,7 @@ export function EnquiryForm({
 
   if (successMessage) {
     return (
-      <div className="rounded-[3px] border hairline bg-[var(--cream-light)] p-6">
+      <div className="card-elevated p-6 sm:p-8">
         <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green-muted)]">
           Enquiry Received
         </p>
@@ -247,7 +247,7 @@ export function EnquiryForm({
   const formIdPrefix = `enquiry-${kind}-${targetId || "general"}`;
 
   return (
-    <div className="rounded-[3px] border hairline bg-[var(--cream-light)] p-6">
+    <div className="card-elevated p-6 sm:p-8">
       {siteKey ? (
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
@@ -264,7 +264,7 @@ export function EnquiryForm({
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
         {targetTitle ? (
-          <div className="rounded-[3px] border hairline bg-[var(--cream)] px-3 py-2 text-xs text-[var(--green)]">
+          <div className="rounded-xl border hairline bg-[var(--cream)] px-3.5 py-2 text-xs text-[var(--green)]">
             Topic: <span className="font-medium">{targetTitle}</span>
           </div>
         ) : null}
@@ -349,7 +349,7 @@ export function EnquiryForm({
               {modeOptions.map((opt) => (
                 <label
                   key={opt}
-                  className={`cursor-pointer rounded-[3px] border px-3 py-2 text-xs font-ui uppercase tracking-[0.12em] ${
+                  className={`cursor-pointer rounded-full border px-3.5 py-2 text-xs font-ui uppercase tracking-[0.12em] transition-colors ${
                     mode === opt
                       ? "border-[var(--green)] bg-[var(--green)] text-[var(--cream)]"
                       : "hairline bg-[var(--cream)] text-[var(--green)]"

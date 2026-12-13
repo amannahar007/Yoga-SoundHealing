@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   founderContent,
@@ -14,6 +15,11 @@ import { FounderPortrait } from "@/components/FounderPortrait";
 import { GallerySection } from "@/components/GallerySection";
 import { LotusOrnament } from "@/components/LotusOrnament";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
+import {
+  BotanicalCornerAccent,
+  GreenWaveRibbon,
+  HeroWaveArcs,
+} from "@/components/ThemeArtwork";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { calculateSavingsInr, formatInr } from "@/lib/format";
@@ -97,6 +103,57 @@ function buildHomeJsonLd() {
 
   return [business, person];
 }
+
+const heroQuickBarItems = [
+  {
+    icon: "yoga-wellness",
+    label: "Yoga & Movement",
+    href: "/services/yoga-wellness",
+  },
+  {
+    icon: "sound-healing",
+    label: "Sound Healing",
+    href: "/services/sound-healing",
+  },
+  {
+    icon: "meditation-wellness",
+    label: "Meditation & Mindfulness",
+    href: "/courses/meditation-and-mindfulness",
+  },
+  {
+    icon: "courses",
+    label: "Wellness Courses",
+    href: "/courses",
+  },
+  {
+    icon: "retreats-experiences",
+    label: "Retreats & Workshops",
+    href: "/services/retreats-experiences",
+  },
+] as const;
+
+const signatureOfferings = [
+  {
+    icon: "yoga-wellness",
+    label: "Yoga Classes",
+    href: "/services/yoga-wellness",
+  },
+  {
+    icon: "sound-healing",
+    label: "Sound Healing",
+    href: "/services/sound-healing",
+  },
+  {
+    icon: "courses",
+    label: "Self Healing Programs",
+    href: "/courses/self-healing-course",
+  },
+  {
+    icon: "booking-types",
+    label: "Courses & Retreats",
+    href: "/courses",
+  },
+] as const;
 
 const quickStartCards = [
   {
@@ -190,45 +247,174 @@ export default function HomePage() {
         />
       ))}
 
-      {/* 1 & 2. Founder-Led Hero */}
-      <section className="border-b hairline bg-[var(--cream)]">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="font-ui text-xs uppercase tracking-[0.2em] text-[var(--green-muted)]">
-                {siteContent.brand.name}, {siteContent.location.city}
+      {/* 1. Botanical Ivory Hero with Front-Facing Founder Yoga Posture */}
+      <section className="hero-atmospheric relative overflow-hidden">
+        <HeroWaveArcs />
+
+        <div className="relative z-10 mx-auto max-w-6xl px-4 pt-10 pb-8 sm:px-6 lg:py-24 lg:pb-28">
+          <div className="max-w-xl">
+            <div className="flex items-center gap-4">
+              <p className="font-ui text-xs uppercase tracking-[0.22em] text-[var(--green-muted)]">
+                Yoga &middot; Sound Healing &middot; Mindful Living
               </p>
-              <h1 className="mt-4 text-4xl font-medium leading-[1.12] sm:text-5xl lg:text-[3.5rem]">
-                {founderContent.brandLine}
-              </h1>
-              <p className="mt-5 max-w-xl text-lg text-[var(--green)]">
-                Online and offline yoga for women, men and kids, sound healing, structured training
-                courses, and mindful living programs led by {founderContent.name}.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/services" className="btn-primary">
-                  Book a Session
-                </Link>
-                <Link href="/courses" className="btn-secondary">
-                  Explore Courses
-                </Link>
-                <Link href="/shop" className="btn-secondary">
-                  Shop
-                </Link>
+              <span className="hidden h-px w-16 bg-[var(--accent-rule)] sm:inline-block" />
+            </div>
+
+            <h1 className="mt-5 text-4xl font-medium leading-[1.12] sm:text-5xl lg:text-[3.5rem]">
+              Find Your Balance.
+              <br />
+              Reconnect With Yourself.
+            </h1>
+
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-[var(--green)]">
+              Online and offline yoga for women, men and kids, resonant sound healing, and guided
+              training courses with founder {founderContent.name} in {siteContent.location.city}.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3.5">
+              <Link href="/services" className="btn-primary gap-2">
+                <span>Explore Services</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-3.5 w-3.5" aria-hidden="true">
+                  <path d="M3 8h10m-3.5-3.5L13 8l-3.5 3.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </Link>
+              <Link href="/about" className="btn-secondary">
+                About Ojaswani
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Single responsive founder portrait image: card below text on mobile/tablet, seamless alpha-masked backdrop on desktop */}
+        <div className="relative z-10 mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:pointer-events-none lg:static lg:z-auto lg:max-w-none lg:px-0 lg:pb-0">
+          <div className="hero-image-fade relative overflow-hidden rounded-2xl border hairline bg-[var(--cream-light)] shadow-[var(--shadow-soft)] lg:absolute lg:inset-y-0 lg:right-0 lg:z-0 lg:w-[64%] lg:rounded-none lg:border-0 lg:bg-transparent lg:shadow-none">
+            <Image
+              src="/theme/hero-founder-asana.jpg"
+              alt="Ojaswani Sharma seated front-facing in a calm yoga posture beside singing bowls"
+              width={1248}
+              height={832}
+              sizes="(max-width: 1023px) 92vw, 65vw"
+              quality={72}
+              priority
+              fetchPriority="high"
+              className="aspect-[3/2] w-full object-cover object-[70%_18%] lg:aspect-auto lg:h-full lg:object-[72%_25%]"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Floating 5-Item Category Bar */}
+      <section aria-label="Quick categories" className="relative z-20 -mt-6 px-4 sm:-mt-10 sm:px-6">
+        <div className="mx-auto max-w-6xl rounded-2xl border hairline bg-[var(--cream-light)] shadow-[var(--shadow-soft)]">
+          <div className="grid grid-cols-2 divide-y divide-[var(--border-rule)] sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-y-0">
+            {heroQuickBarItems.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="group flex flex-col items-center justify-center px-4 py-5 text-center transition-colors hover:bg-[var(--cream-soft)]/50 first:rounded-tl-2xl last:col-span-2 sm:last:col-span-1 lg:first:rounded-l-2xl lg:last:rounded-r-2xl"
+              >
+                <CategoryIcon
+                  name={item.icon}
+                  className="h-7 w-7 text-[var(--green)] transition-transform group-hover:-translate-y-0.5"
+                />
+                <span className="mt-2.5 text-sm font-medium leading-snug text-[var(--green)]">
+                  {item.label}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Signature Split Band: Dark Botanical Sound Card & Offerings Medallions */}
+      <section className="relative overflow-hidden bg-[var(--cream)] pt-10 pb-8 sm:pt-12 sm:pb-10">
+        <BotanicalCornerAccent />
+        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid gap-6 lg:grid-cols-12">
+            {/* Dark Botanical Forest Card matching mockup bottom-left */}
+            <div className="overflow-hidden rounded-2xl bg-[#17382B] text-[#FCF9F2] shadow-[var(--shadow-soft)] lg:col-span-6">
+              <div className="grid h-full sm:grid-cols-12">
+                <div className="relative min-h-[210px] sm:col-span-5">
+                  <Image
+                    src="/theme/sound-bowl-feature.jpg"
+                    alt="Hammered antique brass Tibetan singing bowl with wooden mallet on natural linen"
+                    width={1152}
+                    height={864}
+                    sizes="(max-width: 640px) 100vw, 280px"
+                    quality={75}
+                    className="h-full w-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 hidden sm:block"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, rgba(23,56,43,0) 58%, #17382B 100%)",
+                    }}
+                  />
+                </div>
+
+                <div className="flex flex-col justify-center p-6 sm:col-span-7 sm:border-l sm:border-[#C7B28A]/30 sm:p-7">
+                  <h2 className="font-heading text-2xl font-medium leading-tight text-[#FCF9F2] sm:text-3xl">
+                    Experience the Calm of Sound Healing
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-[#EDE4D3]">
+                    Let resonant Tibetan singing bowls bring quiet stillness, breath awareness, and
+                    unhurried rest.
+                  </p>
+                  <div className="mt-5">
+                    <Link
+                      href="/services/sound-healing"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FCF9F2] px-5 py-2.5 font-ui text-xs uppercase tracking-[0.1em] text-[#0C3124] transition-colors hover:bg-[#EDE4D3]"
+                    >
+                      <span>Know More</span>
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-3.5 w-3.5" aria-hidden="true">
+                        <path d="M3 8h10m-3.5-3.5L13 8l-3.5 3.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <FounderPortrait priority showCaptionCard />
+            {/* Our Signature Offerings Card matching mockup bottom-right */}
+            <div className="card-elevated flex flex-col justify-center p-6 sm:p-8 lg:col-span-6">
+              <div className="flex items-center justify-center gap-4">
+                <span className="h-px flex-1 bg-[var(--border-rule)]" />
+                <h2 className="text-center font-heading text-2xl font-medium text-[var(--green)] sm:text-3xl">
+                  Our Signature Offerings
+                </h2>
+                <span className="h-px flex-1 bg-[var(--border-rule)]" />
+              </div>
+
+              <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {signatureOfferings.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="group flex flex-col items-center text-center"
+                  >
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full border hairline bg-[var(--cream)] shadow-sm transition-transform group-hover:-translate-y-0.5 group-hover:border-[var(--accent-rule)]">
+                      <CategoryIcon name={item.icon} className="h-7 w-7 text-[var(--green)]" />
+                    </span>
+                    <span className="mt-3 text-xs font-medium leading-snug text-[var(--green)] group-hover:underline underline-offset-4 sm:text-sm">
+                      {item.label}
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Trust Strip */}
-      <section aria-label="Studio highlights" className="border-b hairline bg-[var(--cream-soft)]">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[var(--accent-rule)] px-4 sm:grid-cols-2 lg:grid-cols-4 sm:divide-x sm:divide-y-0 sm:px-6">
-          <div className="py-4 sm:pr-5">
+      {/* 4. Curved Wave Band with Verified Client Tagline */}
+      <GreenWaveRibbon text="MOVE  ·  BREATHE  ·  BALANCE" />
+
+      {/* 5. Trust Highlights Strip */}
+      <section aria-label="Studio highlights" className="border-b hairline bg-[var(--cream-light)]">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[var(--border-rule)] px-4 sm:grid-cols-2 lg:grid-cols-4 sm:divide-x sm:divide-y-0 sm:px-6">
+          <div className="py-5 sm:pr-5">
             <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green)]">
               Online and Offline
             </p>
@@ -236,7 +422,7 @@ export default function HomePage() {
               Studio batches in {siteContent.location.city}, live online, or home guidance
             </p>
           </div>
-          <div className="py-4 sm:px-5">
+          <div className="py-5 sm:px-5">
             <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green)]">
               Women, Men and Kids
             </p>
@@ -244,7 +430,7 @@ export default function HomePage() {
               Separate supportive batches grouped by age and comfort level
             </p>
           </div>
-          <div className="py-4 sm:px-5">
+          <div className="py-5 sm:px-5">
             <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green)]">
               {siteContent.location.city}
             </p>
@@ -252,7 +438,7 @@ export default function HomePage() {
               Rooted in {siteContent.location.city}, {siteContent.location.state} with guided studio practice
             </p>
           </div>
-          <div className="py-4 sm:pl-5">
+          <div className="py-5 sm:pl-5">
             <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green)]">
               Yoga and Sound
             </p>
@@ -263,7 +449,51 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. New here? Start here */}
+      {/* 6. Meet the Founder (with real portrait card preserved cleanly) */}
+      <section className="border-b hairline bg-[var(--cream)]">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
+                Meet the Founder
+              </p>
+              <h2 className="mt-2 text-3xl font-medium sm:text-4xl">
+                {founderContent.heading}
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-[var(--green)]">
+                {founderContent.introductionParagraphs[0]}
+              </p>
+              <p className="mt-3 text-base leading-relaxed text-[var(--green-muted)]">
+                {founderContent.introductionParagraphs[1]}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {founderContent.qualifications.map((item) => (
+                  <span
+                    key={item}
+                    className="inline-block rounded-full border hairline bg-[var(--cream-light)] px-3.5 py-1.5 text-xs text-[var(--green)]"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link href="/about" className="btn-secondary">
+                  Read Her Full Story
+                </Link>
+                <Link href="/join" className="btn-primary">
+                  Book a Session
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <FounderPortrait priority={false} showCaptionCard />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. New here? Start here */}
       <section className="border-b hairline bg-[var(--cream-light)]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
@@ -279,7 +509,7 @@ export default function HomePage() {
             {quickStartCards.map((card) => (
               <div
                 key={card.title}
-                className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream)] p-6"
+                className="flex flex-col justify-between rounded-2xl border hairline bg-[var(--cream)] p-6 shadow-[var(--shadow-card)]"
               >
                 <div>
                   <p className="font-ui text-xs uppercase tracking-[0.15em] text-[var(--green-muted)]">
@@ -310,49 +540,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Meet the Founder */}
+      {/* 8. What We Offer */}
       <section className="border-b hairline bg-[var(--cream)]">
-        <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="grid gap-8 md:grid-cols-12 md:items-start">
-            <div className="md:col-span-5">
-              <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
-                Meet the Founder
-              </p>
-              <h2 className="mt-2 text-3xl font-medium sm:text-4xl">
-                {founderContent.heading}
-              </h2>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {founderContent.qualifications.map((item) => (
-                  <span
-                    key={item}
-                    className="inline-block rounded-[3px] border hairline bg-[var(--cream-light)] px-3 py-1.5 text-xs text-[var(--green)]"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-4 text-base leading-relaxed text-[var(--green)] md:col-span-7">
-              <p>{founderContent.introductionParagraphs[0]}</p>
-              <p className="text-[var(--green-muted)]">
-                {founderContent.introductionParagraphs[1]}
-              </p>
-              <div className="pt-2">
-                <Link
-                  href="/about"
-                  className="btn-secondary"
-                >
-                  Read her story
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. What We Offer */}
-      <section className="border-b hairline bg-[var(--cream-light)]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="flex flex-col justify-between gap-4 border-b hairline pb-6 sm:flex-row sm:items-end">
             <div>
@@ -374,10 +563,12 @@ export default function HomePage() {
               <Link
                 key={tile.id}
                 href={tile.href}
-                className="group flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream)] p-5 transition-colors hover:border-[var(--green)] hover:bg-[var(--cream-soft)]"
+                className="card-elevated group flex flex-col justify-between p-6"
               >
                 <div>
-                  <CategoryIcon name={tile.id} className="h-6 w-6 text-[var(--green)]" />
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border hairline bg-[var(--cream-soft)]">
+                    <CategoryIcon name={tile.id} className="h-5 w-5 text-[var(--green)]" />
+                  </span>
                   <h3 className="mt-4 text-xl font-medium">{tile.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--green-muted)]">
                     {tile.description}
@@ -392,9 +583,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Featured Courses */}
+      {/* 9. Featured Courses */}
       {featuredCourses.length > 0 ? (
-        <section className="border-b hairline bg-[var(--cream)]">
+        <section className="border-b hairline bg-[var(--cream-light)]">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
             <div className="flex flex-col justify-between gap-4 border-b hairline pb-6 sm:flex-row sm:items-end">
               <div>
@@ -420,7 +611,7 @@ export default function HomePage() {
                 return (
                   <article
                     key={course.slug}
-                    className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream-light)] p-6"
+                    className="flex flex-col justify-between rounded-2xl border hairline bg-[var(--cream)] p-6 shadow-[var(--shadow-card)] sm:p-7"
                   >
                     <div>
                       <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green-muted)]">
@@ -443,7 +634,7 @@ export default function HomePage() {
                             </s>
                           ) : null}
                           {saving ? (
-                            <span className="rounded-[3px] border hairline bg-[var(--cream)] px-2 py-0.5 font-ui text-xs uppercase tracking-[0.1em] text-[var(--green)]">
+                            <span className="rounded-full border hairline bg-[var(--cream-light)] px-3 py-0.5 font-ui text-xs uppercase tracking-[0.1em] text-[var(--green)]">
                               Save {formatInr(saving)}
                             </span>
                           ) : null}
@@ -479,8 +670,8 @@ export default function HomePage() {
         </section>
       ) : null}
 
-      {/* 8. How to Start */}
-      <section className="border-b hairline bg-[var(--cream-light)]">
+      {/* 10. How to Start */}
+      <section className="border-b hairline bg-[var(--cream)]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
             Getting Started
@@ -490,7 +681,7 @@ export default function HomePage() {
             {howToStartSteps.map((item) => (
               <div
                 key={item.step}
-                className="rounded-[3px] border hairline bg-[var(--cream)] p-6"
+                className="card-elevated p-6"
               >
                 <p className="font-ui text-xs uppercase tracking-[0.2em] text-[var(--green-muted)]">
                   Step {item.step}
@@ -505,8 +696,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. Shop Category Tiles */}
-      <section className="border-b hairline bg-[var(--cream)]">
+      {/* 11. Shop Category Tiles */}
+      <section className="border-b hairline bg-[var(--cream-light)]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="flex flex-col justify-between gap-4 border-b hairline pb-6 sm:flex-row sm:items-end">
             <div>
@@ -528,13 +719,15 @@ export default function HomePage() {
               <Link
                 key={cat.id}
                 href={`/shop/${cat.id}`}
-                className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream-light)] p-5 transition-colors hover:border-[var(--green)]"
+                className="flex flex-col justify-between rounded-2xl border hairline bg-[var(--cream)] p-6 shadow-[var(--shadow-card)] transition-colors hover:border-[var(--accent-rule)]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <CategoryIcon name={cat.id} className="h-6 w-6 text-[var(--green)]" />
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border hairline bg-[var(--cream-light)]">
+                      <CategoryIcon name={cat.id} className="h-5 w-5 text-[var(--green)]" />
+                    </span>
                     {cat.badge ? (
-                      <span className="rounded-[3px] border hairline bg-[var(--cream)] px-2 py-0.5 font-ui text-[11px] uppercase tracking-[0.12em] text-[var(--green)]">
+                      <span className="rounded-full border hairline bg-[var(--cream-light)] px-3 py-0.5 font-ui text-[11px] uppercase tracking-[0.12em] text-[var(--green)]">
                         {cat.badge}
                       </span>
                     ) : null}
@@ -551,12 +744,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 10. Reviews / Community (only renders when approved reviews / testimonials exist) */}
+      {/* 12. Reviews / Gallery (rendered only when approved items exist) */}
       <TestimonialsSection />
       <GallerySection />
 
-      {/* 11. Philosophy and Vision Quote Band */}
-      <section className="border-b hairline bg-[var(--cream-light)]">
+      {/* 13. Philosophy & Vision Quote Band */}
+      <section className="border-b hairline bg-[var(--cream)]">
         <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-20">
           <LotusOrnament className="h-7 w-24" />
           <p className="mt-8 font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
@@ -574,9 +767,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 12. Short Home FAQ */}
+      {/* 14. Short Home FAQ */}
       {homeFaqs.length > 0 ? (
-        <section className="border-b hairline bg-[var(--cream)]">
+        <section className="border-b hairline bg-[var(--cream-light)]">
           <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20">
             <div className="flex flex-col justify-between gap-4 pb-6 sm:flex-row sm:items-end">
               <div>
@@ -597,18 +790,18 @@ export default function HomePage() {
         </section>
       ) : null}
 
-      {/* 13. Final CTA with WhatsApp */}
-      <section className="bg-[var(--green)] text-[var(--cream)]">
+      {/* 15. Final CTA Wave Band */}
+      <section className="bg-[#17382B] text-[#FCF9F2]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="grid items-center gap-8 md:grid-cols-12">
             <div className="md:col-span-8">
-              <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--cream)]">
+              <p className="font-ui text-xs uppercase tracking-[0.18em] text-[#EDE4D3]">
                 {siteContent.brand.name}
               </p>
-              <h2 className="mt-3 font-heading text-3xl font-medium text-[var(--cream-light)] sm:text-4xl">
+              <h2 className="mt-3 font-heading text-3xl font-medium text-[#FCF9F2] sm:text-4xl">
                 {founderContent.brandLine}
               </h2>
-              <p className="mt-4 max-w-xl text-base text-[var(--cream)]">
+              <p className="mt-4 max-w-xl text-base text-[#EDE4D3]">
                 Book an online or offline session in {siteContent.location.city}, explore upcoming
                 courses, or reach us directly on WhatsApp.
               </p>
@@ -616,7 +809,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-3 md:col-span-4 md:items-end">
               <Link
                 href="/join"
-                className="inline-flex w-full items-center justify-center rounded-[3px] border border-[var(--cream-light)] bg-[var(--cream-light)] px-6 py-3 font-ui text-sm uppercase tracking-[0.1em] text-[var(--green)] transition-colors hover:bg-[var(--cream)] sm:w-auto"
+                className="inline-flex w-full items-center justify-center rounded-full border border-[#FCF9F2] bg-[#FCF9F2] px-6 py-3 font-ui text-xs uppercase tracking-[0.1em] text-[#0C3124] transition-colors hover:bg-[#EDE4D3] sm:w-auto"
               >
                 Book or Join Now
               </Link>
@@ -624,7 +817,7 @@ export default function HomePage() {
                 <TrackedWhatsAppLink
                   href={generalWhatsApp}
                   location="home_final_cta"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-[3px] border border-[var(--cream-light)] px-6 py-3 font-ui text-sm uppercase tracking-[0.1em] text-[var(--cream-light)] transition-colors hover:bg-[var(--green-deep)] sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#FCF9F2]/60 px-6 py-3 font-ui text-xs uppercase tracking-[0.1em] text-[#FCF9F2] transition-colors hover:bg-[#09241B] sm:w-auto"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>Message on WhatsApp</span>

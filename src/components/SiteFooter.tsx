@@ -10,7 +10,7 @@ export function SiteFooter() {
   const whatsappUrl = buildWhatsAppUrl();
 
   return (
-    <footer className="border-t hairline bg-[var(--cream)] pb-16 md:pb-0">
+    <footer className="border-t hairline bg-[var(--cream-light)] pb-20 md:pb-0">
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-14">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">

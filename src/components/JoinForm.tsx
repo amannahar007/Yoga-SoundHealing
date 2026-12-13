@@ -279,7 +279,7 @@ export function JoinForm({
       {initialVerified && (
         <div
           role="status"
-          className="rounded-[3px] border border-[var(--green)] bg-[var(--cream)] p-4 text-sm text-[var(--green)]"
+          className="rounded-xl border border-[var(--green)] bg-[var(--cream)] p-4 text-sm text-[var(--green)]"
         >
           Your email address is verified. Thank you for confirming your registration with Ojaswani
           Yoga &amp; Soundhealing.
@@ -289,7 +289,7 @@ export function JoinForm({
       {initialError && (
         <div
           role="alert"
-          className="rounded-[3px] border border-[var(--green)] bg-[var(--cream-deep)] p-4 text-sm text-[var(--green)]"
+          className="rounded-xl border border-[var(--green)] bg-[var(--cream-deep)] p-4 text-sm text-[var(--green)]"
         >
           Email verification link expired or was invalid. Your class enquiry may already be saved,
           or you can message us directly on WhatsApp.
@@ -299,7 +299,7 @@ export function JoinForm({
       {statusKind === "success" && statusMessage ? (
         <div
           role="status"
-          className="space-y-5 rounded-[3px] border border-[var(--green)] bg-[var(--cream)] p-6 text-[var(--green)]"
+          className="space-y-5 rounded-2xl border border-[var(--green)] bg-[var(--cream)] p-6 text-[var(--green)]"
         >
           <div>
             <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green-muted)]">
@@ -339,7 +339,7 @@ export function JoinForm({
       {statusKind === "error" && statusMessage && (
         <div
           role="alert"
-          className="rounded-[3px] border border-[var(--green)] bg-[var(--cream-deep)] p-4 text-sm text-[var(--green)]"
+          className="rounded-xl border border-[var(--green)] bg-[var(--cream-deep)] p-4 text-sm text-[var(--green)]"
         >
           {statusMessage}
         </div>
@@ -435,7 +435,7 @@ export function JoinForm({
                   type="button"
                   onClick={() => setRegisteringFor(option)}
                   aria-pressed={selected}
-                  className={`rounded-[3px] border px-4 py-2.5 font-ui text-xs uppercase tracking-[0.12em] transition-colors ${
+                  className={`rounded-full border px-4 py-2.5 font-ui text-xs uppercase tracking-[0.12em] transition-colors ${
                     selected
                       ? "border-[var(--green)] bg-[var(--green)] text-[var(--cream-light)]"
                       : "border-[var(--green-muted)] bg-[var(--cream)] text-[var(--green)] hover:border-[var(--green)]"
@@ -476,7 +476,7 @@ export function JoinForm({
         </div>
 
         {registeringFor === "My child" && (
-          <div className="space-y-5 rounded-[3px] border hairline bg-[var(--cream)] p-5">
+          <div className="space-y-5 rounded-2xl border hairline bg-[var(--cream)] p-5">
             <p className="font-ui text-xs uppercase tracking-[0.14em] text-[var(--green-muted)]">
               Child Participant Details
             </p>

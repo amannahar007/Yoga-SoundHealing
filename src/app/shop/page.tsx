@@ -56,13 +56,15 @@ export default function ShopPage() {
           <Link
             key={cat.id}
             href={`/shop/${cat.id}`}
-            className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream-light)] p-6 transition-colors hover:border-[var(--green)]"
+            className="card-elevated flex flex-col justify-between p-6"
           >
             <div>
               <div className="flex items-center justify-between gap-3">
-                <CategoryIcon name={cat.id} className="h-6 w-6 text-[var(--green)]" />
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border hairline bg-[var(--cream-soft)]">
+                  <CategoryIcon name={cat.id} className="h-5 w-5 text-[var(--green)]" />
+                </span>
                 {cat.badge ? (
-                  <span className="rounded-[3px] border hairline bg-[var(--cream)] px-2.5 py-0.5 font-ui text-[11px] uppercase tracking-[0.12em] text-[var(--green)]">
+                  <span className="rounded-full border hairline bg-[var(--cream)] px-3 py-0.5 font-ui text-[11px] uppercase tracking-[0.12em] text-[var(--green)]">
                     {cat.badge}
                   </span>
                 ) : null}

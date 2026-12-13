@@ -55,7 +55,7 @@ export function VerifiedReviewPrompt({
 
   if (submittedMessage) {
     return (
-      <section className="mt-10 rounded-[3px] border hairline bg-[var(--cream-light)] p-6">
+      <section className="mt-10 rounded-2xl border hairline bg-[var(--cream-light)] p-6 shadow-[var(--shadow-card)]">
         <p className="font-ui text-xs uppercase tracking-[0.14em] text-[var(--green-muted)]">
           Review Submitted
         </p>

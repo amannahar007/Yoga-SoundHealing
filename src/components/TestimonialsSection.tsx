@@ -20,7 +20,7 @@ export function TestimonialsSection() {
           {items.map((item, idx) => (
             <blockquote
               key={`${item.name}-${idx}`}
-              className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream)] p-6"
+              className="card-elevated flex flex-col justify-between p-6"
             >
               <p className="text-base leading-relaxed text-[var(--green)]">
                 &ldquo;{item.text}&rdquo;

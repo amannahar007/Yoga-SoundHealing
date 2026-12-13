@@ -155,7 +155,7 @@ export default async function CourseDetailPage({
                 {course.curriculum.map((mod) => (
                   <li
                     key={mod.number}
-                    className="rounded-[3px] border hairline bg-[var(--cream-light)] p-4"
+                    className="rounded-xl border hairline bg-[var(--cream-light)] p-4 shadow-[var(--shadow-card)]"
                   >
                     <p className="font-medium text-[var(--green)]">
                       {mod.number}. {mod.title}
@@ -171,7 +171,7 @@ export default async function CourseDetailPage({
             </section>
           ) : null}
 
-          <section className="rounded-[3px] border hairline bg-[var(--cream-light)] p-6">
+          <section className="card-elevated p-6 sm:p-7">
             <h2 className="text-2xl font-medium">Practice &amp; Enrolment Guidance</h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--green)]">
               Courses are conducted in small groups led by {siteContent.founder.name}. Upcoming
@@ -187,7 +187,7 @@ export default async function CourseDetailPage({
         </div>
 
         <aside className="md:col-span-5">
-          <div className="rounded-[3px] border hairline bg-[var(--cream-light)] p-6">
+          <div className="card-elevated p-6 sm:p-7">
             <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green-muted)]">
               Course Summary
             </p>
@@ -204,7 +204,7 @@ export default async function CourseDetailPage({
                   </s>
                 ) : null}
                 {saving ? (
-                  <span className="rounded-[3px] border hairline bg-[var(--cream)] px-2.5 py-0.5 font-ui text-xs uppercase tracking-[0.1em] text-[var(--green)]">
+                  <span className="rounded-full border hairline bg-[var(--cream)] px-3 py-0.5 font-ui text-xs uppercase tracking-[0.1em] text-[var(--green)]">
                     Save {formatInr(saving)}
                   </span>
                 ) : null}

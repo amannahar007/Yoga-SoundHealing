@@ -106,7 +106,7 @@ export default async function ServiceCategoryPage({
           return (
             <article
               key={item.slug}
-              className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream-light)] p-6"
+              className="card-elevated flex flex-col justify-between p-6"
             >
               <div>
                 <p className="font-ui text-xs uppercase tracking-[0.14em] text-[var(--green-muted)]">

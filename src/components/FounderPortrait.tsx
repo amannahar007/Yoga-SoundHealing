@@ -14,9 +14,9 @@ export function FounderPortrait({
   const { name, initials, role, qualifications, photo } = founderContent;
 
   return (
-    <div className="rounded-[3px] border hairline bg-[var(--cream-light)] p-4 sm:p-5">
+    <div className="rounded-2xl border hairline bg-[var(--cream-light)] p-4 shadow-[var(--shadow-soft)] sm:p-5">
       {photo ? (
-        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[3px] border hairline bg-[var(--cream-soft)]">
+        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border hairline bg-[var(--cream-soft)]">
           <Image
             src={photo.src}
             alt={photo.alt}
@@ -30,7 +30,7 @@ export function FounderPortrait({
           />
         </div>
       ) : (
-        <div className="flex aspect-[3/4] w-full flex-col items-center justify-center rounded-[3px] border hairline bg-[var(--cream-soft)] px-6 text-center">
+        <div className="flex aspect-[3/4] w-full flex-col items-center justify-center rounded-xl border hairline bg-[var(--cream-soft)] px-6 text-center">
           <BrandLogo variant="mark" priority={priority} />
           <p className="mt-5 font-heading text-5xl font-medium tracking-wider text-[var(--green)]">
             {initials}
@@ -54,7 +54,7 @@ export function FounderPortrait({
             {qualifications.map((item) => (
               <span
                 key={item}
-                className="inline-block rounded-[3px] border hairline bg-[var(--cream)] px-2.5 py-1 text-xs text-[var(--green)]"
+                className="inline-block rounded-full border hairline bg-[var(--cream)] px-3 py-1 text-xs text-[var(--green)]"
               >
                 {item}
               </span>

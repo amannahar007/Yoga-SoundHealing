@@ -18,7 +18,7 @@ export function GallerySection() {
           {photos.map((photo) => (
             <figure
               key={photo.src}
-              className="overflow-hidden rounded-[3px] border hairline bg-[var(--cream-light)]"
+              className="overflow-hidden rounded-2xl border hairline bg-[var(--cream-light)] shadow-[var(--shadow-card)]"
             >
               <Image
                 src={photo.src}

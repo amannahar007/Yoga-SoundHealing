@@ -24,7 +24,7 @@ export function MobileStickyBar() {
     <div
       role="region"
       aria-label="Quick actions"
-      className="fixed inset-x-0 bottom-0 z-30 border-t hairline bg-[var(--cream)] px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t hairline bg-[var(--cream-light)] px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgba(12,49,36,0.12)] md:hidden"
     >
       <div className="mx-auto grid max-w-md grid-cols-2 gap-3">
         <Link href="/join" className="btn-primary w-full py-2.5 text-xs">

@@ -196,7 +196,7 @@ export function LoginForm({ nextPath, initialError }: LoginFormProps) {
 
   if (!authLoading && user) {
     return (
-      <div className="space-y-5 rounded-[3px] border hairline bg-[var(--cream-light)] p-6">
+      <div className="space-y-5 rounded-2xl border hairline bg-[var(--cream-light)] p-6 shadow-[var(--shadow-card)]">
         <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green-muted)]">
           Signed In
         </p>
@@ -220,7 +220,7 @@ export function LoginForm({ nextPath, initialError }: LoginFormProps) {
   }
 
   return (
-    <div className="space-y-6 rounded-[3px] border hairline bg-[var(--cream-light)] p-6 sm:p-8">
+    <div className="space-y-6 rounded-2xl border hairline bg-[var(--cream-light)] p-6 shadow-[var(--shadow-soft)] sm:p-8">
       {siteKey && step === "request" ? (
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
@@ -239,7 +239,7 @@ export function LoginForm({ nextPath, initialError }: LoginFormProps) {
               setChannel("email");
               setErrorMessage(null);
             }}
-            className={`rounded-[3px] border px-3 py-2 font-ui text-xs uppercase tracking-[0.12em] transition-colors ${
+            className={`rounded-full border px-3 py-2 font-ui text-xs uppercase tracking-[0.12em] transition-colors ${
               channel === "email"
                 ? "border-[var(--green)] bg-[var(--green)] text-[var(--cream-light)]"
                 : "border-[var(--green-muted)] bg-[var(--cream)] text-[var(--green)]"
@@ -255,7 +255,7 @@ export function LoginForm({ nextPath, initialError }: LoginFormProps) {
               setChannel("phone");
               setErrorMessage(null);
             }}
-            className={`rounded-[3px] border px-3 py-2 font-ui text-xs uppercase tracking-[0.12em] transition-colors ${
+            className={`rounded-full border px-3 py-2 font-ui text-xs uppercase tracking-[0.12em] transition-colors ${
               channel === "phone"
                 ? "border-[var(--green)] bg-[var(--green)] text-[var(--cream-light)]"
                 : "border-[var(--green-muted)] bg-[var(--cream)] text-[var(--green)]"
@@ -269,7 +269,7 @@ export function LoginForm({ nextPath, initialError }: LoginFormProps) {
       {statusMessage ? (
         <div
           role="status"
-          className="rounded-[3px] border border-[var(--green)] bg-[var(--cream)] p-4 text-sm text-[var(--green)]"
+          className="rounded-xl border border-[var(--green)] bg-[var(--cream)] p-4 text-sm text-[var(--green)]"
         >
           {statusMessage}
         </div>
@@ -278,7 +278,7 @@ export function LoginForm({ nextPath, initialError }: LoginFormProps) {
       {errorMessage ? (
         <div
           role="alert"
-          className="rounded-[3px] border border-[var(--green)] bg-[var(--cream-deep)] p-4 text-sm text-[var(--green)]"
+          className="rounded-xl border border-[var(--green)] bg-[var(--cream-deep)] p-4 text-sm text-[var(--green)]"
         >
           {errorMessage}
         </div>
@@ -338,7 +338,7 @@ export function LoginForm({ nextPath, initialError }: LoginFormProps) {
             {siteKey ? (
               <div ref={turnstileRef} className="mt-2 min-h-[65px]" />
             ) : (
-              <p className="mt-2 rounded-[3px] border hairline bg-[var(--cream)] p-3 text-xs text-[var(--green-muted)]">
+              <p className="mt-2 rounded-xl border hairline bg-[var(--cream)] p-3 text-xs text-[var(--green-muted)]">
                 Turnstile site key is not set in this environment.
               </p>
             )}

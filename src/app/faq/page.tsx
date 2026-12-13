@@ -66,7 +66,7 @@ export default function FaqPage() {
         <FaqList items={items} />
       </div>
 
-      <div className="mt-10 flex flex-wrap gap-3 rounded-[3px] border hairline bg-[var(--cream-light)] p-6">
+      <div className="mt-10 flex flex-wrap gap-3 rounded-2xl border hairline bg-[var(--cream-light)] p-6 shadow-[var(--shadow-card)]">
         <Link href="/join" className="btn-primary">
           Join a Class
         </Link>

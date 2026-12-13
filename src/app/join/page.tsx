@@ -48,7 +48,7 @@ export default async function JoinPage({
 
       <div className="my-8 h-px bg-[var(--accent-rule)]" />
 
-      <div className="rounded-[3px] border hairline bg-[var(--cream-light)] p-6 sm:p-8">
+      <div className="card-elevated p-6 sm:p-8">
         <JoinForm
           initialClassId={initialClassId}
           initialVerified={initialVerified}

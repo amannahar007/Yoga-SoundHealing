@@ -99,7 +99,7 @@ export default async function ShopCategoryPage({
         <CategoryIcon name={cat.id} className="h-7 w-7 text-[var(--green)]" />
         <h1 className="text-4xl font-medium sm:text-5xl">{cat.title}</h1>
         {cat.badge ? (
-          <span className="rounded-[3px] border hairline bg-[var(--cream-light)] px-3 py-1 font-ui text-xs uppercase tracking-[0.12em] text-[var(--green)]">
+          <span className="rounded-full border hairline bg-[var(--cream-light)] px-3.5 py-1 font-ui text-xs uppercase tracking-[0.12em] text-[var(--green)]">
             {cat.badge}
           </span>
         ) : null}
@@ -108,7 +108,7 @@ export default async function ShopCategoryPage({
       <p className="mt-4 max-w-2xl text-base text-[var(--green-muted)]">{cat.summary}</p>
 
       {cat.id === "ojaswani-clothing" ? (
-        <div className="mt-6 rounded-[3px] border hairline bg-[var(--cream-light)] px-5 py-4 text-sm text-[var(--green)]">
+        <div className="mt-6 card-elevated px-5 py-4 text-sm text-[var(--green)]">
           Own collection: OJASWANI Clothing is our in-house apparel range designed for steady
           yoga movement, breathability, and meditation comfort.
         </div>
@@ -126,12 +126,12 @@ export default async function ShopCategoryPage({
           return (
             <article
               key={product.id}
-              className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream-light)] p-6"
+              className="card-elevated flex flex-col justify-between p-6"
             >
               <div>
                 <Link href={`/shop/${cat.id}/${product.slug}`} className="block">
                   {product.images.length > 0 ? (
-                    <div className="overflow-hidden rounded-[3px] border hairline bg-[var(--cream)]">
+                    <div className="overflow-hidden rounded-xl border hairline bg-[var(--cream)]">
                       <Image
                         src={product.images[0].src}
                         alt={product.images[0].alt}
@@ -141,7 +141,7 @@ export default async function ShopCategoryPage({
                       />
                     </div>
                   ) : (
-                    <div className="flex aspect-[4/3] flex-col justify-between rounded-[3px] border hairline bg-[var(--cream)] p-5">
+                    <div className="flex aspect-[4/3] flex-col justify-between rounded-xl border hairline bg-[var(--cream-soft)] p-5">
                       <div className="flex items-center justify-between gap-2">
                         <CategoryIcon name={cat.id} className="h-6 w-6 text-[var(--green)]" />
                         <span className="font-ui text-[11px] uppercase tracking-[0.14em] text-[var(--green-muted)]">
@@ -180,7 +180,7 @@ export default async function ShopCategoryPage({
                       </s>
                     ) : null}
                     {saving ? (
-                      <span className="font-ui text-xs uppercase tracking-[0.1em] text-[var(--green)]">
+                      <span className="rounded-full border hairline bg-[var(--cream)] px-3 py-0.5 font-ui text-xs uppercase tracking-[0.1em] text-[var(--green)]">
                         Save {formatInr(saving)}
                       </span>
                     ) : null}

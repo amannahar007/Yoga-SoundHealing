@@ -83,7 +83,7 @@ export default function AboutPage() {
 
         <aside className="md:col-span-5">
           <FounderPortrait priority showCaptionCard={false} />
-          <div className="mt-4 rounded-[3px] border hairline bg-[var(--cream-light)] p-5">
+          <div className="mt-4 card-elevated p-5">
             <p className="font-heading text-xl font-medium">{founderContent.brandLine}</p>
             <p className="mt-2 text-xs text-[var(--green-muted)]">
               {brand.name}, {location.city}, {location.state}, {location.country}
@@ -138,7 +138,7 @@ export default function AboutPage() {
           {founderContent.expertise.map((area) => (
             <span
               key={area}
-              className="inline-block rounded-[3px] border hairline bg-[var(--cream-light)] px-3.5 py-2 text-sm text-[var(--green)]"
+              className="inline-block rounded-full border hairline bg-[var(--cream-light)] px-4 py-2 text-sm text-[var(--green)]"
             >
               {area}
             </span>
@@ -150,7 +150,7 @@ export default function AboutPage() {
 
       {/* Philosophy, Vision, Sign-off */}
       <section className="grid gap-8 md:grid-cols-2">
-        <div className="rounded-[3px] border hairline bg-[var(--cream-light)] p-6 sm:p-8">
+        <div className="card-elevated p-6 sm:p-8">
           <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
             Approach
           </p>
@@ -162,7 +162,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream-light)] p-6 sm:p-8">
+        <div className="card-elevated flex flex-col justify-between p-6 sm:p-8">
           <div>
             <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
               Direction

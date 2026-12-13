@@ -136,7 +136,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <AuthProvider>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[3px] focus:bg-[var(--green)] focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--cream-light)]"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[var(--green)] focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--cream-light)]"
           >
             Skip to main content
           </a>

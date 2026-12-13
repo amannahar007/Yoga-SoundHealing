@@ -48,7 +48,7 @@ export function CookieConsentBanner() {
       role="dialog"
       aria-label="Cookie consent"
       data-testid="cookie-consent-banner"
-      className={`fixed left-4 right-4 z-40 rounded-[3px] border hairline bg-[var(--cream-light)] p-4 shadow-sm md:right-auto md:max-w-md ${bottomPositionClass}`}
+      className={`fixed left-4 right-4 z-40 rounded-2xl border hairline bg-[var(--cream-light)] p-4 shadow-[var(--shadow-soft)] md:right-auto md:max-w-md ${bottomPositionClass}`}
     >
       <p className="text-xs leading-relaxed text-[var(--green)]">
         We use essential browser storage for security and optional analytics cookies only with your
@@ -65,14 +65,14 @@ export function CookieConsentBanner() {
         <button
           type="button"
           onClick={() => handleDecision("rejected")}
-          className="inline-flex items-center justify-center rounded-[3px] border border-[var(--green)] bg-[var(--cream)] px-3 py-2 font-ui text-xs uppercase tracking-[0.1em] text-[var(--green)] transition-colors hover:bg-[var(--green)] hover:text-[var(--cream-light)]"
+          className="inline-flex items-center justify-center rounded-full border hairline bg-[var(--cream)] px-3 py-2 font-ui text-xs uppercase tracking-[0.1em] text-[var(--green)] transition-colors hover:bg-[var(--green)] hover:text-[var(--cream-light)]"
         >
           Reject
         </button>
         <button
           type="button"
           onClick={() => handleDecision("accepted")}
-          className="inline-flex items-center justify-center rounded-[3px] border border-[var(--green)] bg-[var(--cream)] px-3 py-2 font-ui text-xs uppercase tracking-[0.1em] text-[var(--green)] transition-colors hover:bg-[var(--green)] hover:text-[var(--cream-light)]"
+          className="inline-flex items-center justify-center rounded-full border border-[var(--green)] bg-[var(--green)] px-3 py-2 font-ui text-xs uppercase tracking-[0.1em] text-[var(--cream-light)] transition-colors hover:bg-[var(--green-deep)]"
         >
           Accept
         </button>

@@ -183,7 +183,7 @@ export default async function ShopProductPage({
               {product.images.map((img) => (
                 <div
                   key={img.src}
-                  className="overflow-hidden rounded-[3px] border hairline bg-[var(--cream-light)]"
+                  className="overflow-hidden rounded-2xl border hairline bg-[var(--cream-light)] shadow-[var(--shadow-card)]"
                 >
                   <Image
                     src={img.src}
@@ -196,11 +196,13 @@ export default async function ShopProductPage({
               ))}
             </div>
           ) : (
-            <div className="flex aspect-square flex-col justify-between rounded-[3px] border hairline bg-[var(--cream-light)] p-8">
+            <div className="card-elevated flex aspect-square flex-col justify-between p-8">
               <div className="flex items-center justify-between gap-2">
-                <CategoryIcon name={cat.id} className="h-8 w-8 text-[var(--green)]" />
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border hairline bg-[var(--cream-soft)]">
+                  <CategoryIcon name={cat.id} className="h-6 w-6 text-[var(--green)]" />
+                </span>
                 {cat.badge ? (
-                  <span className="rounded-[3px] border hairline bg-[var(--cream)] px-3 py-1 font-ui text-xs uppercase tracking-[0.12em] text-[var(--green)]">
+                  <span className="rounded-full border hairline bg-[var(--cream)] px-3.5 py-1 font-ui text-xs uppercase tracking-[0.12em] text-[var(--green)]">
                     {cat.badge}
                   </span>
                 ) : null}
@@ -218,7 +220,7 @@ export default async function ShopProductPage({
         </div>
 
         <div className="md:col-span-6">
-          <div className="rounded-[3px] border hairline bg-[var(--cream-light)] p-6 sm:p-8">
+          <div className="card-elevated p-6 sm:p-8">
             <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green-muted)]">
               {cat.title}
             </p>
@@ -236,7 +238,7 @@ export default async function ShopProductPage({
                   </s>
                 ) : null}
                 {saving ? (
-                  <span className="rounded-[3px] border hairline bg-[var(--cream)] px-2.5 py-0.5 font-ui text-xs uppercase tracking-[0.1em] text-[var(--green)]">
+                  <span className="rounded-full border hairline bg-[var(--cream)] px-3 py-0.5 font-ui text-xs uppercase tracking-[0.1em] text-[var(--green)]">
                     Save {formatInr(saving)}
                   </span>
                 ) : null}

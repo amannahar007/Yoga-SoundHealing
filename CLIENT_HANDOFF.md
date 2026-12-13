@@ -3,7 +3,7 @@
 Before removing `ALLOW_PENDING_CONTENT=1` and launching publicly in production, collect, verify, and populate every item below with the client.
 
 ## 1. Studio Information & Program Details (`content/`)
-- [ ] **Founder photo review:** `public/founder/ojaswani-sharma.jpg.jpeg` (`1086 x 1448`) is active. Confirm keeping it or supply a preferred replacement portrait.
+- [ ] **Founder photo & hero studio composite review:** Untouched portrait [`public/founder/ojaswani-sharma.jpg.jpeg`](file:///E:/Yoga%20soundhealing/public/founder/ojaswani-sharma.jpg.jpeg) (`1086 x 1448`) appears in Meet the Founder and `/about`; front-facing studio asana visual [`public/theme/hero-founder-asana.jpg`](file:///E:/Yoga%20soundhealing/public/theme/hero-founder-asana.jpg) (`1248 x 832`) and singing bowl visual [`public/theme/sound-bowl-feature.jpg`](file:///E:/Yoga%20soundhealing/public/theme/sound-bowl-feature.jpg) (`1152 x 864`) power the homepage theme — confirm keeping them or supply fresh studio photographs to swap cleanly.
 - [ ] **Studio address & Maps link:** Street address, landmark, postal PIN code (`contact.addressLine`, `contact.postalCode`), and Google Maps share link (`contact.googleMapsUrl`).
 - [ ] **Services pricing & schedules (`content/services.ts`):** Confirm per-session / monthly fees (`priceInr`), duration, and batch timetables (`schedule`) across active services.
 - [ ] **Course batch dates & venues (`content/courses.ts`):** Next upcoming batch start dates, session timings, and venue locations.

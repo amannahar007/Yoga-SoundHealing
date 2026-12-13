@@ -66,7 +66,7 @@ export default function ServicesPage() {
           <Link
             key={cat.id}
             href={`/services/${cat.id}`}
-            className="flex items-start gap-4 rounded-[3px] border hairline bg-[var(--cream-light)] p-5 transition-colors hover:border-[var(--green)]"
+            className="card-elevated flex items-start gap-4 p-5"
           >
             <CategoryIcon name={cat.id} className="mt-0.5 h-6 w-6 shrink-0 text-[var(--green)]" />
             <div>
@@ -107,7 +107,7 @@ export default function ServicesPage() {
                   return (
                     <article
                       key={item.slug}
-                      className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream-light)] p-5"
+                      className="card-elevated flex flex-col justify-between p-5"
                     >
                       <div>
                         <p className="font-ui text-[11px] uppercase tracking-[0.14em] text-[var(--green-muted)]">
@@ -151,7 +151,7 @@ export default function ServicesPage() {
                               location="services_card"
                               classId={item.slug}
                               ariaLabel={`Message on WhatsApp about ${item.title}`}
-                              className="inline-flex items-center justify-center rounded-[3px] border border-[var(--green)] px-3 py-2 text-[var(--green)] hover:bg-[var(--green)] hover:text-[var(--cream-light)]"
+                              className="inline-flex items-center justify-center rounded-full border border-[var(--green)] px-3.5 py-2 text-[var(--green)] transition-colors hover:bg-[var(--green)] hover:text-[var(--cream-light)]"
                             >
                               <WhatsAppIcon className="h-4 w-4" />
                             </TrackedWhatsAppLink>

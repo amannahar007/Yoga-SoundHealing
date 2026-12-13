@@ -32,7 +32,7 @@ export function ApprovedReviewsBlock({
         {summary.reviews.map((review) => (
           <blockquote
             key={review.id}
-            className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream-light)] p-6"
+            className="flex flex-col justify-between rounded-2xl border hairline bg-[var(--cream-light)] p-6 shadow-[var(--shadow-card)]"
           >
             <div>
               <div className="flex items-center justify-between gap-3">
@@ -40,7 +40,7 @@ export function ApprovedReviewsBlock({
                   Rating: {review.rating} / 5
                 </span>
                 {review.verified ? (
-                  <span className="rounded-[3px] border hairline bg-[var(--cream)] px-2 py-0.5 font-ui text-[10px] uppercase tracking-[0.12em] text-[var(--green)]">
+                  <span className="rounded-full border hairline bg-[var(--cream)] px-2.5 py-0.5 font-ui text-[10px] uppercase tracking-[0.12em] text-[var(--green)]">
                     Verified
                   </span>
                 ) : null}

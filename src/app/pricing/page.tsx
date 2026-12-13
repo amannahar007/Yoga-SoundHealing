@@ -57,7 +57,7 @@ export default function PricingPage() {
             return (
               <article
                 key={pkg.id}
-                className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream-light)] p-6"
+                className="card-elevated flex flex-col justify-between p-6"
               >
                 <div>
                   <p className="font-ui text-xs uppercase tracking-[0.15em] text-[var(--green-muted)]">
@@ -106,7 +106,7 @@ export default function PricingPage() {
         </div>
       ) : (
         <div className="space-y-8">
-          <div className="rounded-[3px] border hairline bg-[var(--cream-light)] p-6 sm:p-8">
+          <div className="card-elevated p-6 sm:p-8">
             <h2 className="text-2xl font-medium">Fees shared on WhatsApp</h2>
             <p className="mt-3 max-w-2xl text-base text-[var(--green-muted)]">
               Fee options depend on the class format and batch schedule. Message us directly on

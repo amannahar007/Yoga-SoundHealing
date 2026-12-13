@@ -56,7 +56,7 @@ export default function CoursesPage() {
             return (
               <article
                 key={course.slug}
-                className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream-light)] p-6 sm:p-8"
+                className="card-elevated flex flex-col justify-between p-6 sm:p-8"
               >
                 <div>
                   <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green-muted)]">
@@ -86,7 +86,7 @@ export default function CoursesPage() {
                         </s>
                       ) : null}
                       {saving ? (
-                        <span className="rounded-[3px] border hairline bg-[var(--cream)] px-2.5 py-0.5 font-ui text-xs uppercase tracking-[0.1em] text-[var(--green)]">
+                        <span className="rounded-full border hairline bg-[var(--cream)] px-3 py-0.5 font-ui text-xs uppercase tracking-[0.1em] text-[var(--green)]">
                           Save {formatInr(saving)}
                         </span>
                       ) : null}
@@ -131,7 +131,7 @@ export default function CoursesPage() {
             return (
               <article
                 key={item.slug}
-                className="flex flex-col justify-between rounded-[3px] border hairline bg-[var(--cream-light)] p-5"
+                className="card-elevated flex flex-col justify-between p-5"
               >
                 <div>
                   <h3 className="text-2xl font-medium">

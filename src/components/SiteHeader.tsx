@@ -50,8 +50,8 @@ export function SiteHeader() {
     pathname === "/services" || pathname?.startsWith("/services/");
 
   return (
-    <header className="border-b hairline bg-[var(--cream)]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 sm:py-5">
+    <header className="border-b hairline bg-[var(--cream-light)]">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 sm:py-4">
         <Link
           href="/"
           className="inline-flex items-center py-1 pr-3 focus-visible:outline-2"
@@ -63,9 +63,9 @@ export function SiteHeader() {
         <nav aria-label="Primary navigation" className="hidden items-center gap-4 lg:gap-5 md:flex">
           <Link
             href="/"
-            className={`font-ui text-xs lg:text-sm uppercase tracking-[0.11em] transition-colors ${
+            className={`font-ui text-xs lg:text-[13px] tracking-[0.06em] transition-colors ${
               pathname === "/"
-                ? "border-b border-[var(--green)] pb-0.5 text-[var(--green)]"
+                ? "border-b-2 border-[var(--accent-rule)] pb-1 text-[var(--green)] font-medium"
                 : "text-[var(--green-muted)] hover:text-[var(--green)]"
             }`}
           >
@@ -74,9 +74,9 @@ export function SiteHeader() {
 
           <Link
             href="/about"
-            className={`font-ui text-xs lg:text-sm uppercase tracking-[0.11em] transition-colors ${
+            className={`font-ui text-xs lg:text-[13px] tracking-[0.06em] transition-colors ${
               pathname === "/about"
-                ? "border-b border-[var(--green)] pb-0.5 text-[var(--green)]"
+                ? "border-b-2 border-[var(--accent-rule)] pb-1 text-[var(--green)] font-medium"
                 : "text-[var(--green-muted)] hover:text-[var(--green)]"
             }`}
           >
@@ -89,9 +89,9 @@ export function SiteHeader() {
               aria-expanded={servicesOpen}
               aria-controls="desktop-services-menu"
               onClick={() => setServicesOpen((prev) => !prev)}
-              className={`inline-flex items-center gap-1 font-ui text-xs lg:text-sm uppercase tracking-[0.11em] transition-colors ${
+              className={`inline-flex items-center gap-1 font-ui text-xs lg:text-[13px] tracking-[0.06em] transition-colors ${
                 isServicesActive
-                  ? "border-b border-[var(--green)] pb-0.5 text-[var(--green)]"
+                  ? "border-b-2 border-[var(--accent-rule)] pb-1 text-[var(--green)] font-medium"
                   : "text-[var(--green-muted)] hover:text-[var(--green)]"
               }`}
             >
@@ -112,12 +112,12 @@ export function SiteHeader() {
             {servicesOpen ? (
               <div
                 id="desktop-services-menu"
-                className="absolute left-0 z-50 mt-2 w-64 rounded-[3px] border hairline bg-[var(--cream-light)] p-2 shadow-sm"
+                className="absolute left-0 z-50 mt-2.5 w-64 rounded-2xl border hairline bg-[var(--cream-light)] p-2 shadow-[var(--shadow-soft)]"
               >
                 <Link
                   href="/services"
                   onClick={() => setServicesOpen(false)}
-                  className="block rounded-[3px] border-b hairline px-3 py-2 font-ui text-xs uppercase tracking-[0.12em] text-[var(--green)] hover:bg-[var(--cream)]"
+                  className="block rounded-xl border-b hairline px-3 py-2 font-ui text-xs uppercase tracking-[0.12em] text-[var(--green)] hover:bg-[var(--cream)]"
                 >
                   All Services
                 </Link>
@@ -126,7 +126,7 @@ export function SiteHeader() {
                     key={cat.id}
                     href={`/services/${cat.id}`}
                     onClick={() => setServicesOpen(false)}
-                    className="block rounded-[3px] px-3 py-2 text-sm text-[var(--green)] hover:bg-[var(--cream)]"
+                    className="block rounded-xl px-3 py-2 text-sm text-[var(--green)] hover:bg-[var(--cream)]"
                   >
                     {cat.title}
                   </Link>
@@ -137,9 +137,9 @@ export function SiteHeader() {
 
           <Link
             href="/courses"
-            className={`font-ui text-xs lg:text-sm uppercase tracking-[0.11em] transition-colors ${
+            className={`font-ui text-xs lg:text-[13px] tracking-[0.06em] transition-colors ${
               pathname === "/courses" || pathname?.startsWith("/courses/")
-                ? "border-b border-[var(--green)] pb-0.5 text-[var(--green)]"
+                ? "border-b-2 border-[var(--accent-rule)] pb-1 text-[var(--green)] font-medium"
                 : "text-[var(--green-muted)] hover:text-[var(--green)]"
             }`}
           >
@@ -148,9 +148,9 @@ export function SiteHeader() {
 
           <Link
             href="/shop"
-            className={`font-ui text-xs lg:text-sm uppercase tracking-[0.11em] transition-colors ${
+            className={`font-ui text-xs lg:text-[13px] tracking-[0.06em] transition-colors ${
               pathname === "/shop" || pathname?.startsWith("/shop/")
-                ? "border-b border-[var(--green)] pb-0.5 text-[var(--green)]"
+                ? "border-b-2 border-[var(--accent-rule)] pb-1 text-[var(--green)] font-medium"
                 : "text-[var(--green-muted)] hover:text-[var(--green)]"
             }`}
           >
@@ -159,9 +159,9 @@ export function SiteHeader() {
 
           <Link
             href="/contact"
-            className={`font-ui text-xs lg:text-sm uppercase tracking-[0.11em] transition-colors ${
+            className={`font-ui text-xs lg:text-[13px] tracking-[0.06em] transition-colors ${
               pathname === "/contact"
-                ? "border-b border-[var(--green)] pb-0.5 text-[var(--green)]"
+                ? "border-b-2 border-[var(--accent-rule)] pb-1 text-[var(--green)] font-medium"
                 : "text-[var(--green-muted)] hover:text-[var(--green)]"
             }`}
           >
@@ -175,20 +175,20 @@ export function SiteHeader() {
                 aria-expanded={accountOpen}
                 aria-haspopup="menu"
                 onClick={() => setAccountOpen((prev) => !prev)}
-                className="font-ui text-xs lg:text-sm uppercase tracking-[0.11em] text-[var(--green)] hover:underline underline-offset-4"
+                className="font-ui text-xs lg:text-[13px] tracking-[0.06em] text-[var(--green)] hover:underline underline-offset-4"
               >
                 {displayLabel}
               </button>
               {accountOpen ? (
                 <div
                   role="menu"
-                  className="absolute right-0 z-50 mt-2 w-48 rounded-[3px] border hairline bg-[var(--cream-light)] p-2 shadow-sm"
+                  className="absolute right-0 z-50 mt-2.5 w-48 rounded-2xl border hairline bg-[var(--cream-light)] p-2 shadow-[var(--shadow-soft)]"
                 >
                   <Link
                     href="/account"
                     role="menuitem"
                     onClick={() => setAccountOpen(false)}
-                    className="block rounded-[3px] px-3 py-2 text-sm text-[var(--green)] hover:bg-[var(--cream)]"
+                    className="block rounded-xl px-3 py-2 text-sm text-[var(--green)] hover:bg-[var(--cream)]"
                   >
                     My account
                   </Link>
@@ -196,7 +196,7 @@ export function SiteHeader() {
                     href="/account/orders"
                     role="menuitem"
                     onClick={() => setAccountOpen(false)}
-                    className="block rounded-[3px] px-3 py-2 text-sm text-[var(--green)] hover:bg-[var(--cream)]"
+                    className="block rounded-xl px-3 py-2 text-sm text-[var(--green)] hover:bg-[var(--cream)]"
                   >
                     Orders
                   </Link>
@@ -204,7 +204,7 @@ export function SiteHeader() {
                     href="/account/downloads"
                     role="menuitem"
                     onClick={() => setAccountOpen(false)}
-                    className="block rounded-[3px] px-3 py-2 text-sm text-[var(--green)] hover:bg-[var(--cream)]"
+                    className="block rounded-xl px-3 py-2 text-sm text-[var(--green)] hover:bg-[var(--cream)]"
                   >
                     Downloads
                   </Link>
@@ -213,7 +213,7 @@ export function SiteHeader() {
                       href="/admin"
                       role="menuitem"
                       onClick={() => setAccountOpen(false)}
-                      className="block rounded-[3px] px-3 py-2 text-sm text-[var(--green)] hover:bg-[var(--cream)]"
+                      className="block rounded-xl px-3 py-2 text-sm text-[var(--green)] hover:bg-[var(--cream)]"
                     >
                       Admin CRM
                     </Link>
@@ -235,9 +235,9 @@ export function SiteHeader() {
           ) : (
             <Link
               href="/login"
-              className={`font-ui text-xs lg:text-sm uppercase tracking-[0.11em] transition-colors ${
+              className={`font-ui text-xs lg:text-[13px] tracking-[0.06em] transition-colors ${
                 pathname === "/login" || pathname === "/signup"
-                  ? "border-b border-[var(--green)] pb-0.5 text-[var(--green)]"
+                  ? "border-b-2 border-[var(--accent-rule)] pb-1 text-[var(--green)] font-medium"
                   : "text-[var(--green-muted)] hover:text-[var(--green)]"
               }`}
             >
@@ -245,14 +245,20 @@ export function SiteHeader() {
             </Link>
           )}
 
-          <Link href="/join" className="btn-primary px-4 py-2 text-xs">
-            Book
+          <Link
+            href="/join"
+            className="btn-primary whitespace-nowrap px-4 py-2 text-xs gap-1.5"
+          >
+            <span>Book a Session</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-3.5 w-3.5" aria-hidden="true">
+              <path d="M3 8h10m-3.5-3.5L13 8l-3.5 3.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </Link>
         </nav>
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-[var(--green)] text-[var(--green)] md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border hairline bg-[var(--cream)] text-[var(--green)] md:hidden"
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           aria-label={menuOpen ? "Close menu" : "Open menu"}

@@ -186,7 +186,7 @@ export default async function ServiceDetailPage({
         </div>
 
         <aside className="md:col-span-5">
-          <div className="rounded-[3px] border hairline bg-[var(--cream-light)] p-6">
+          <div className="card-elevated p-6 sm:p-7">
             <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green-muted)]">
               Session Details
             </p>
