@@ -13,6 +13,7 @@ export interface ShopCategory {
   badge?: string;
   summary: string;
   kind: ShopProductKind;
+  image?: ShopProductImage;
 }
 
 export interface ShopProduct {
@@ -37,6 +38,13 @@ export const shopCategories: readonly ShopCategory[] = [
     summary:
       "Everyday mats, props, bolsters, blankets, and cushions supporting steady posture alignment.",
     kind: "physical",
+    // PLACEHOLDER stock photo, replace with own product photo
+    image: {
+      src: "/products/categories/yoga-essentials.webp",
+      alt: "Rolled studio yoga mats and folded woven blankets stacked neatly on a timber shelf",
+      width: 1600,
+      height: 1200,
+    },
   },
   {
     id: "ojaswani-clothing",
@@ -52,6 +60,13 @@ export const shopCategories: readonly ShopCategory[] = [
     summary:
       "Hand-selected Tibetan singing bowls, tuning forks, tingsha bells, mallets, and acoustic accessories.",
     kind: "physical",
+    // PLACEHOLDER stock photo, replace with own product photo
+    image: {
+      src: "/products/categories/sound-healing-instruments.webp",
+      alt: "Engraved brass Tibetan singing bowl and wooden striker mallet resting on soft white linen",
+      width: 1600,
+      height: 1200,
+    },
   },
   {
     id: "meditation-wellness",
@@ -59,6 +74,13 @@ export const shopCategories: readonly ShopCategory[] = [
     summary:
       "Mala beads, mindfulness journals, affirmation cards, eye pillows, incense holders, and candles.",
     kind: "physical",
+    // PLACEHOLDER stock photo, replace with own product photo
+    image: {
+      src: "/products/categories/meditation-wellness.webp",
+      alt: "Brass singing bowl, burning incense stick, and natural crystals arranged on a warm wood table",
+      width: 1600,
+      height: 1200,
+    },
   },
   {
     id: "wellness-gift-hampers",
@@ -66,6 +88,13 @@ export const shopCategories: readonly ShopCategory[] = [
     summary:
       "Curated gift boxes and corporate hampers uniting movement, meditation, and sound care items.",
     kind: "physical",
+    // PLACEHOLDER stock photo, replace with own product photo
+    image: {
+      src: "/products/categories/wellness-gift-hampers.webp",
+      alt: "Natural kraft wellness gift boxes being arranged with hand-poured candles and dried botanicals",
+      width: 1600,
+      height: 1200,
+    },
   },
   {
     id: "digital-products",
@@ -85,7 +114,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "yoga-essentials",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/yoga-essentials/yoga-mats.webp",
+        alt: "Rolled dark earth-tone yoga mat resting on a warm timber studio floor",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -95,7 +132,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "yoga-essentials",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/yoga-essentials/yoga-blocks.webp",
+        alt: "Pair of unbranded natural cork yoga blocks placed atop a sage green practice mat",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -105,7 +150,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "yoga-essentials",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/yoga-essentials/yoga-straps.webp",
+        alt: "Coiled grey-taupe cotton yoga strap resting on a cork block in soft daylight",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -125,7 +178,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "yoga-essentials",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/yoga-essentials/yoga-bolsters.webp",
+        alt: "Cylindrical studio yoga bolsters and restorative cushions stored cleanly in wooden cubbies",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -135,7 +196,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "yoga-essentials",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/yoga-essentials/yoga-blankets.webp",
+        alt: "Rolled textured studio yoga blanket in warm earthy taupe and brown tones",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -145,7 +214,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "yoga-essentials",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/yoga-essentials/meditation-cushions.webp",
+        alt: "Soft woven cream and sage green floor cushions stacked in a quiet sunlit corner",
+        width: 1500,
+        height: 1125,
+      },
+    ],
     buyEnabled: false,
   },
 
@@ -219,7 +296,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "sound-healing-instruments",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/sound-healing-instruments/tibetan-singing-bowls.webp",
+        alt: "Hand-hammered golden brass Tibetan singing bowl centered on a warm stone surface",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -229,7 +314,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "sound-healing-instruments",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/sound-healing-instruments/crystals.webp",
+        alt: "Natural clear quartz crystal point with smooth moonstone and green stone on slate",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -239,7 +332,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "sound-healing-instruments",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/sound-healing-instruments/sound-healing-mallets.webp",
+        alt: "Suede-wrapped wooden striker mallet resting beside a bronze singing bowl on wood",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -249,7 +350,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "sound-healing-instruments",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/sound-healing-instruments/tuning-forks.webp",
+        alt: "Weighted silver acoustic tuning fork paired with a wooden activator mallet",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -259,7 +368,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "sound-healing-instruments",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/sound-healing-instruments/tingsha-bells.webp",
+        alt: "Pair of traditional embossed brass Tibetan tingsha chimes suspended on leather cords",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -269,7 +386,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "sound-healing-instruments",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/sound-healing-instruments/meditation-bells.webp",
+        alt: "Minimal vintage brass bell suspended quietly against a sunlit sage-green and cream wall",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -279,7 +404,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "sound-healing-instruments",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/sound-healing-instruments/sound-healing-accessories.webp",
+        alt: "Carved brass singing bowl with wooden striker, tea lights, and raw quartz minerals",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
 
@@ -291,7 +424,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "meditation-wellness",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/meditation-wellness/meditation-mala.webp",
+        alt: "Matte white bead meditation mala strand finished with a soft cotton tassel on neutral stone",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -301,7 +442,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "meditation-wellness",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/meditation-wellness/meditation-journals.webp",
+        alt: "Open blank cream mindfulness journal styled with neutral kraft paper and cotton ribbon",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -321,7 +470,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "meditation-wellness",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/meditation-wellness/gratitude-journals.webp",
+        alt: "Open spiral cream gratitude notebook paired with a matching beige wooden pencil",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -331,7 +488,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "meditation-wellness",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/meditation-wellness/incense-holders.webp",
+        alt: "Minimalist ribbed white ceramic incense holder holding an aromatic stick in warm sunlight",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -341,7 +506,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "meditation-wellness",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/meditation-wellness/meditation-candles.webp",
+        alt: "Ribbed glass candle vessel and matte clay bud vase arranged on an oak wood tray",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -361,7 +534,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "meditation-wellness",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/meditation-wellness/relaxation-accessories.webp",
+        alt: "Amber essential oil bottle, rolled cotton towels, wooden brush, and dried grasses on a tray",
+        width: 1200,
+        height: 900,
+      },
+    ],
     buyEnabled: false,
   },
 
@@ -373,7 +554,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "wellness-gift-hampers",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/wellness-gift-hampers/yoga-starter-kit.webp",
+        alt: "Practice mat paired neatly with a matching set of two solid wooden yoga blocks",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -383,7 +572,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "wellness-gift-hampers",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/wellness-gift-hampers/meditation-gift-box.webp",
+        alt: "Unbranded kraft presentation gift box holding a woven natural linen drawstring pouch",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -403,7 +600,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "wellness-gift-hampers",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/wellness-gift-hampers/self-care-hamper.webp",
+        alt: "Sage-tinted botanical bar soap, poured jar candle, wooden dry brush, and oatmeal cloth",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -413,7 +618,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "wellness-gift-hampers",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/wellness-gift-hampers/corporate-wellness-gifts.webp",
+        alt: "Structured ivory presentation gift box finished cleanly with a deep forest-green ribbon",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -423,7 +636,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "wellness-gift-hampers",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/wellness-gift-hampers/customized-gift-hampers.webp",
+        alt: "Curated kraft gift tray styled with a natural stone facial roller and wooden brush",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
 

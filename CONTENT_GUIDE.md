@@ -30,11 +30,11 @@ Each item in `serviceItems` has `enabled: true | false`, `priceInr?: number`, `d
 
 ---
 
-## 4. Photos & Gallery (`public/founder/`, `public/photos/`, `content/shop.ts`)
+## 4. Photos & Gallery (`public/founder/`, `public/photos/`, `public/products/`, `content/shop.ts`)
 - The current founder portrait lives at `public/founder/ojaswani-sharma.jpg.jpeg` (`1086 x 1448`). Replace only with a client-supplied photo and update exact dimensions in `content/founder.ts`.
 - Place studio/session photos in `public/photos/` and add entries to `siteContent.media.photos` or `siteContent.media.gallery` with exact pixel `width` and `height`.
-- Add real product images into `shopProducts[].images` (`src`, `alt`, `width`, `height`). When `images` is empty, branded typographic tiles with line icons render automatically.
-- Never use stock photos or AI-generated imagery.
+- Add product and category images into `content/shop.ts` (`shopCategories[].image` and `shopProducts[].images` with exact `src`, `alt`, `width`, `height`). When `image` or `images` is empty, branded typographic tiles with line icons render automatically.
+- Royalty-free stock photos (sourced strictly from Unsplash, Pexels, or Pixabay and stored locally under `public/products/`) are temporarily allowed as shop placeholders until Ojaswani supplies real inventory photography. Keep every stock asset documented in `public/products/CREDITS.md`, mark placeholder entries in `content/shop.ts` with `// PLACEHOLDER stock photo, replace with own product photo`, and never use AI-generated imagery or claim stock imagery is own studio inventory.
 
 ---
 

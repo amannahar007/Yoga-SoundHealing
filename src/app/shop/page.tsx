@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { shopCategories, siteContent } from "@content/site";
-import { CategoryIcon } from "@/components/CategoryIcon";
+import { ShopCategoryCard } from "@/components/ShopCategoryCard";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -53,29 +52,7 @@ export default function ShopPage() {
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {shopCategories.map((cat) => (
-          <Link
-            key={cat.id}
-            href={`/shop/${cat.id}`}
-            className="card-elevated flex flex-col justify-between p-6"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border hairline bg-[var(--cream-soft)]">
-                  <CategoryIcon name={cat.id} className="h-5 w-5 text-[var(--green)]" />
-                </span>
-                {cat.badge ? (
-                  <span className="rounded-full border hairline bg-[var(--cream)] px-3 py-0.5 font-ui text-[11px] uppercase tracking-[0.12em] text-[var(--green)]">
-                    {cat.badge}
-                  </span>
-                ) : null}
-              </div>
-              <h2 className="mt-4 text-2xl font-medium">{cat.title}</h2>
-              <p className="mt-2 text-sm text-[var(--green-muted)]">{cat.summary}</p>
-            </div>
-            <p className="mt-6 font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)] underline decoration-[var(--accent-rule)] underline-offset-4">
-              Explore {cat.title}
-            </p>
-          </Link>
+          <ShopCategoryCard key={cat.id} category={cat} variant="shop" />
         ))}
       </div>
     </div>

@@ -13,6 +13,7 @@ import { CategoryIcon } from "@/components/CategoryIcon";
 import { FaqList } from "@/components/FaqList";
 import { FounderPortrait } from "@/components/FounderPortrait";
 import { LotusOrnament } from "@/components/LotusOrnament";
+import { ShopCategoryCard } from "@/components/ShopCategoryCard";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import {
   BotanicalCornerAccent,
@@ -721,30 +722,7 @@ export default function HomePage() {
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {shopCategories.map((cat) => (
-              <Link
-                key={cat.id}
-                href={`/shop/${cat.id}`}
-                prefetch={false}
-                className="flex flex-col justify-between rounded-2xl border hairline bg-[var(--cream)] p-6 transition-colors hover:border-[var(--accent-rule)]"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border hairline bg-[var(--cream-light)]">
-                      <CategoryIcon name={cat.id} className="h-5 w-5 text-[var(--green)]" />
-                    </span>
-                    {cat.badge ? (
-                      <span className="rounded-full border hairline bg-[var(--cream-light)] px-3 py-0.5 font-ui text-[11px] uppercase tracking-[0.12em] text-[var(--green)]">
-                        {cat.badge}
-                      </span>
-                    ) : null}
-                  </div>
-                  <h3 className="mt-4 text-xl font-medium">{cat.title}</h3>
-                  <p className="mt-2 text-sm text-[var(--green-muted)]">{cat.summary}</p>
-                </div>
-                <p className="mt-4 font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)] underline decoration-[var(--accent-rule)] underline-offset-4">
-                  View items
-                </p>
-              </Link>
+              <ShopCategoryCard key={cat.id} category={cat} variant="home" />
             ))}
           </div>
         </div>
