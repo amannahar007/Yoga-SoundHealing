@@ -200,9 +200,9 @@ export const siteContent: SiteContent = {
     focusAreas: ["Fitness", "Relaxation", "Wellness"] as const,
   },
   contact: {
-    phoneDisplay: "+91 72028 57427",
-    phoneE164: "+917202857427",
-    whatsappE164: "+917202857427",
+    phoneDisplay: "+91 63759 50075",
+    phoneE164: "+916375950075",
+    whatsappE164: "+916375950075",
     email: "ojaswaniyogasoundhealing@gmail.com",
     addressLine: "",
     locality: "Rajkot",
@@ -327,7 +327,7 @@ export const siteContent: SiteContent = {
     {
       question: "How can I reach the studio quickly with questions?",
       answer:
-        "Tap any Message on WhatsApp button on the site or write to +91 72028 57427 to ask about online or offline sessions in Rajkot.",
+        "Tap any Message on WhatsApp button on the site or write to +91 63759 50075 to ask about online or offline sessions in Rajkot.",
       requiresClientFacts: false,
     },
   ],

@@ -12,12 +12,12 @@ describe("WhatsApp link helper", () => {
     expect(msg).toBe("Hi, I would like to know more about Yoga for Women (Online/Offline).");
 
     const url = buildWhatsAppUrl({
-      phoneE164: "+917202857427",
+      phoneE164: "+916375950075",
       classTitle: "Yoga for Women",
       modes: ["Online", "Offline"],
     });
     expect(url).toBe(
-      `https://wa.me/917202857427?text=${encodeURIComponent(
+      `https://wa.me/916375950075?text=${encodeURIComponent(
         "Hi, I would like to know more about Yoga for Women (Online/Offline)."
       )}`
     );
@@ -25,7 +25,7 @@ describe("WhatsApp link helper", () => {
 
   it("uses verified studio WhatsApp number by default for general enquiries", () => {
     const url = buildWhatsAppUrl();
-    expect(url.startsWith("https://wa.me/917202857427?text=")).toBe(true);
+    expect(url.startsWith("https://wa.me/916375950075?text=")).toBe(true);
     expect(decodeURIComponent(url.split("?text=")[1] ?? "")).toBe(
       formatGeneralWhatsAppMessage()
     );
