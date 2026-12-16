@@ -143,3 +143,12 @@ Create two separate Google Sheets (one **Staging** sheet, one **Production** she
      - `BACKUP_ENCRYPTION_PASSPHRASE` (strong random passphrase used by `openssl enc -aes-256-cbc -pbkdf2`)
   2. Note that GitHub `schedule:` cron workflows (`30 20 * * *` UTC / 02:00 IST) execute only from the default branch (`main`). Once secrets are saved and any workflow fixes are on `main`, trigger **Actions -> Daily Postgres Backup Export -> Run workflow** (`workflow_dispatch`) to verify a green run.
   3. Local export test (reads `.env.local` automatically if present): `npm run backup:members`.
+- **Main branch protection (GitHub Repository Rulesets):**
+  1. Open **Repository -> Settings -> Rules -> Rulesets -> New ruleset -> New branch ruleset** (or `Settings -> Branches -> Add branch protection rule`).
+  2. Set **Enforcement status** to **Active**, **Targets** -> **Include default branch** (`main`).
+  3. Enable:
+     - **Restrict deletions**
+     - **Block force pushes**
+     - **Require a pull request before merging**
+     - **Require status checks to pass** -> add the `verify` check from `.github/workflows/ci.yml` (`CI Verification`).
+  4. Click **Create** so `main` stays protected while allowing clean merges from verified PRs.

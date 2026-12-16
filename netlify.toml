@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Allow PR/branch previews while client copy is pending; keep [context.production] fail-closed.
+[context.deploy-preview.environment]
+  ALLOW_PENDING_CONTENT = "1"
+
+[context.branch-deploy.environment]
+  ALLOW_PENDING_CONTENT = "1"
