@@ -102,6 +102,13 @@ export const shopCategories: readonly ShopCategory[] = [
     summary:
       "Downloadable yoga e-books, guided meditation audio, workbooks, and online practice guides.",
     kind: "digital",
+    // PLACEHOLDER stock photo, replace with own product photo
+    image: {
+      src: "/products/categories/digital-products.webp",
+      alt: "Minimal light workspace with a blank tablet, warm teacup on a wooden tray, notebook, and studio leaf",
+      width: 1600,
+      height: 1200,
+    },
   },
 ] as const;
 
@@ -168,7 +175,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "yoga-essentials",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/yoga-essentials/yoga-wheels.webp",
+        alt: "Practitioner opening the upper back over a circular yoga wheel outdoors in warm golden light",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -460,7 +475,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "meditation-wellness",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/meditation-wellness/affirmation-cards.webp",
+        alt: "Minimal blank cream and kraft paper card standing on a natural wood slice beside smooth pebbles",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -524,7 +547,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "meditation-wellness",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/meditation-wellness/eye-pillows.webp",
+        alt: "Soft heather grey fabric relaxation eye pillow resting gently on folded white linen",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -590,7 +621,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "wellness-gift-hampers",
     kind: "physical",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/wellness-gift-hampers/sound-healing-gift-box.webp",
+        alt: "Brass singing bowl seated on a woven cushion with a wooden suede mallet on a light stone surface",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -656,7 +695,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "digital-products",
     kind: "digital",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/digital-products/yoga-e-books.webp",
+        alt: "Digital e-reader resting on a warm knit throw beside a ceramic mug and soft dried blossoms",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -666,7 +713,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "digital-products",
     kind: "digital",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/digital-products/guided-meditation-audio.webp",
+        alt: "Minimal over-ear headphones resting calmly on soft pleated cotton bedding",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -676,7 +731,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "digital-products",
     kind: "digital",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/digital-products/yoga-practice-guides.webp",
+        alt: "Flatlay of open study planners, spiral notebooks, and wooden pencils on a clean neutral surface",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -686,7 +749,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "digital-products",
     kind: "digital",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/digital-products/self-healing-workbooks.webp",
+        alt: "Opened blank reflection notebook with a wooden pencil alongside a sage journal on a desk",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -696,7 +767,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "digital-products",
     kind: "digital",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/digital-products/affirmation-e-books.webp",
+        alt: "White digital e-reader resting diagonally across soft warm beige cotton sheets",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
   {
@@ -706,7 +785,15 @@ export const shopProducts: readonly ShopProduct[] = [
     categoryId: "digital-products",
     kind: "digital",
     enabled: true,
-    images: [],
+    // PLACEHOLDER stock photo, replace with own product photo
+    images: [
+      {
+        src: "/products/digital-products/online-yoga-programs.webp",
+        alt: "Practitioner seated cross-legged in forest green leggings on an earthy green yoga mat in front of an open laptop",
+        width: 1600,
+        height: 1200,
+      },
+    ],
     buyEnabled: false,
   },
 ] as const;

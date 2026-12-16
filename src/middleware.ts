@@ -2,6 +2,10 @@ import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabasePublicConfig } from "@/lib/supabase/config";
 import {
+  requiresProtectedAuth,
+  shouldRefreshSessionInMiddleware,
+} from "@/lib/supabase/middleware-helpers";
+import {
   applyPersistentCookieOptions,
   getPersistentBrowserCookieOptions,
 } from "@/lib/supabase/cookies";
@@ -17,6 +21,21 @@ function requiresAuthentication(pathname: string): boolean {
 export async function middleware(request: NextRequest) {
   const cfg = getSupabasePublicConfig();
   if (!cfg) {
+    return NextResponse.next({ request });
+  }
+
+  const { pathname, search } = request.nextUrl;
+  const requestCookies = request.cookies.getAll();
+
+  if (!shouldRefreshSessionInMiddleware(pathname, requestCookies)) {
+    if (requiresProtectedAuth(pathname)) {
+      const redirectUrl = request.nextUrl.clone();
+      redirectUrl.pathname = "/login";
+      const nextTarget = `${pathname}${search}`;
+      redirectUrl.search = "";
+      redirectUrl.searchParams.set("next", nextTarget);
+      return NextResponse.redirect(redirectUrl);
+    }
     return NextResponse.next({ request });
   }
 
@@ -53,7 +72,6 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const { pathname, search } = request.nextUrl;
   if (!user && requiresAuthentication(pathname)) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";

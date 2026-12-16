@@ -136,4 +136,10 @@ Create two separate Google Sheets (one **Staging** sheet, one **Production** she
 - **Mobile Lighthouse:** Run `npx tsx scripts/run-lighthouse.ts` against a clean build (requires Chrome/Edge) and verify >= 90 across Performance, Accessibility, Best Practices, and SEO.
 - **Sentry:** Set `NEXT_PUBLIC_SENTRY_DSN` and `SENTRY_DSN` (PII scrubbing is enabled in `src/instrumentation.ts` and `src/instrumentation-client.ts`).
 - **Uptime monitor:** Point external monitor (e.g. Better Stack / UptimeRobot) at `https://your-domain/`, `https://your-domain/api/health`, and `/join`.
-- **Daily backup:** Set GitHub repository secrets `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `BACKUP_ENCRYPTION_PASSPHRASE` for `.github/workflows/daily-backup.yml`.
+- **Daily backup (`.github/workflows/daily-backup.yml`):**
+  1. In GitHub Repository -> **Settings -> Secrets and variables -> Actions -> Repository secrets**, add all three required secrets (not Environment secrets, unless linked):
+     - `NEXT_PUBLIC_SUPABASE_URL`
+     - `SUPABASE_SERVICE_ROLE_KEY`
+     - `BACKUP_ENCRYPTION_PASSPHRASE` (strong random passphrase used by `openssl enc -aes-256-cbc -pbkdf2`)
+  2. Note that GitHub `schedule:` cron workflows (`30 20 * * *` UTC / 02:00 IST) execute only from the default branch (`main`). Once secrets are saved and any workflow fixes are on `main`, trigger **Actions -> Daily Postgres Backup Export -> Run workflow** (`workflow_dispatch`) to verify a green run.
+  3. Local export test (reads `.env.local` automatically if present): `npm run backup:members`.

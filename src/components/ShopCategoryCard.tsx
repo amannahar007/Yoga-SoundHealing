@@ -15,7 +15,6 @@ export function ShopCategoryCard({ category, variant }: ShopCategoryCardProps) {
   return (
     <Link
       href={`/shop/${category.id}`}
-      prefetch={isHome ? false : undefined}
       className={
         isHome
           ? "flex flex-col justify-between rounded-2xl border hairline bg-[var(--cream)] p-6 transition-colors hover:border-[var(--accent-rule)]"

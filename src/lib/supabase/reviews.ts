@@ -1,5 +1,6 @@
 import { resolveServiceOrLegacy } from "@content/site";
 import { getSupabasePublicConfig, getSupabaseServiceConfig } from "@/lib/supabase/config";
+import { unstable_cache } from "next/cache";
 import { getSupabaseServiceClient } from "@/lib/supabase/service";
 import type { ReviewRow, ReviewTargetType } from "@/lib/supabase/types";
 
@@ -18,7 +19,35 @@ export interface ApprovedReviewsSummary {
   averageRating: number;
 }
 
+const REVIEWS_QUERY_TIMEOUT_MS = 2000;
+
 export async function getApprovedReviewsSummary(
+  targetType: ReviewTargetType,
+  targetId: string
+): Promise<ApprovedReviewsSummary> {
+  const empty: ApprovedReviewsSummary = { reviews: [], count: 0, averageRating: 0 };
+
+  const runWithTimeout = (): Promise<ApprovedReviewsSummary> =>
+    Promise.race([
+      fetchApprovedReviewsSummaryRaw(targetType, targetId),
+      new Promise<ApprovedReviewsSummary>((resolve) => {
+        setTimeout(() => resolve(empty), REVIEWS_QUERY_TIMEOUT_MS);
+      }),
+    ]);
+
+  if (typeof process !== "undefined" && process.env.NEXT_RUNTIME) {
+    const cached = unstable_cache(
+      () => runWithTimeout(),
+      ["approved-reviews-summary", targetType, targetId],
+      { revalidate: 60 }
+    );
+    return cached();
+  }
+
+  return runWithTimeout();
+}
+
+async function fetchApprovedReviewsSummaryRaw(
   targetType: ReviewTargetType,
   targetId: string
 ): Promise<ApprovedReviewsSummary> {

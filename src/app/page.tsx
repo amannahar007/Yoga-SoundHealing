@@ -314,7 +314,6 @@ export default function HomePage() {
               <Link
                 key={item.label}
                 href={item.href}
-                prefetch={false}
                 className="group flex flex-col items-center justify-center px-4 py-5 text-center transition-colors hover:bg-[var(--cream-soft)]/50 first:rounded-tl-2xl last:col-span-2 sm:last:col-span-1 lg:first:rounded-l-2xl lg:last:rounded-r-2xl"
               >
                 <CategoryIcon
@@ -396,7 +395,6 @@ export default function HomePage() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    prefetch={false}
                     className="group flex flex-col items-center text-center"
                   >
                     <span className="flex h-16 w-16 items-center justify-center rounded-full border hairline bg-[var(--cream)] shadow-sm transition-transform group-hover:-translate-y-0.5 group-hover:border-[var(--accent-rule)]">
@@ -568,7 +566,6 @@ export default function HomePage() {
               <Link
                 key={tile.id}
                 href={tile.href}
-                prefetch={false}
                 className="card-elevated group flex flex-col justify-between p-6"
               >
                 <div>
