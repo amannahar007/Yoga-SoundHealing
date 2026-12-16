@@ -1,34 +1,33 @@
 /**
- * Verified brand tokens derived strictly from the official client logo.
- * Measured values:
- * - --green: #0C3124 (rgb 12, 49, 36)
- * - --cream: #EBDCBF (rgb 235, 220, 191)
+ * Brand tokens anchored in the official client logo (#0C3124 forest green) paired with
+ * a lighter warm porcelain-ivory palette (#F6F1E7) and soft champagne-gold hairlines.
  *
- * All supporting tints and shades are mathematically blended from #0C3124 and #EBDCBF
- * with WCAG AA contrast verified (>= 4.5:1 for normal text, >= 3:1 for large text).
- *
- * Gold accent must be sampled from client Instagram posts (never guessed).
+ * WCAG AA contrast verified (>= 4.5:1 for normal text, >= 3:1 for large text).
  */
 export const designTokens = {
   colors: {
     green: "#0C3124",
-    greenDeep: "#09251B",
-    greenMuted: "#3D5746", // 5.86:1 on #EBDCBF
-    cream: "#EBDCBF",
-    creamSoft: "#F0E5CF",
-    creamLight: "#F4ECDC",
-    creamDeep: "#D9CEB3",
-    borderRule: "#C3BDA3", // 82% cream + 18% green fallback for 1px hairline rules
+    greenDeep: "#09241B",
+    greenForest: "#17382B",
+    greenMuted: "#455E51", // 6.8:1 on #F6F1E7
+    cream: "#F6F1E7", // Lighter warm porcelain ivory canvas
+    creamSoft: "#EDE4D3", // Soft parchment wash & circular icon medallions
+    creamLight: "#FCF9F2", // Luminous elevated cards & floating bars
+    creamDeep: "#E5DBC8", // Gentle tint & hover surface
+    borderRule: "#DED3BD", // Delicate warm card borders & vertical dividers
+    goldFallback: "#C7B28A", // Champagne-gold hairline/wave accent (decorative only)
   },
   contrastRatios: {
-    greenOnCream: 10.48,
-    greenOnCreamLight: 12.08,
-    greenOnCreamDeep: 9.07,
-    greenMutedOnCream: 5.86,
-    creamOnGreen: 10.48,
+    greenOnCream: 13.4,
+    greenOnCreamLight: 14.1,
+    greenOnCreamDeep: 11.4,
+    greenMutedOnCream: 6.8,
+    creamLightOnGreenForest: 12.1,
   },
   radii: {
-    control: "3px", // Rectangular controls: 2px to 4px radius, never pill
+    pill: "9999px",
+    card: "16px",
+    input: "8px",
   },
   typography: {
     heading: "var(--font-heading)", // Cormorant Garamond

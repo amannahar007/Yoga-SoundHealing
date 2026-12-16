@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { siteContent } from "@content/site";
 import { BrandLogo } from "@/components/BrandLogo";
+import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export function SiteFooter() {
   const { contact, brand, location } = siteContent;
+  const whatsappUrl = buildWhatsAppUrl();
 
   return (
-    <footer className="border-t hairline bg-[var(--cream)]">
+    <footer className="border-t hairline bg-[var(--cream-light)] pb-20 md:pb-0">
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-14">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -32,6 +36,18 @@ export function SiteFooter() {
                   >
                     {contact.phoneDisplay}
                   </a>
+                </li>
+              )}
+              {whatsappUrl && (
+                <li>
+                  <TrackedWhatsAppLink
+                    href={whatsappUrl}
+                    location="footer"
+                    className="inline-flex items-center gap-1.5 underline decoration-[var(--accent-rule)] underline-offset-4 hover:text-[var(--green-deep)]"
+                  >
+                    <WhatsAppIcon className="h-3.5 w-3.5" />
+                    <span>Message on WhatsApp</span>
+                  </TrackedWhatsAppLink>
                 </li>
               )}
               {contact.email && (
@@ -73,8 +89,28 @@ export function SiteFooter() {
             </h2>
             <ul className="mt-4 space-y-2 text-sm text-[var(--green)]">
               <li>
-                <Link href="/classes" className="hover:underline underline-offset-4">
-                  Classes
+                <Link href="/services" className="hover:underline underline-offset-4">
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link href="/courses" className="hover:underline underline-offset-4">
+                  Courses
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop" className="hover:underline underline-offset-4">
+                  Shop
+                </Link>
+              </li>
+              <li>
+                <Link href="/pricing" className="hover:underline underline-offset-4">
+                  Pricing
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="hover:underline underline-offset-4">
+                  FAQ
                 </Link>
               </li>
               <li>
@@ -84,7 +120,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/join" className="hover:underline underline-offset-4">
-                  Join
+                  Book &amp; Join
                 </Link>
               </li>
               <li>
@@ -100,6 +136,16 @@ export function SiteFooter() {
               <li>
                 <Link href="/terms" className="hover:underline underline-offset-4">
                   Terms of Service
+                </Link>
+              </li>
+              <li>
+                <Link href="/shipping-returns" className="hover:underline underline-offset-4">
+                  Shipping &amp; Returns
+                </Link>
+              </li>
+              <li>
+                <Link href="/refund-policy" className="hover:underline underline-offset-4">
+                  Refund Policy
                 </Link>
               </li>
             </ul>

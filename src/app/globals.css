@@ -2,15 +2,21 @@
 
 :root {
   --green: #0C3124;
-  --green-deep: #09251B;
-  --green-muted: #3D5746;
-  --cream: #EBDCBF;
-  --cream-soft: #F0E5CF;
-  --cream-light: #F4ECDC;
-  --cream-deep: #D9CEB3;
-  --border-rule: #C3BDA3;
-  --accent-rule: var(--gold, #C3BDA3);
-  --radius-control: 3px;
+  --green-deep: #09241B;
+  --green-forest: #17382B;
+  --green-muted: #455E51;
+  --cream: #F6F1E7;
+  --cream-soft: #EDE4D3;
+  --cream-light: #FCF9F2;
+  --cream-deep: #E5DBC8;
+  --border-rule: #DED3BD;
+  --accent-rule: var(--gold, #C7B28A);
+  --error: #9B2C2C;
+  --radius-control: 9999px;
+  --radius-input: 8px;
+  --radius-card: 16px;
+  --shadow-soft: 0 8px 18px -8px rgba(12, 49, 36, 0.08);
+  --shadow-card: 0 2px 8px rgba(12, 49, 36, 0.04);
 }
 
 @layer base {
@@ -26,7 +32,6 @@
     color: var(--green);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
 
   h1,
@@ -34,12 +39,12 @@
   h3 {
     font-family: var(--font-heading), Georgia, serif;
     color: var(--green);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
 
   ::selection {
     background-color: var(--green);
-    color: var(--cream);
+    color: var(--cream-light);
   }
 }
 
@@ -56,6 +61,21 @@
 }
 
 .hairline {
+  border-color: var(--border-rule);
+}
+
+.hero-atmospheric {
+  background-color: var(--cream);
+}
+
+.card-elevated {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-rule);
+  background-color: var(--cream-light);
+  transition: border-color 180ms ease;
+}
+
+.card-elevated:hover {
   border-color: var(--accent-rule);
 }
 
@@ -63,13 +83,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   border-radius: var(--radius-control);
   background-color: var(--green);
   color: var(--cream-light);
   border: 1px solid var(--green);
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 1.65rem;
   font-family: var(--font-ui), system-ui, sans-serif;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
@@ -93,63 +114,56 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   border-radius: var(--radius-control);
-  background-color: transparent;
+  background-color: var(--cream-light);
   color: var(--green);
-  border: 1px solid var(--green);
-  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--border-rule);
+  padding: 0.75rem 1.65rem;
   font-family: var(--font-ui), system-ui, sans-serif;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
 .btn-secondary:hover {
   background-color: var(--green);
+  border-color: var(--green);
   color: var(--cream-light);
 }
 
 .control-input {
   width: 100%;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--green-muted);
+  border-radius: var(--radius-input);
+  border: 1px solid var(--border-rule);
   background-color: var(--cream-light);
   color: var(--green);
-  padding: 0.6875rem 0.875rem;
+  padding: 0.6875rem 0.95rem;
   font-family: var(--font-body), system-ui, sans-serif;
   font-size: 1rem;
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 
-.control-input::placeholder {
-  color: var(--green-muted);
-  opacity: 0.85;
+.control-input:focus {
+  border-color: var(--green);
 }
 
-@keyframes pageFadeIn {
-  from {
-    opacity: 0.92;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.page-enter {
-  animation: pageFadeIn 220ms ease-out both;
+.section-contain {
+  contain: layout style;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .page-enter {
-    animation: none;
-  }
   .btn-primary,
   .btn-secondary,
-  .control-input {
+  .control-input,
+  .card-elevated {
     transition: none;
+  }
+  .btn-primary:hover {
+    transform: none;
   }
 }

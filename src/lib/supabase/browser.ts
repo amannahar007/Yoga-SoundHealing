@@ -1,5 +1,6 @@
 import { createBrowserClient } from "@supabase/ssr";
 import { getSupabasePublicConfig } from "@/lib/supabase/config";
+import { getPersistentBrowserCookieOptions } from "@/lib/supabase/cookies";
 
 export function getSupabaseBrowserClient() {
   const cfg = getSupabasePublicConfig();
@@ -9,5 +10,7 @@ export function getSupabaseBrowserClient() {
     );
   }
 
-  return createBrowserClient(cfg.url, cfg.key);
+  return createBrowserClient(cfg.url, cfg.key, {
+    cookieOptions: getPersistentBrowserCookieOptions(),
+  });
 }

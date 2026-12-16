@@ -4,12 +4,19 @@
 Populate every remaining empty field in `content/site.ts`:
 - `domain.siteUrl` and `domain.canonicalHost`
 - `brand.goldAccentHex` (sample directly from the client's Instagram post image)
-- `contact` (`phoneDisplay`, `phoneE164`, `whatsappE164`, `email`, `addressLine`, `postalCode`, `googleMapsUrl`)
+- `contact` (`addressLine`, `postalCode`, `googleMapsUrl` — phone/WhatsApp/email are already populated)
 - `about` (`story`, `approach`) and `instructor` (`name`, `role`, `qualifications`, `bio`)
-- `classes` (`duration`, `priceInr`, `schedule` for all 5 offerings)
+- `classes` (`duration`, `priceInr`, `schedule` for active offerings; keep `zumba.enabled` false until Zumba licence confirmation)
 - `legal` (`entityName`, `grievanceContactName`, `effectiveDate`, `retentionPeriod`, optional `cancellationAndRefundPolicy`)
 
-Run `npm run prebuild` to confirm zero missing fields.
+Run `npm run prebuild` to confirm zero missing fields for production.
+
+### Staging / Preview Builds (`ALLOW_PENDING_CONTENT=1`)
+While client copy is still being gathered, set `ALLOW_PENDING_CONTENT=1` in Vercel Preview/Staging environment variables so `prebuild` logs warnings instead of failing preview deployments:
+```powershell
+$env:ALLOW_PENDING_CONTENT="1"; npm run build
+```
+Never set `ALLOW_PENDING_CONTENT=1` in Production; production builds must stay fail-closed.
 
 ## 2. Supabase Setup (Mumbai `ap-south-1`, Paid Plan for Production)
 Create two Supabase projects in the **Mumbai (`ap-south-1`)** region: one **Staging** project and one **Production** project (Pro/paid plan so it never auto-pauses).
@@ -17,6 +24,63 @@ Create two Supabase projects in the **Mumbai (`ap-south-1`)** region: one **Stag
 In each project's SQL Editor, run the migrations in order:
 1. `supabase/migrations/0001_init_members.sql`
 2. `supabase/migrations/0002_rate_limits.sql`
+3. `supabase/migrations/0003_lead_details_and_waiver.sql`
+4. `supabase/migrations/0004_admin_crm_status_notes.sql`
+5. `supabase/migrations/0005_auth_profiles_and_member_link.sql`
+6. `supabase/migrations/0006_enquiries.sql`
+7. `supabase/migrations/0007_orders_payments_digital_delivery.sql`
+8. `supabase/migrations/0008_reviews.sql`
+9. `supabase/migrations/0009_admin_crm_policies.sql`
+
+### Private Digital Product Delivery Bucket
+When enabling online digital product purchases (`kind: "digital"` + `buyEnabled: true`), create a private Storage bucket named `digital-products` (**Public = OFF**) in Supabase Dashboard -> Storage and upload files at paths matching `shopProducts[].digitalStoragePath`. Signed URLs are generated server-side for 60 seconds via `/api/account/downloads/[orderItemId]` only for paid orders.
+
+### Persistent Auth & OTP Settings in Supabase Dashboard
+Keep users logged in cleanly across hours and browser restarts:
+1. **Authentication -> Sessions:**
+   - Keep **Time-box user sessions** **OFF**.
+   - Keep **Inactivity timeout** **OFF**.
+   - Keep **Single session per user** **OFF**.
+   - Keep default JWT expiry (`3600` seconds) because `src/middleware.ts` refreshes rotating refresh tokens automatically into `400`-day cookies (`maxAge: 34560000`).
+2. **Authentication -> Email Templates:**
+   - Default Supabase templates only show a `"Sign in"` link (`{{ .ConfirmationURL }}`) and omit the 6-digit OTP code.
+   - Open **Supabase Dashboard -> Authentication -> Email Templates** and update **both** **Magic Link** and **Confirm signup** so they display `{{ .Token }}` (and remove default boilerplate):
+     - **Magic Link** subject: `Your 6-digit sign-in code | Ojaswani Yoga & Soundhealing`
+     - **Magic Link** body:
+       ```html
+       <h2>Sign in to Ojaswani Yoga &amp; Soundhealing</h2>
+       <p>Enter this 6-digit code on the login page:</p>
+       <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px; margin: 16px 0;">{{ .Token }}</p>
+       <p>Or sign in directly from the link below:</p>
+       <p><a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=magiclink">Sign in to your account</a></p>
+       <p>This code expires shortly and can be used once.</p>
+       ```
+     - **Confirm signup** subject: `Confirm your email | Ojaswani Yoga & Soundhealing`
+     - **Confirm signup** body:
+       ```html
+       <h2>Welcome to Ojaswani Yoga &amp; Soundhealing</h2>
+       <p>Enter this 6-digit verification code to confirm your account:</p>
+       <p style="font-size: 28px; font-weight: 600; letter-spacing: 6px; margin: 16px 0;">{{ .Token }}</p>
+       <p>Or confirm via link:</p>
+       <p><a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=signup">Confirm your account</a></p>
+       <p>This code expires shortly and can be used once.</p>
+       ```
+   - *(Note: Ensure your Supabase Dashboard **URL Configuration -> Site URL** is set to `http://localhost:3000` in staging/local or your live canonical `https://...` domain in production so `{{ .SiteURL }}` matches.)*
+3. **Authentication -> URL Configuration:**
+   - Set **Site URL** to `https://your-canonical-domain`.
+   - Add production, Vercel Preview, and `http://localhost:3000/auth/callback` (plus `http://localhost:3000/**` for staging/local) to **Redirect URLs**.
+4. **Optional Phone / SMS Login (`NEXT_PUBLIC_PHONE_LOGIN_ENABLED=1`):**
+   - Requires configuring an SMS provider in Supabase (Twilio, MessageBird, Vonage, or Textlocal).
+   - Sending transactional SMS in India requires **DLT registration**; using **Twilio WhatsApp OTP** is a compliant alternative before enabling `NEXT_PUBLIC_PHONE_LOGIN_ENABLED=1`.
+
+### Auth Persistence Manual Test Matrix (Staging)
+Verify before go-live:
+1. Sign in via `/login` using email 6-digit OTP -> confirm redirect to `/account` and session persists across reload.
+2. Close browser completely, wait more than 1 hour, reopen site -> confirm header still shows your account menu and `/account` loads without prompting for login.
+3. Click **Log out** in the account menu -> confirm session clears cleanly and `/account` redirects to `/login?next=%2Faccount`.
+4. Log in again with the same email -> confirm the same permanent `auth.users.id`, profile details, and historical registrations load intact.
+5. Link email + phone on one account -> confirm either identifier resolves to the same user ID (and never creates a duplicate account).
+6. Automated staging check (requires `.env.local` staging keys): `npx tsx scripts/verify-auth.ts`.
 
 Add the studio owner's email(s) to the allowlist table:
 ```sql
@@ -27,7 +91,7 @@ on conflict do nothing;
 
 To inspect members in the Supabase SQL Editor:
 ```sql
-select id, full_name, email, phone, consent_at, email_verified_at, created_at, sheet_synced_at, sheet_sync_attempts
+select id, full_name, email, phone, interested_class, preferred_mode, registering_for, child_name, child_age, status, notes, consent_at, waiver_accepted_at, email_verified_at, created_at, sheet_synced_at, sheet_sync_attempts
 from public.members
 order by created_at desc;
 ```
@@ -49,18 +113,42 @@ Create two separate Google Sheets (one **Staging** sheet, one **Production** she
 3. Rename the target tab to `Members` (or set `GOOGLE_SHEETS_TAB_NAME` accordingly).
 4. Set `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY` (preserving `\n`), and `GOOGLE_SHEETS_ID` in Vercel environment variables.
 5. How automatic sync works:
-   - On `/join` submit: Postgres (`members`) saves the row immediately (`sheet_synced_at` is `null`), then Next.js `after()` triggers an asynchronous background sync to append the row with `Verified = no` and sets `sheet_synced_at`.
-   - On email verification (`/auth/callback`): `email_verified_at` is set and `sheet_synced_at` is reset to `null`, triggering `after()` to update that exact email row in Google Sheets from `no` to `yes` without duplicating the row.
+   - On `/join` submit: Postgres (`members`) saves the row immediately (`sheet_synced_at` is `null`), then Next.js `after()` triggers an asynchronous background sync to append columns `A` through `O` (`Verified = no`, `Status = New`) and sets `sheet_synced_at`.
+   - On email verification (`/auth/callback`): `email_verified_at` is set and `sheet_synced_at` is reset to `null`, triggering `after()` to update that exact email/name/child composite key row in Google Sheets from `no` to `yes` without duplicating the row.
+- On Admin CRM edits (`PATCH /api/admin/members/[id]`): `status` and `notes` updates reset `sheet_synced_at` to `null` and trigger `after()` sync so columns `N` (`Status`) and `O` (`Notes`) stay up to date.
+   - Optional Enquiries tab sync: set `GOOGLE_SHEETS_SYNC_ENQUIRIES=1` and `GOOGLE_SHEETS_ENQUIRIES_TAB_NAME=Enquiries` to append `/api/enquiries` leads asynchronously as well.
    - Reliability safety net: `vercel.json` schedules `/api/cron/sync-sheets` every 5 minutes (authenticated via `CRON_SECRET`) to retry any unsynced rows (`sheet_synced_at is null`).
-   - Admins can also view live Realtime updates, trigger manual sync, and download `.xlsx` from `/admin`.
+   - Admins manage Leads, Enquiries, Orders, Reviews moderation, and Customers from `/admin` and download a multi-sheet `.xlsx` export from `/api/admin/export`.
 
-## 5. Cloudflare Turnstile & Hosting (Vercel Pro)
+## 5. Razorpay Payments (UPI & Cards)
+1. Complete Razorpay Merchant KYC and set `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `NEXT_PUBLIC_RAZORPAY_KEY_ID`, and `RAZORPAY_WEBHOOK_SECRET` in Vercel environment variables.
+2. Register `https://your-canonical-domain/api/payments/webhook` in the Razorpay Dashboard Webhooks panel for events `payment.captured`, `order.paid`, `payment.failed`, and `refund.processed`.
+3. Only set `NEXT_PUBLIC_PAYMENTS_ENABLED=1` after filling required e-commerce legal fields (`legal.entityName`, `contact.addressLine`, `legal.grievanceContactName`, `legal.cancellationAndRefundPolicy`) so `npm run prebuild` succeeds in production.
+
+## 6. Cloudflare Turnstile & Hosting (Vercel Pro)
 1. Create Turnstile widgets in Cloudflare (separate Staging and Production keys; set allowed hostnames).
 2. Connect the GitHub repository to **Vercel Pro** (allows commercial use).
-3. Configure all variables from `.env.example` in Vercel Environment Variables (`Production` vs `Preview`/Staging).
+3. Configure all variables from `.env.example` in Vercel Environment Variables (`Production` vs `Preview`/Staging). Set optional `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_META_PIXEL_ID` only if analytics are wanted; scripts remain blocked until visitors click Accept on the cookie banner.
 4. Attach the custom domain in Vercel Project -> Settings -> Domains, enable HTTPS, and configure `www` <-> apex redirect to match `siteContent.domain.canonicalHost`.
 
-## 6. Monitoring & Backups
-- **Sentry**: Set `NEXT_PUBLIC_SENTRY_DSN` and `SENTRY_DSN` (PII scrubbing is enabled in `src/instrumentation.ts` and `src/instrumentation-client.ts`).
-- **Uptime monitor**: Point external monitor (e.g. Better Stack / UptimeRobot) at `https://your-domain/` and `https://your-domain/api/health`, plus `/join`.
-- **Daily backup**: Set GitHub repository secrets `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `BACKUP_ENCRYPTION_PASSPHRASE` for `.github/workflows/daily-backup.yml`.
+## 7. Verification, Monitoring & Backups
+- **Auth verification script (staging):** Run `npx tsx scripts/verify-auth.ts` against staging credentials.
+- **Mobile Lighthouse:** Run `npx tsx scripts/run-lighthouse.ts` against a clean build (requires Chrome/Edge) and verify >= 90 across Performance, Accessibility, Best Practices, and SEO.
+- **Sentry:** Set `NEXT_PUBLIC_SENTRY_DSN` and `SENTRY_DSN` (PII scrubbing is enabled in `src/instrumentation.ts` and `src/instrumentation-client.ts`).
+- **Uptime monitor:** Point external monitor (e.g. Better Stack / UptimeRobot) at `https://your-domain/`, `https://your-domain/api/health`, and `/join`.
+- **Daily backup (`.github/workflows/daily-backup.yml`):**
+  1. In GitHub Repository -> **Settings -> Secrets and variables -> Actions -> Repository secrets**, add all three required secrets (not Environment secrets, unless linked):
+     - `NEXT_PUBLIC_SUPABASE_URL`
+     - `SUPABASE_SERVICE_ROLE_KEY`
+     - `BACKUP_ENCRYPTION_PASSPHRASE` (strong random passphrase used by `openssl enc -aes-256-cbc -pbkdf2`)
+  2. Note that GitHub `schedule:` cron workflows (`30 20 * * *` UTC / 02:00 IST) execute only from the default branch (`main`). Once secrets are saved and any workflow fixes are on `main`, trigger **Actions -> Daily Postgres Backup Export -> Run workflow** (`workflow_dispatch`) to verify a green run.
+  3. Local export test (reads `.env.local` automatically if present): `npm run backup:members`.
+- **Main branch protection (GitHub Repository Rulesets):**
+  1. Open **Repository -> Settings -> Rules -> Rulesets -> New ruleset -> New branch ruleset** (or `Settings -> Branches -> Add branch protection rule`).
+  2. Set **Enforcement status** to **Active**, **Targets** -> **Include default branch** (`main`).
+  3. Enable:
+     - **Restrict deletions**
+     - **Block force pushes**
+     - **Require a pull request before merging**
+     - **Require status checks to pass** -> add the `verify` check from `.github/workflows/ci.yml` (`CI Verification`).
+  4. Click **Create** so `main` stays protected while allowing clean merges from verified PRs.

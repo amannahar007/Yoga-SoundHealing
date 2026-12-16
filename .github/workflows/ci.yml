@@ -1,0 +1,25 @@
+name: CI Verification
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, feat/sell-ready]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Next.js preview verification build
+        env:
+          ALLOW_PENDING_CONTENT: "1"
+        run: npm run build

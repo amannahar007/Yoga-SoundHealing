@@ -4,6 +4,12 @@ import type { ReactNode } from "react";
 import { siteContent } from "@content/site";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { AnalyticsScripts } from "@/components/AnalyticsScripts";
+import { AuthProvider } from "@/components/AuthProvider";
+import { RouteProgressBar } from "@/components/RouteProgressBar";
+import { CookieConsentBanner } from "@/components/CookieConsentBanner";
+import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
+import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { getGoldCssValue, getPublicSiteUrl } from "@/lib/site-config";
 import "./globals.css";
 
@@ -19,11 +25,6 @@ const cormorant = localFont({
       weight: "500",
       style: "normal",
     },
-    {
-      path: "../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2",
-      weight: "600",
-      style: "normal",
-    },
   ],
   variable: "--font-heading",
   display: "swap",
@@ -32,11 +33,6 @@ const cormorant = localFont({
 
 const jost = localFont({
   src: [
-    {
-      path: "../../node_modules/@fontsource/jost/files/jost-latin-300-normal.woff2",
-      weight: "300",
-      style: "normal",
-    },
     {
       path: "../../node_modules/@fontsource/jost/files/jost-latin-400-normal.woff2",
       weight: "400",
@@ -61,11 +57,6 @@ const sourceSans = localFont({
       style: "normal",
     },
     {
-      path: "../../node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-500-normal.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
       path: "../../node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff2",
       weight: "600",
       style: "normal",
@@ -85,7 +76,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteContent.brand.name}`,
   },
   description:
-    "Yoga for women, men and kids, online and offline classes, sound healing and Zumba in Rajkot.",
+    "Yoga for women, men and kids, online and offline classes, and sound healing in Rajkot.",
   alternates: {
     canonical: "/",
   },
@@ -95,7 +86,7 @@ export const metadata: Metadata = {
     siteName: siteContent.brand.name,
     title: `${siteContent.brand.name} | ${siteContent.location.city}`,
     description:
-      "Yoga for women, men and kids, online and offline classes, sound healing and Zumba in Rajkot.",
+      "Yoga for women, men and kids, online and offline classes, and sound healing in Rajkot.",
     images: [
       {
         url: "/og-image.png",
@@ -109,7 +100,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteContent.brand.name} | ${siteContent.location.city}`,
     description:
-      "Yoga for women, men and kids, online and offline classes, sound healing and Zumba in Rajkot.",
+      "Yoga for women, men and kids, online and offline classes, and sound healing in Rajkot.",
     images: ["/og-image.png"],
   },
   icons: {
@@ -143,17 +134,24 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       }
     >
       <body className="flex min-h-screen flex-col bg-[var(--cream)] text-[var(--green)]">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[3px] focus:bg-[var(--green)] focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--cream-light)]"
-        >
-          Skip to main content
-        </a>
-        <SiteHeader />
-        <main id="main-content" className="page-enter flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+        <AuthProvider>
+          <RouteProgressBar />
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[var(--green)] focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--cream-light)]"
+          >
+            Skip to main content
+          </a>
+          <SiteHeader />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+          <MobileStickyBar />
+          <FloatingWhatsAppButton />
+          <CookieConsentBanner />
+          <AnalyticsScripts />
+        </AuthProvider>
       </body>
     </html>
   );

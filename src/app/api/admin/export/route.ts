@@ -1,11 +1,17 @@
 import { NextResponse } from "next/server";
 import { logError } from "@/lib/logger";
 import { isAllowlistedAdmin } from "@/lib/security/admin-auth";
-import { buildMembersWorkbookBuffer } from "@/lib/sheets/excel-export";
+import { buildAdminExportWorkbookBuffer } from "@/lib/sheets/excel-export";
 import { getSupabasePublicConfig } from "@/lib/supabase/config";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { getSupabaseServiceClient } from "@/lib/supabase/service";
-import type { MemberRow } from "@/lib/supabase/types";
+import type {
+  EnquiryRow,
+  MemberRow,
+  OrderRow,
+  ProfileRow,
+  ReviewRow,
+} from "@/lib/supabase/types";
 
 export const dynamic = "force-dynamic";
 
@@ -39,7 +45,21 @@ export async function GET() {
       );
     }
 
-    const buffer = await buildMembersWorkbookBuffer((data ?? []) as MemberRow[]);
+    const [{ data: enquiriesData }, { data: ordersData }, { data: reviewsData }, { data: profilesData }] =
+      await Promise.all([
+        service.from("enquiries").select("*").order("created_at", { ascending: false }),
+        service.from("orders").select("*").order("created_at", { ascending: false }),
+        service.from("reviews").select("*").order("created_at", { ascending: false }),
+        service.from("profiles").select("*").order("created_at", { ascending: false }),
+      ]);
+
+    const buffer = await buildAdminExportWorkbookBuffer({
+      members: (data ?? []) as MemberRow[],
+      enquiries: (enquiriesData ?? []) as EnquiryRow[],
+      orders: (ordersData ?? []) as OrderRow[],
+      reviews: (reviewsData ?? []) as ReviewRow[],
+      profiles: (profilesData ?? []) as ProfileRow[],
+    });
     const dateStamp = new Date().toISOString().slice(0, 10);
 
     return new NextResponse(new Uint8Array(buffer), {

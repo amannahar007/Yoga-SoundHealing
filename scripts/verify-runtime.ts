@@ -1,4 +1,11 @@
 import { spawn } from "node:child_process";
+import {
+  getEnabledCourses,
+  getEnabledServices,
+  serviceCategories,
+  shopCategories,
+  shopProducts,
+} from "../content/site";
 import { auditHtmlContent } from "./launch-check";
 
 async function waitForHealth(url: string, timeoutMs = 15000): Promise<void> {
@@ -34,12 +41,24 @@ async function main() {
     const routes = [
       "/",
       "/about",
-      "/classes",
+      "/services",
+      ...serviceCategories.map((c) => `/services/${c.id}`),
+      ...getEnabledServices().slice(0, 4).map((s) => `/services/${s.categoryId}/${s.slug}`),
+      "/courses",
+      ...getEnabledCourses().map((c) => `/courses/${c.slug}`),
+      "/shop",
+      ...shopCategories.map((c) => `/shop/${c.id}`),
+      ...shopProducts.filter((p) => p.enabled).slice(0, 4).map((p) => `/shop/${p.categoryId}/${p.slug}`),
+      "/pricing",
+      "/faq",
       "/contact",
       "/join",
-      "/admin",
+      "/login",
+      "/signup",
       "/privacy",
       "/terms",
+      "/shipping-returns",
+      "/refund-policy",
       "/sitemap.xml",
       "/robots.txt",
     ];
@@ -96,8 +115,30 @@ async function main() {
         }
       }
 
-      if ((route === "/join" || route === "/admin") && (!cc || !cc.includes("no-store"))) {
+      if (
+        (route === "/join" || route === "/login" || route === "/signup") &&
+        (!cc || !cc.includes("no-store"))
+      ) {
         console.error(`Expected no-store Cache-Control on ${route}, got: ${cc}`);
+        failed = true;
+      }
+    }
+
+    for (const protectedPath of ["/account", "/account/orders", "/account/downloads", "/checkout", "/admin"]) {
+      const protectedRes = await fetch(`${base}${protectedPath}`, { redirect: "manual" });
+      const loc = protectedRes.headers.get("location") ?? "";
+      console.log(
+        JSON.stringify({
+          route: `${protectedPath} unauth`,
+          status: protectedRes.status,
+          location: loc,
+        })
+      );
+      if (
+        (protectedRes.status !== 307 && protectedRes.status !== 302) ||
+        !loc.includes("/login?next=")
+      ) {
+        console.error(`Expected login redirect on ${protectedPath}, got ${protectedRes.status} -> ${loc}`);
         failed = true;
       }
     }
@@ -105,6 +146,28 @@ async function main() {
     const notFoundRes = await fetch(`${base}/nonexistent-route-check`);
     console.log(JSON.stringify({ route: "/404", status: notFoundRes.status }));
     if (notFoundRes.status !== 404) failed = true;
+
+    const disabledClassRes = await fetch(`${base}/classes/zumba`);
+    console.log(JSON.stringify({ route: "/classes/zumba disabled", status: disabledClassRes.status }));
+    if (disabledClassRes.status !== 404) failed = true;
+
+    const disabledServiceRes = await fetch(`${base}/services/fitness-movement/zumba-classes`);
+    console.log(
+      JSON.stringify({
+        route: "/services/fitness-movement/zumba-classes disabled",
+        status: disabledServiceRes.status,
+      })
+    );
+    if (disabledServiceRes.status !== 404) failed = true;
+
+    const classesRedirect = await fetch(`${base}/classes`, { redirect: "manual" });
+    const classesLoc = classesRedirect.headers.get("location") ?? "";
+    console.log(
+      JSON.stringify({ route: "/classes redirect", status: classesRedirect.status, location: classesLoc })
+    );
+    if (classesRedirect.status !== 308 || !classesLoc.endsWith("/services")) {
+      failed = true;
+    }
 
     const badJoinRes = await fetch(`${base}/api/join`, {
       method: "POST",
@@ -131,6 +194,31 @@ async function main() {
       failed = true;
     }
 
+    const badEnquiryRes = await fetch(`${base}/api/enquiries`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        kind: "corporate",
+        fullName: "Raj",
+        email: "raj@example.com",
+        phone: "12345",
+        consent: false,
+      }),
+    });
+    console.log(
+      JSON.stringify({
+        route: "/api/enquiries invalid",
+        status: badEnquiryRes.status,
+        cacheControl: badEnquiryRes.headers.get("cache-control"),
+      })
+    );
+    if (
+      badEnquiryRes.status !== 400 ||
+      !(badEnquiryRes.headers.get("cache-control") ?? "").includes("no-store")
+    ) {
+      failed = true;
+    }
+
     const cronUnauth = await fetch(`${base}/api/cron/sync-sheets`);
     console.log(JSON.stringify({ route: "/api/cron/sync-sheets unauth", status: cronUnauth.status }));
     if (cronUnauth.status !== 401) failed = true;
@@ -140,6 +228,72 @@ async function main() {
       JSON.stringify({ route: "/api/admin/export unauth", status: adminExportUnauth.status })
     );
     if (adminExportUnauth.status !== 403) failed = true;
+
+    const adminPatchUnauth = await fetch(`${base}/api/admin/members/test-id`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ status: "Contacted" }),
+    });
+    console.log(
+      JSON.stringify({ route: "/api/admin/members/test-id unauth", status: adminPatchUnauth.status })
+    );
+    if (adminPatchUnauth.status !== 403) failed = true;
+
+    const paymentCreateUnauth = await fetch(`${base}/api/payments/create-order`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ items: [{ targetType: "course", targetId: "self-healing-course", quantity: 1 }] }),
+    });
+    console.log(
+      JSON.stringify({ route: "/api/payments/create-order guard", status: paymentCreateUnauth.status })
+    );
+    if (paymentCreateUnauth.status !== 401 && paymentCreateUnauth.status !== 503) failed = true;
+
+    const webhookBad = await fetch(`${base}/api/payments/webhook`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-razorpay-signature": "invalid" },
+      body: "{}",
+    });
+    console.log(
+      JSON.stringify({ route: "/api/payments/webhook guard", status: webhookBad.status })
+    );
+    if (webhookBad.status !== 400 && webhookBad.status !== 503) failed = true;
+
+    const downloadUnauth = await fetch(`${base}/api/account/downloads/test-id`);
+    console.log(
+      JSON.stringify({ route: "/api/account/downloads guard", status: downloadUnauth.status })
+    );
+    if (downloadUnauth.status !== 401) failed = true;
+
+    const reviewPostUnauth = await fetch(`${base}/api/reviews`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ targetType: "course", targetId: "self-healing-course", rating: 5, body: "Great calm sessions" }),
+    });
+    console.log(
+      JSON.stringify({ route: "/api/reviews POST unauth", status: reviewPostUnauth.status })
+    );
+    if (reviewPostUnauth.status !== 401) failed = true;
+
+    const adminEnquiryUnauth = await fetch(`${base}/api/admin/enquiries/test-id`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ status: "contacted" }),
+    });
+    console.log(
+      JSON.stringify({ route: "/api/admin/enquiries unauth", status: adminEnquiryUnauth.status })
+    );
+    if (adminEnquiryUnauth.status !== 403) failed = true;
+
+    const adminReviewUnauth = await fetch(`${base}/api/admin/reviews/test-id`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ status: "approved" }),
+    });
+    console.log(
+      JSON.stringify({ route: "/api/admin/reviews unauth", status: adminReviewUnauth.status })
+    );
+    if (adminReviewUnauth.status !== 403) failed = true;
   } finally {
     child.kill();
   }

@@ -1,9 +1,16 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import "dotenv/config";
+import { config as loadDotenv } from "dotenv";
 import { buildMembersWorkbookBuffer } from "../src/lib/sheets/excel-export";
 import { getSupabaseServiceClient } from "../src/lib/supabase/service";
 import type { MemberRow } from "../src/lib/supabase/types";
+
+for (const envFile of [".env.local", ".env"]) {
+  const fullPath = path.resolve(process.cwd(), envFile);
+  if (existsSync(fullPath)) {
+    loadDotenv({ path: fullPath });
+  }
+}
 
 async function main() {
   const service = getSupabaseServiceClient();
