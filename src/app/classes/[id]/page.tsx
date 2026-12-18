@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getEnabledClasses, siteContent } from "@content/site";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { buildSeoDescription, buildSeoTitle } from "@/lib/seo";
 import { getPublicSiteUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -53,17 +54,21 @@ export async function generateMetadata({
     return { title: "Class Not Found" };
   }
 
-  const title = `${item.title} in ${siteContent.location.city}`;
-  const description = `${item.summary} Available ${item.modes.join(" and ").toLowerCase()} in ${siteContent.location.city}.`;
+  const { titleConfig, resolvedTitle } = buildSeoTitle(
+    `${item.title} in ${siteContent.location.city}`
+  );
+  const description = buildSeoDescription(
+    `${item.summary} Available ${item.modes.join(" and ").toLowerCase()} in ${siteContent.location.city}.`
+  );
 
   return {
-    title,
+    title: titleConfig,
     description,
     alternates: {
       canonical: `/classes/${item.id}`,
     },
     openGraph: {
-      title: `${title} | ${siteContent.brand.name}`,
+      title: resolvedTitle,
       description,
       url: `/classes/${item.id}`,
       type: "website",
@@ -115,11 +120,33 @@ export default async function ClassDetailPage({
     ],
   };
 
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `${item.title} in ${siteContent.location.city}`,
+    description: item.summary,
+    serviceType: item.category,
+    areaServed: [
+      { "@type": "City", name: siteContent.location.city },
+      { "@type": "State", name: siteContent.location.state },
+      "Online",
+    ],
+    provider: {
+      "@type": "LocalBusiness",
+      name: siteContent.brand.name,
+      url: siteUrl,
+    },
+  };
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
 
       <nav aria-label="Breadcrumb" className="font-ui text-xs uppercase tracking-[0.14em] text-[var(--green-muted)]">

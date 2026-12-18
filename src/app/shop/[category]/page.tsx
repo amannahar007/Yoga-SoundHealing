@@ -12,6 +12,7 @@ import { SafeImage } from "@/components/SafeImage";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { calculateSavingsInr, formatInr } from "@/lib/format";
+import { buildSeoDescription, buildSeoTitle } from "@/lib/seo";
 import { getPublicSiteUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -31,13 +32,18 @@ export async function generateMetadata({
   const cat = getShopCategory(category);
   if (!cat) return { title: "Shop Category Not Found" };
 
+  const { titleConfig, resolvedTitle } = buildSeoTitle(`${cat.title} Store`);
+  const description = buildSeoDescription(
+    `${cat.summary} Browse curated wellness goods and enquire on WhatsApp with ${siteContent.brand.name} in ${siteContent.location.city}.`
+  );
+
   return {
-    title: `${cat.title} | Shop`,
-    description: cat.summary,
+    title: titleConfig,
+    description,
     alternates: { canonical: `/shop/${cat.id}` },
     openGraph: {
-      title: `${cat.title} | ${siteContent.brand.name}`,
-      description: cat.summary,
+      title: resolvedTitle,
+      description,
       url: `/shop/${cat.id}`,
       type: "website",
       images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],

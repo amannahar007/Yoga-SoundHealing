@@ -41,7 +41,11 @@ export default function () {
     fullName: `Staging Check ${__VU}`,
     email: `staging.test.${__VU}.${__ITER}.${Date.now()}@example.invalid`,
     phone: `+9198${uniqueSuffix}`,
+    interestedClass: "yoga-women",
+    preferredMode: "Either",
+    registeringFor: "Myself",
     consent: true,
+    waiverAccepted: true,
     turnstileToken: TURNSTILE_TEST_TOKEN,
   });
 

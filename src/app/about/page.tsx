@@ -6,20 +6,23 @@ import { GallerySection } from "@/components/GallerySection";
 import { LotusOrnament } from "@/components/LotusOrnament";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { buildBreadcrumbJsonLd } from "@/lib/seo";
 import { getPublicSiteUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: `About ${founderContent.name}`,
-  description: `${founderContent.name}, ${founderContent.role} at ${siteContent.brand.name} in ${siteContent.location.city}. ${founderContent.heading}`,
+  title: `About ${founderContent.name}, ${siteContent.location.city}`,
+  description:
+    "Meet Ojaswani Sharma, founder of Ojaswani Yoga & Soundhealing in Rajkot: 200-Hour Rishikesh yoga training, Naad Sanjeevani sound healing, and studio story.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: `About ${founderContent.name} | ${siteContent.brand.name}`,
-    description: founderContent.heading,
+    title: `About ${founderContent.name}, ${siteContent.location.city} | ${siteContent.brand.name}`,
+    description:
+      "Meet Ojaswani Sharma, founder of Ojaswani Yoga & Soundhealing in Rajkot: 200-Hour Rishikesh yoga training, Naad Sanjeevani sound healing, and studio story.",
     url: "/about",
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
@@ -30,6 +33,10 @@ export default function AboutPage() {
   const { brand, location } = siteContent;
   const whatsappUrl = buildWhatsAppUrl();
   const siteUrl = getPublicSiteUrl();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+  ]);
 
   const personJsonLd = {
     "@context": "https://schema.org",
@@ -49,9 +56,13 @@ export default function AboutPage() {
     <>
       <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
         <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-      />
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
 
       <div className="grid gap-10 md:grid-cols-12 md:items-start">
         <div className="space-y-6 md:col-span-7">

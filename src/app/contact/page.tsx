@@ -4,21 +4,23 @@ import { siteContent } from "@content/site";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { buildBreadcrumbJsonLd } from "@/lib/seo";
+import { getPublicSiteUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact Rajkot Yoga Studio",
   description:
-    "Contact Ojaswani Yoga & Soundhealing in Rajkot or connect on Instagram and LinkedIn.",
+    "Contact Ojaswani Yoga & Soundhealing in Rajkot, Gujarat by WhatsApp, email, phone, Instagram, LinkedIn, or submit a studio or online class enquiry.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
-    title: `Contact | ${siteContent.brand.name}`,
+    title: `Contact Rajkot Yoga Studio | ${siteContent.brand.name}`,
     description:
-      "Contact Ojaswani Yoga & Soundhealing in Rajkot or connect on Instagram and LinkedIn.",
+      "Contact Ojaswani Yoga & Soundhealing in Rajkot, Gujarat by WhatsApp, email, phone, Instagram, LinkedIn, or submit a studio or online class enquiry.",
     url: "/contact",
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
@@ -28,9 +30,39 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   const { brand, contact, location } = siteContent;
   const whatsappUrl = buildWhatsAppUrl();
+  const siteUrl = getPublicSiteUrl();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ]);
+  const contactLocalBusinessJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: brand.name,
+    url: siteUrl,
+    sameAs: [brand.instagramUrl, brand.linkedinUrl],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: location.city,
+      addressRegion: location.state,
+      addressCountry: location.country,
+      ...(contact.addressLine ? { streetAddress: contact.addressLine } : {}),
+      ...(contact.postalCode ? { postalCode: contact.postalCode } : {}),
+    },
+    ...(contact.phoneE164 ? { telephone: contact.phoneE164 } : {}),
+    ...(contact.email ? { email: contact.email } : {}),
+  };
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactLocalBusinessJsonLd) }}
+      />
       <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
         Contact
       </p>
@@ -182,6 +214,26 @@ export default function ContactPage() {
           description="Have a question about classes, retreats, corporate wellness, courses, or store items? Write to us below."
           submitLabel="Send Message"
         />
+      </section>
+
+      <section className="mt-12 rounded-2xl border hairline bg-[var(--cream-light)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+        <h2 className="text-2xl font-medium">Yoga and Sound Healing in {location.city}</h2>
+        <p className="mt-3 text-sm leading-relaxed text-[var(--green)]">
+          {brand.name} serves women, men, kids, families, and workplace groups across {location.city},
+          {" "}{location.state} as well as live online participants. View our{" "}
+          <Link href="/services" className="underline decoration-[var(--accent-rule)] underline-offset-4">
+            yoga and sound healing services
+          </Link>
+          , check{" "}
+          <Link href="/courses" className="underline decoration-[var(--accent-rule)] underline-offset-4">
+            upcoming courses
+          </Link>
+          , or review{" "}
+          <Link href="/faq" className="underline decoration-[var(--accent-rule)] underline-offset-4">
+            common questions
+          </Link>
+          .
+        </p>
       </section>
     </div>
   );

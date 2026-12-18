@@ -10,6 +10,7 @@ import { RouteProgressBar } from "@/components/RouteProgressBar";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
+import { shouldNoIndexSite } from "@/lib/indexing";
 import { getGoldCssValue, getPublicSiteUrl } from "@/lib/site-config";
 import "./globals.css";
 
@@ -68,18 +69,27 @@ const sourceSans = localFont({
 });
 
 const publicUrl = getPublicSiteUrl();
+const noIndexDefault = shouldNoIndexSite(publicUrl);
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicUrl),
   title: {
-    default: `${siteContent.brand.name} | ${siteContent.location.city}`,
+    default: `${siteContent.brand.name} in ${siteContent.location.city}`,
     template: `%s | ${siteContent.brand.name}`,
   },
   description:
-    "Yoga for women, men and kids, online and offline classes, and sound healing in Rajkot.",
+    "Online and offline yoga for women, men and kids, sound healing sessions, workshops, and training led by Ojaswani Sharma in Rajkot.",
   alternates: {
     canonical: "/",
   },
+  ...(noIndexDefault
+    ? {
+        robots: {
+          index: false,
+          follow: false,
+        },
+      }
+    : {}),
   openGraph: {
     type: "website",
     locale: "en_IN",

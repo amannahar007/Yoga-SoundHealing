@@ -1,21 +1,52 @@
 import { siteContent } from "@content/site";
 
+function normalizeHttpUrl(raw: string | undefined): string | null {
+  const trimmed = raw?.trim();
+  if (trimmed && /^https?:\/\//i.test(trimmed)) {
+    return trimmed.replace(/\/+$/, "");
+  }
+  return null;
+}
+
+export function isNetlifyPreviewContext(): boolean {
+  const ctx = process.env.CONTEXT?.trim();
+  return ctx === "deploy-preview" || ctx === "branch-deploy";
+}
+
 export function getPublicSiteUrl(): string {
-  const envUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (envUrl && /^https?:\/\//i.test(envUrl)) {
-    return envUrl.replace(/\/+$/, "");
+  if (isNetlifyPreviewContext()) {
+    const previewUrl =
+      normalizeHttpUrl(process.env.DEPLOY_PRIME_URL) ??
+      normalizeHttpUrl(process.env.DEPLOY_URL);
+    if (previewUrl) {
+      return previewUrl;
+    }
   }
-  const configured = siteContent.domain.siteUrl.trim();
-  if (configured && /^https?:\/\//i.test(configured)) {
-    return configured.replace(/\/+$/, "");
+
+  const envUrl = normalizeHttpUrl(process.env.NEXT_PUBLIC_SITE_URL);
+  if (envUrl) {
+    return envUrl;
   }
+
+  const configured = normalizeHttpUrl(siteContent.domain.siteUrl);
+  if (configured) {
+    return configured;
+  }
+
+  const netlifyUrl =
+    normalizeHttpUrl(process.env.URL) ??
+    normalizeHttpUrl(process.env.DEPLOY_PRIME_URL);
+  if (netlifyUrl) {
+    return netlifyUrl;
+  }
+
   return "http://localhost:3000";
 }
 
 export function resolveRequestOrigin(request: Request): string {
-  const configuredDomain = siteContent.domain.siteUrl.trim();
-  if (configuredDomain && /^https?:\/\//i.test(configuredDomain)) {
-    return configuredDomain.replace(/\/+$/, "");
+  const configuredDomain = normalizeHttpUrl(siteContent.domain.siteUrl);
+  if (configuredDomain) {
+    return configuredDomain;
   }
 
   const fallback = getPublicSiteUrl();
@@ -28,12 +59,28 @@ export function resolveRequestOrigin(request: Request): string {
       process.env.VERCEL_ENV === "preview" &&
       parsed.protocol === "https:" &&
       parsed.hostname.endsWith(".vercel.app");
+    const isNetlifyPreview =
+      isNetlifyPreviewContext() &&
+      parsed.protocol === "https:" &&
+      (parsed.hostname.endsWith(".netlify.app") ||
+        parsed.hostname.endsWith(".netlify.live"));
+    const trustedOrigins = [
+      normalizeHttpUrl(process.env.URL),
+      normalizeHttpUrl(process.env.DEPLOY_PRIME_URL),
+      normalizeHttpUrl(process.env.DEPLOY_URL),
+      normalizeHttpUrl(process.env.NEXT_PUBLIC_SITE_URL),
+    ].filter((value): value is string => value !== null);
+    const parsedOrigin = parsed.origin.replace(/\/+$/, "");
+    const matchesTrustedOrigin =
+      parsed.protocol === "https:" && trustedOrigins.includes(parsedOrigin);
 
     if (
       (isLocalHost && fallback.includes("localhost")) ||
-      isVercelPreview
+      isVercelPreview ||
+      isNetlifyPreview ||
+      matchesTrustedOrigin
     ) {
-      return parsed.origin.replace(/\/+$/, "");
+      return parsedOrigin;
     }
   } catch {
     // Ignore malformed request URLs and fall back safely.

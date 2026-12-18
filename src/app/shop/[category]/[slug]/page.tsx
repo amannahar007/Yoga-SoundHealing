@@ -17,6 +17,7 @@ import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { VerifiedReviewPrompt } from "@/components/VerifiedReviewPrompt";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { calculateSavingsInr, formatInr } from "@/lib/format";
+import { buildSeoDescription, buildSeoTitle } from "@/lib/seo";
 import { getPublicSiteUrl } from "@/lib/site-config";
 import { getApprovedReviewsSummary } from "@/lib/supabase/reviews";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -40,16 +41,18 @@ export async function generateMetadata({
   const product = getShopProduct(category, slug);
   if (!cat || !product) return { title: "Product Not Found" };
 
-  const description =
+  const { titleConfig, resolvedTitle } = buildSeoTitle(`${product.name} Shop`);
+  const description = buildSeoDescription(
     product.description?.trim() ||
-    `${product.name} in ${cat.title} from ${siteContent.brand.name}, ${siteContent.location.city}. Enquire on WhatsApp or by form for current details.`;
+      `${product.name} in ${cat.title} from ${siteContent.brand.name} in ${siteContent.location.city}. Enquire on WhatsApp or by form for availability.`
+  );
 
   return {
-    title: `${product.name} | ${cat.title}`,
+    title: titleConfig,
     description,
     alternates: { canonical: `/shop/${cat.id}/${product.slug}` },
     openGraph: {
-      title: `${product.name} | ${siteContent.brand.name}`,
+      title: resolvedTitle,
       description,
       url: `/shop/${cat.id}/${product.slug}`,
       type: "website",

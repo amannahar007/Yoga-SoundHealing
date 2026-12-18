@@ -4,21 +4,23 @@ import { getEnabledClasses, resolveClassLabel, siteContent } from "@content/site
 import { PricingViewTracker } from "@/components/PricingViewTracker";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { buildBreadcrumbJsonLd } from "@/lib/seo";
+import { getPublicSiteUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Pricing",
+  title: "Class & Session Fees Rajkot",
   description:
-    "Fee information and session packages for yoga and sound healing at Ojaswani Yoga & Soundhealing in Rajkot.",
+    "Check session formats and fee guidance for online and studio yoga, sound healing, courses, and private bookings at Ojaswani Yoga & Soundhealing in Rajkot.",
   alternates: {
     canonical: "/pricing",
   },
   openGraph: {
-    title: `Pricing | ${siteContent.brand.name}`,
+    title: `Class & Session Fees Rajkot | ${siteContent.brand.name}`,
     description:
-      "Fee information and session packages for yoga and sound healing at Ojaswani Yoga & Soundhealing in Rajkot.",
+      "Check session formats and fee guidance for online and studio yoga, sound healing, courses, and private bookings at Ojaswani Yoga & Soundhealing in Rajkot.",
     url: "/pricing",
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
@@ -28,12 +30,21 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   const packages = siteContent.packages.filter((p) => p.title.trim().length > 0);
   const enabledClasses = getEnabledClasses();
+  const siteUrl = getPublicSiteUrl();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Home", path: "/" },
+    { name: "Pricing", path: "/pricing" },
+  ]);
   const generalWhatsApp = buildWhatsAppUrl({
     message: `Hi, I would like to know the fee details for classes at ${siteContent.brand.name}.`,
   });
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <PricingViewTracker />
       <div className="max-w-2xl">
         <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
@@ -165,6 +176,35 @@ export default function PricingPage() {
                 </div>
               );
             })}
+          </div>
+
+          <div className="rounded-2xl border hairline bg-[var(--cream-light)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+            <h2 className="text-2xl font-medium">Formats Available in Rajkot and Online</h2>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--green)]">
+              Sessions are arranged for online batches, Rajkot studio practice, personal one-to-one
+              guidance, home sessions, and corporate groups. Multi-day training fees for the Sound
+              Healing TTC and Self Healing Course are listed on the Courses page.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-4 font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)]">
+              <Link
+                href="/courses"
+                className="underline decoration-[var(--accent-rule)] underline-offset-4"
+              >
+                Courses &amp; Workshop Fees
+              </Link>
+              <Link
+                href="/services"
+                className="underline decoration-[var(--accent-rule)] underline-offset-4"
+              >
+                All Services in Rajkot
+              </Link>
+              <Link
+                href="/faq"
+                className="underline decoration-[var(--accent-rule)] underline-offset-4"
+              >
+                Read FAQ
+              </Link>
+            </div>
           </div>
         </div>
       )}

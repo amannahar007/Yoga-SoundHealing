@@ -5,9 +5,18 @@ import { siteContent } from "@content/site";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Shipping & Returns",
-  description: `Shipping and return terms for ${siteContent.brand.name}.`,
+  title: "Shipping & Returns Policy",
+  description:
+    "Review order dispatch guidance, digital guide download access, return enquiry steps, and customer support details for Ojaswani Yoga & Soundhealing, Rajkot.",
   alternates: { canonical: "/shipping-returns" },
+  openGraph: {
+    title: `Shipping & Returns Policy | ${siteContent.brand.name}`,
+    description:
+      "Review order dispatch guidance, digital guide download access, return enquiry steps, and customer support details for Ojaswani Yoga & Soundhealing, Rajkot.",
+    url: "/shipping-returns",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
+  },
 };
 
 export default function ShippingReturnsPage() {

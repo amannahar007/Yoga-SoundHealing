@@ -5,19 +5,21 @@ import { CategoryIcon } from "@/components/CategoryIcon";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { formatInr } from "@/lib/format";
+import { buildBreadcrumbJsonLd } from "@/lib/seo";
+import { getPublicSiteUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Yoga & Sound Services Rajkot",
   description:
-    "Yoga for women, men and kids, beginners yoga, Hatha yoga, sound healing, corporate wellness, retreats, and flexible online or Rajkot offline sessions.",
+    "Explore online and offline yoga for women, men and kids, beginners Hatha batches, sound baths, corporate wellness, and retreats in Rajkot, Gujarat.",
   alternates: { canonical: "/services" },
   openGraph: {
-    title: `Services | ${siteContent.brand.name}`,
+    title: `Yoga & Sound Services Rajkot | ${siteContent.brand.name}`,
     description:
-      "Yoga, sound healing, corporate wellness, and retreats online and in Rajkot.",
+      "Explore online and offline yoga for women, men and kids, beginners Hatha batches, sound baths, corporate wellness, and retreats in Rajkot, Gujarat.",
     url: "/services",
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
@@ -26,9 +28,18 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   const generalWa = buildWhatsAppUrl();
+  const siteUrl = getPublicSiteUrl();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="flex flex-col justify-between gap-6 border-b hairline pb-8 sm:flex-row sm:items-end">
         <div className="max-w-2xl">
           <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
@@ -166,6 +177,30 @@ export default function ServicesPage() {
           );
         })}
       </div>
+
+      <section className="mt-14 rounded-2xl border hairline bg-[var(--cream-light)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+        <h2 className="text-2xl font-medium">Yoga and Sound Healing Across {siteContent.location.city}</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--green)]">
+          All batches and individual appointments are guided by {siteContent.founder.name} in{" "}
+          {siteContent.location.city}, {siteContent.location.state} as well as live online.
+          Message on WhatsApp or register online to confirm suitable batch timings for women,
+          men, kids, families, or workplace groups.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-4 font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)]">
+          <Link href="/courses" className="underline decoration-[var(--accent-rule)] underline-offset-4">
+            Training Courses
+          </Link>
+          <Link href="/pricing" className="underline decoration-[var(--accent-rule)] underline-offset-4">
+            Session Fees
+          </Link>
+          <Link href="/faq" className="underline decoration-[var(--accent-rule)] underline-offset-4">
+            Read FAQ
+          </Link>
+          <Link href="/about" className="underline decoration-[var(--accent-rule)] underline-offset-4">
+            About the Founder
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

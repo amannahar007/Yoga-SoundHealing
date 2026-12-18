@@ -29,16 +29,18 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: `${siteContent.brand.name} | ${siteContent.location.city}`,
+  title: {
+    absolute: `${siteContent.brand.name} | Yoga & Sound in ${siteContent.location.city}`,
+  },
   description:
-    "Led by founder Ojaswani Sharma in Rajkot: online and offline yoga for women, men and kids, sound healing, wellness courses, retreats, and mindful living products.",
+    "Online and offline yoga for women, men and kids, sound healing in Rajkot, training courses, and mindful living essentials guided by Ojaswani Sharma.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: `${siteContent.brand.name} | ${siteContent.location.city}`,
+    title: `${siteContent.brand.name} | Yoga & Sound in ${siteContent.location.city}`,
     description:
-      "Online and offline yoga for women, men and kids, sound healing, training courses, and wellness programs led by Ojaswani Sharma in Rajkot.",
+      "Online and offline yoga for women, men and kids, sound healing in Rajkot, training courses, and mindful living essentials guided by Ojaswani Sharma.",
     url: "/",
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
@@ -53,9 +55,16 @@ function buildHomeJsonLd() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: brand.name,
+    description:
+      "Yoga for women, men and kids, Tibetan singing bowl sound healing, beginner programs, corporate wellness, and training courses in Rajkot, Gujarat and online.",
     url: siteUrl,
     image: `${siteUrl}/og-image.png`,
     sameAs: [brand.instagramUrl, brand.linkedinUrl],
+    areaServed: [
+      { "@type": "City", name: location.city },
+      { "@type": "State", name: location.state },
+      "Online",
+    ],
     founder: {
       "@type": "Person",
       name: founder.name,
