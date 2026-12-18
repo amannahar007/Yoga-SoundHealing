@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { getEnabledCourses, siteContent } from "@content/site";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { SafeImage } from "@/components/SafeImage";
 import { calculateSavingsInr, formatInr } from "@/lib/format";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -62,12 +62,13 @@ export default function CoursesPage() {
                 <div>
                   {course.image ? (
                     <div className="mb-5 overflow-hidden rounded-xl border hairline bg-[var(--cream-soft)] aspect-[16/9]">
-                      <Image
+                      <SafeImage
                         src={course.image.src}
                         alt={course.image.alt}
                         width={course.image.width}
                         height={course.image.height}
                         sizes="(max-width: 768px) 100vw, 480px"
+                        loading="lazy"
                         quality={75}
                         className="h-full w-full object-cover"
                       />

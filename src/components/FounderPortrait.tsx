@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { founderContent } from "@content/site";
 import { BrandLogo } from "@/components/BrandLogo";
+import { SafeImage } from "@/components/SafeImage";
 
 interface FounderPortraitProps {
   priority?: boolean;
@@ -17,7 +17,7 @@ export function FounderPortrait({
     <div className="rounded-2xl border hairline bg-[var(--cream-light)] p-4 shadow-[var(--shadow-soft)] sm:p-5">
       {photo ? (
         <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border hairline bg-[var(--cream-soft)]">
-          <Image
+          <SafeImage
             src={photo.src}
             alt={photo.alt}
             width={photo.width}

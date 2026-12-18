@@ -31,11 +31,13 @@ export async function GET() {
       return NextResponse.json({ ok: false, error: "Forbidden" }, { status: 403, headers: noStore });
     }
 
+    const MAX_EXPORT_ROWS = 5000;
     const service = getSupabaseServiceClient();
     const { data, error } = await service
       .from("members")
       .select("*")
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })
+      .limit(MAX_EXPORT_ROWS);
 
     if (error) {
       logError("admin_export_query_failed", error);
@@ -47,10 +49,10 @@ export async function GET() {
 
     const [{ data: enquiriesData }, { data: ordersData }, { data: reviewsData }, { data: profilesData }] =
       await Promise.all([
-        service.from("enquiries").select("*").order("created_at", { ascending: false }),
-        service.from("orders").select("*").order("created_at", { ascending: false }),
-        service.from("reviews").select("*").order("created_at", { ascending: false }),
-        service.from("profiles").select("*").order("created_at", { ascending: false }),
+        service.from("enquiries").select("*").order("created_at", { ascending: false }).limit(MAX_EXPORT_ROWS),
+        service.from("orders").select("*").order("created_at", { ascending: false }).limit(MAX_EXPORT_ROWS),
+        service.from("reviews").select("*").order("created_at", { ascending: false }).limit(MAX_EXPORT_ROWS),
+        service.from("profiles").select("*").order("created_at", { ascending: false }).limit(MAX_EXPORT_ROWS),
       ]);
 
     const buffer = await buildAdminExportWorkbookBuffer({

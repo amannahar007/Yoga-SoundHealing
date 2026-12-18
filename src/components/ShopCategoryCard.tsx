@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ShopCategory } from "@content/site";
 import { CategoryIcon } from "@/components/CategoryIcon";
+import { SafeImage } from "@/components/SafeImage";
 
 interface ShopCategoryCardProps {
   category: ShopCategory;
@@ -24,12 +24,14 @@ export function ShopCategoryCard({ category, variant }: ShopCategoryCardProps) {
       <div>
         {category.image ? (
           <div className="mb-5 overflow-hidden rounded-xl border hairline bg-[var(--cream-soft)]">
-            <Image
+            <SafeImage
               src={category.image.src}
               alt={category.image.alt}
               width={category.image.width}
               height={category.image.height}
               loading="lazy"
+              quality={75}
+              fallbackIcon={category.id}
               sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
               className="aspect-[4/3] w-full object-cover"
             />

@@ -44,7 +44,7 @@ export const courseItems: readonly CourseItem[] = [
     curriculum: [],
     nextBatchText: "Next batch dates on WhatsApp",
     image: {
-      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.58 PM.jpeg",
+      src: "/founder/hero-founder-singing-bowls.webp",
       alt: "Ojaswani Sharma with seven Tibetan singing bowls, chime bars, bell, and drum",
       width: 1280,
       height: 720,
@@ -86,7 +86,7 @@ export const courseItems: readonly CourseItem[] = [
     ],
     nextBatchText: "Next batch dates on WhatsApp",
     image: {
-      src: "/founder/WhatsApp Image 2026-12-13 at 6.24.15 PM.jpeg",
+      src: "/founder/studio-singing-bowls-wide.webp",
       alt: "Mindful yoga alignment practice outdoors on a mat",
       width: 1600,
       height: 900,
@@ -123,7 +123,7 @@ export const courseItems: readonly CourseItem[] = [
     curriculum: [],
     nextBatchText: "Next batch dates on WhatsApp",
     image: {
-      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg",
+      src: "/founder/studio-sound-setup.webp",
       alt: "Singing bowls and floor cushions prepared for group sound workshops",
       width: 1280,
       height: 720,
@@ -141,7 +141,7 @@ export const courseItems: readonly CourseItem[] = [
     curriculum: [],
     nextBatchText: "Next batch dates on WhatsApp",
     image: {
-      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg",
+      src: "/founder/studio-sound-setup.webp",
       alt: "Graduated handcrafted Tibetan singing bowls and wooden striker mallet",
       width: 1280,
       height: 720,
@@ -159,7 +159,7 @@ export const courseItems: readonly CourseItem[] = [
     curriculum: [],
     nextBatchText: "Next batch dates on WhatsApp",
     image: {
-      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.58 PM.jpeg",
+      src: "/founder/hero-founder-singing-bowls.webp",
       alt: "Ojaswani Sharma seated in calm meditation posture inside the studio",
       width: 1280,
       height: 720,
@@ -177,7 +177,7 @@ export const courseItems: readonly CourseItem[] = [
     curriculum: [],
     nextBatchText: "Next batch dates on WhatsApp",
     image: {
-      src: "/founder/IMG-20261003-WA0032.jpg.jpeg",
+      src: "/founder/outdoor-meditation.webp",
       alt: "Beginner-friendly low lunge alignment practice outdoors",
       width: 1280,
       height: 720,

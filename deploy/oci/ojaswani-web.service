@@ -1,0 +1,26 @@
+[Unit]
+Description=Ojaswani Yoga & Soundhealing Next.js Production Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ojaswani
+Group=ojaswani
+WorkingDirectory=/opt/ojaswani/app
+Environment=NODE_ENV=production
+Environment=PORT=3000
+EnvironmentFile=/opt/ojaswani/.env.production
+ExecStart=/usr/bin/npm run start
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=20
+MemoryHigh=6G
+MemoryMax=10G
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ojaswani-web
+
+[Install]
+WantedBy=multi-user.target

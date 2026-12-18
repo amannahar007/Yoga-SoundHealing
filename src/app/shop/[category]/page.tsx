@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -9,6 +8,7 @@ import {
   siteContent,
 } from "@content/site";
 import { CategoryIcon } from "@/components/CategoryIcon";
+import { SafeImage } from "@/components/SafeImage";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { calculateSavingsInr, formatInr } from "@/lib/format";
@@ -132,11 +132,15 @@ export default async function ShopCategoryPage({
                 <Link href={`/shop/${cat.id}/${product.slug}`} className="block">
                   {product.images.length > 0 ? (
                     <div className="overflow-hidden rounded-xl border hairline bg-[var(--cream)]">
-                      <Image
+                      <SafeImage
                         src={product.images[0].src}
                         alt={product.images[0].alt}
                         width={product.images[0].width}
                         height={product.images[0].height}
+                        loading="lazy"
+                        quality={75}
+                        fallbackIcon={cat.id}
+                        sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
                         className="aspect-[4/3] w-full object-cover"
                       />
                     </div>

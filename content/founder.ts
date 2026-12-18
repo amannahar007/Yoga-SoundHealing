@@ -32,7 +32,7 @@ export const founderContent: FounderContent = {
     "Sound Healing training, Naad Sanjeevani",
   ],
   photo: {
-    src: "/founder/ojaswani-sharma.jpg.jpeg",
+    src: "/founder/ojaswani-sharma.webp",
     alt: "Ojaswani Sharma, Founder, OJASWANI Yoga & Sound Healing",
     width: 1086,
     height: 1448,

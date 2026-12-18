@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { type ClientPhoto, siteContent } from "@content/site";
+import { SafeImage } from "@/components/SafeImage";
 
 interface GallerySectionProps {
   photos?: readonly ClientPhoto[];
@@ -56,12 +56,13 @@ export function GallerySection({
           <div className="mt-8 grid items-stretch gap-5 lg:grid-cols-12">
             <figure className="card-elevated flex flex-col overflow-hidden p-2.5 lg:col-span-4">
               <div className="relative flex-1 overflow-hidden rounded-xl bg-[var(--cream-soft)] aspect-[3/4] lg:aspect-auto lg:min-h-[420px]">
-                <Image
+                <SafeImage
                   src={portraitLead.src}
                   alt={portraitLead.alt}
                   width={portraitLead.width}
                   height={portraitLead.height}
                   sizes="(max-width: 1024px) 100vw, 33vw"
+                  loading="lazy"
                   quality={75}
                   style={
                     portraitLead.objectPosition
@@ -85,12 +86,13 @@ export function GallerySection({
                   className="card-elevated flex flex-col overflow-hidden p-2.5"
                 >
                   <div className="overflow-hidden rounded-xl bg-[var(--cream-soft)] aspect-[16/9]">
-                    <Image
+                    <SafeImage
                       src={photo.src}
                       alt={photo.alt}
                       width={photo.width}
                       height={photo.height}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      loading="lazy"
                       quality={75}
                       style={
                         photo.objectPosition
@@ -123,12 +125,13 @@ export function GallerySection({
                 className="card-elevated overflow-hidden p-2.5"
               >
                 <div className="overflow-hidden rounded-xl bg-[var(--cream-soft)] aspect-[16/9]">
-                  <Image
+                  <SafeImage
                     src={photo.src}
                     alt={photo.alt}
                     width={photo.width}
                     height={photo.height}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px"
+                    loading="lazy"
                     quality={75}
                     style={
                       photo.objectPosition

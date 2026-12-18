@@ -1,4 +1,50 @@
 import * as Sentry from "@sentry/nextjs";
+import { logError, logInfo } from "@/lib/logger";
+
+let processTelemetryRegistered = false;
+
+function getMemoryUsageMb() {
+  const mem = process.memoryUsage();
+  const toMb = (bytes: number) => Math.round((bytes / (1024 * 1024)) * 10) / 10;
+  return {
+    rssMb: toMb(mem.rss),
+    heapUsedMb: toMb(mem.heapUsed),
+    heapTotalMb: toMb(mem.heapTotal),
+    externalMb: toMb(mem.external),
+    uptimeSec: Math.round(process.uptime()),
+  };
+}
+
+function registerNodeTelemetry() {
+  if (processTelemetryRegistered || process.env.NEXT_RUNTIME !== "nodejs") {
+    return;
+  }
+  processTelemetryRegistered = true;
+
+  logInfo("server_startup", {
+    node: process.version,
+    arch: process.arch,
+    platform: process.platform,
+    pid: process.pid,
+    port: process.env.PORT ? Number(process.env.PORT) || 3000 : 3000,
+    ...getMemoryUsageMb(),
+  });
+
+  process.on("unhandledRejection", (reason) => {
+    logError("process_unhandled_rejection", reason);
+  });
+
+  process.on("uncaughtExceptionMonitor", (error, origin) => {
+    logError("process_uncaught_exception", error, { origin });
+  });
+
+  if (process.env.NODE_ENV === "production") {
+    const timer = setInterval(() => {
+      logInfo("process_memory_telemetry", getMemoryUsageMb());
+    }, 15 * 60 * 1000);
+    timer.unref();
+  }
+}
 
 export function scrubSentryEvent(event: Sentry.ErrorEvent): Sentry.ErrorEvent {
   const next: Sentry.ErrorEvent = { ...event };
@@ -25,6 +71,8 @@ export function scrubSentryEvent(event: Sentry.ErrorEvent): Sentry.ErrorEvent {
 }
 
 export async function register() {
+  registerNodeTelemetry();
+
   const dsn = process.env.SENTRY_DSN?.trim();
   if (!dsn) return;
 

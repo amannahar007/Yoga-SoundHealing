@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -12,6 +11,7 @@ import {
 import { BuyNowButton } from "@/components/BuyNowButton";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { SafeImage } from "@/components/SafeImage";
 import { ApprovedReviewsBlock } from "@/components/TargetReviewsSection";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { VerifiedReviewPrompt } from "@/components/VerifiedReviewPrompt";
@@ -180,17 +180,21 @@ export default async function ShopProductPage({
         <div className="space-y-6 md:col-span-6">
           {product.images.length > 0 ? (
             <div className="space-y-4">
-              {product.images.map((img) => (
+              {product.images.map((img, imgIndex) => (
                 <div
                   key={img.src}
                   className="overflow-hidden rounded-2xl border hairline bg-[var(--cream-light)] shadow-[var(--shadow-card)]"
                 >
-                  <Image
+                  <SafeImage
                     src={img.src}
                     alt={img.alt}
                     width={img.width}
                     height={img.height}
-                    className="w-full object-cover"
+                    loading={imgIndex === 0 ? "eager" : "lazy"}
+                    quality={75}
+                    fallbackIcon={cat.id}
+                    sizes="(min-width:768px) 50vw, 100vw"
+                    className="aspect-[4/3] w-full object-cover"
                   />
                 </div>
               ))}

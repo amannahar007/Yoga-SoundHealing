@@ -3,7 +3,7 @@
 Before removing `ALLOW_PENDING_CONTENT=1` and launching publicly in production, collect, verify, and populate every item below with the client.
 
 ## 1. Studio Information & Program Details (`content/`)
-- [ ] **Additional studio & program photography:** Real founder & studio photographs in `public/founder/` are now wired across the Hero, Sound Healing showcase, matching Services/Course pages, and Studio Gallery (`ojaswani-sharma.jpg.jpeg`, studio singing bowls setups, and outdoor asana postures). Still optional to supply tailored photography for Corporate Wellness, Kids Yoga, Senior Yoga, and Prenatal Yoga.
+- [ ] **Additional studio & program photography:** Real founder & studio photographs in `public/founder/` are now wired across the Hero, Sound Healing showcase, matching Services/Course pages, and Studio Gallery (`ojaswani-sharma.webp`, studio singing bowls setups, and outdoor asana postures). Still optional to supply tailored photography for Corporate Wellness, Kids Yoga, Senior Yoga, and Prenatal Yoga.
 - [ ] **Studio address & Maps link:** Street address, landmark, postal PIN code (`contact.addressLine`, `contact.postalCode`), and Google Maps share link (`contact.googleMapsUrl`).
 - [ ] **Services pricing & schedules (`content/services.ts`):** Confirm per-session / monthly fees (`priceInr`), duration, and batch timetables (`schedule`) across active services.
 - [ ] **Course batch dates & venues (`content/courses.ts`):** Next upcoming batch start dates, session timings, and venue locations.

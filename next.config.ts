@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [70, 75, 85],
     minimumCacheTTL: 2678400,
   },
   async redirects() {
@@ -65,12 +66,33 @@ const nextConfig: NextConfig = {
   async headers() {
     const noStoreHeader = [
       { key: "Cache-Control", value: "no-store, private, max-age=0" },
+      { key: "CDN-Cache-Control", value: "no-store" },
+    ];
+    const staticAssetCacheHeaders = [
+      {
+        key: "Cache-Control",
+        value: "public, max-age=604800, stale-while-revalidate=2592000",
+      },
+      {
+        key: "CDN-Cache-Control",
+        value: "public, max-age=2592000",
+      },
     ];
     return [
       {
         source: "/:path*",
         headers: securityHeaders,
       },
+      { source: "/products/:path*", headers: staticAssetCacheHeaders },
+      { source: "/founder/:path*", headers: staticAssetCacheHeaders },
+      { source: "/brand/:path*", headers: staticAssetCacheHeaders },
+      { source: "/favicon.ico", headers: staticAssetCacheHeaders },
+      { source: "/favicon-32x32.png", headers: staticAssetCacheHeaders },
+      { source: "/apple-touch-icon.png", headers: staticAssetCacheHeaders },
+      { source: "/icon-192.png", headers: staticAssetCacheHeaders },
+      { source: "/icon-512.png", headers: staticAssetCacheHeaders },
+      { source: "/og-image.png", headers: staticAssetCacheHeaders },
+      { source: "/healthz", headers: noStoreHeader },
       { source: "/join", headers: noStoreHeader },
       { source: "/login", headers: noStoreHeader },
       { source: "/signup", headers: noStoreHeader },

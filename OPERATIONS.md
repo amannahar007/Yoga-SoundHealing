@@ -125,17 +125,19 @@ Create two separate Google Sheets (one **Staging** sheet, one **Production** she
 2. Register `https://your-canonical-domain/api/payments/webhook` in the Razorpay Dashboard Webhooks panel for events `payment.captured`, `order.paid`, `payment.failed`, and `refund.processed`.
 3. Only set `NEXT_PUBLIC_PAYMENTS_ENABLED=1` after filling required e-commerce legal fields (`legal.entityName`, `contact.addressLine`, `legal.grievanceContactName`, `legal.cancellationAndRefundPolicy`) so `npm run prebuild` succeeds in production.
 
-## 6. Cloudflare Turnstile & Hosting (Vercel Pro)
+## 6. Cloudflare Turnstile, Traffic Management & Free Hosting
 1. Create Turnstile widgets in Cloudflare (separate Staging and Production keys; set allowed hostnames).
-2. Connect the GitHub repository to **Vercel Pro** (allows commercial use).
-3. Configure all variables from `.env.example` in Vercel Environment Variables (`Production` vs `Preview`/Staging). Set optional `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_META_PIXEL_ID` only if analytics are wanted; scripts remain blocked until visitors click Accept on the cookie banner.
-4. Attach the custom domain in Vercel Project -> Settings -> Domains, enable HTTPS, and configure `www` <-> apex redirect to match `siteContent.domain.canonicalHost`.
+2. **Primary Free Architecture (Cloudflare Free + Oracle Cloud Always Free ARM64):**
+   - See `deploy/cloudflare/TRAFFIC_AND_CACHE.md` for Cloudflare Free DNS, `Full (strict)` SSL, Cache Rules (bypass `/api/*`, `/auth/*`, `/admin`, `/account`, `/checkout`, `/join`, `/healthz`, and `sb-*` cookies; cache `/_next/static/*`, `/products/*`, `/founder/*`, `/brand/*`), Rate Limiting, and HTTP traffic/error alerts.
+   - See `deploy/oci/` (`setup-ubuntu-arm64.sh`, `nginx-ojaswani.conf`, `ojaswani-web.service`, `deploy.sh`, `backup-and-monitor.sh`) for persistent ARM64 Node.js hosting (`VM.Standard.A1.Flex`, zero 512 MB Render OOM, zero 15-min idle spin-down).
+3. **Zero-Server Free Fallback (Netlify Free):** `netlify.toml` keeps production fail-closed while enabling `ALLOW_PENDING_CONTENT=1` for deploy previews/branch previews (commercial use allowed under Netlify Free's 300 credits/mo pool; Vercel Hobby is personal/non-commercial only and requires Vercel Pro for commercial use).
+4. Configure all variables from `.env.example` in `/opt/ojaswani/.env.production` (or Netlify/Vercel environment variables). Set optional `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_META_PIXEL_ID` only if analytics are wanted; scripts remain blocked until visitors click Accept on the cookie banner.
 
 ## 7. Verification, Monitoring & Backups
 - **Auth verification script (staging):** Run `npx tsx scripts/verify-auth.ts` against staging credentials.
 - **Mobile Lighthouse:** Run `npx tsx scripts/run-lighthouse.ts` against a clean build (requires Chrome/Edge) and verify >= 90 across Performance, Accessibility, Best Practices, and SEO.
-- **Sentry:** Set `NEXT_PUBLIC_SENTRY_DSN` and `SENTRY_DSN` (PII scrubbing is enabled in `src/instrumentation.ts` and `src/instrumentation-client.ts`).
-- **Uptime monitor:** Point external monitor (e.g. Better Stack / UptimeRobot) at `https://your-domain/`, `https://your-domain/api/health`, and `/join`.
+- **Sentry:** Set `NEXT_PUBLIC_SENTRY_DSN` and `SENTRY_DSN` (PII scrubbing and process-level memory/error telemetry are enabled in `src/instrumentation.ts` and `src/instrumentation-client.ts`).
+- **Uptime monitor:** Point external monitor (e.g. UptimeRobot Free / Better Stack Free) at `https://your-domain/healthz` (`200 ok`, zero DB dependency), `https://your-domain/`, and `/join`.
 - **Daily backup (`.github/workflows/daily-backup.yml`):**
   1. In GitHub Repository -> **Settings -> Secrets and variables -> Actions -> Repository secrets**, add all three required secrets (not Environment secrets, unless linked):
      - `NEXT_PUBLIC_SUPABASE_URL`

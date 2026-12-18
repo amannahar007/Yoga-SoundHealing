@@ -289,7 +289,7 @@ export default function HomePage() {
               <figure className="overflow-hidden rounded-2xl border hairline bg-[var(--cream-light)] p-2.5 shadow-[var(--shadow-soft)]">
                 <div className="overflow-hidden rounded-xl bg-[var(--cream-soft)] aspect-[16/10]">
                   <Image
-                    src="/founder/WhatsApp Image 2026-12-13 at 6.44.58 PM.jpeg"
+                    src="/founder/hero-founder-singing-bowls.webp"
                     alt="Ojaswani Sharma seated front-facing in meditation posture with seven Tibetan singing bowls and chimes in her studio"
                     width={1280}
                     height={720}
@@ -339,7 +339,7 @@ export default function HomePage() {
               <div className="grid h-full sm:grid-cols-12">
                 <div className="relative min-h-[220px] sm:col-span-5">
                   <Image
-                    src="/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg"
+                    src="/founder/studio-sound-setup.webp"
                     alt="Tibetan singing bowls, striker mallet, drum, and floor bolster arranged for studio sound healing"
                     width={1280}
                     height={720}
