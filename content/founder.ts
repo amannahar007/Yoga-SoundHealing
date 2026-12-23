@@ -33,9 +33,9 @@ export const founderContent: FounderContent = {
   ],
   photo: {
     src: "/founder/ojaswani-sharma.webp",
-    alt: "Ojaswani Sharma, Founder, OJASWANI Yoga & Sound Healing",
-    width: 1086,
-    height: 1448,
+    alt: "Ojaswani Sharma smiling beside a green trailing plant and glowing salt lamp",
+    width: 900,
+    height: 1200,
   },
   introductionParagraphs: [
     "Every meaningful journey begins with a desire to discover something deeper. For Ojaswani Sharma, that journey began with yoga, a path that gradually evolved into a deeper exploration of mindful living, sound healing and holistic well-being.",

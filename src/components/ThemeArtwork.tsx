@@ -208,11 +208,11 @@ export function GreenWaveRibbon({ text }: { text: string }) {
         />
         <path
           d="M0,52 C340,14 620,74 960,42 C1190,20 1330,46 1440,34 L1440,76 L0,76 Z"
-          fill="#1B3025"
+          fill="#2A3A2D"
         />
       </svg>
-      <div className="bg-[#1B3025] px-4 py-5 text-center sm:py-6">
-        <p className="font-ui text-xs uppercase tracking-[0.28em] text-[#F7F2E9] sm:text-sm sm:tracking-[0.34em]">
+      <div className="bg-[#2A3A2D] px-4 py-5 text-center sm:py-6">
+        <p className="font-ui text-xs uppercase tracking-[0.28em] text-[#FBF0E7] sm:text-sm sm:tracking-[0.34em]">
           {text}
         </p>
       </div>

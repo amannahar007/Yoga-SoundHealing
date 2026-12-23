@@ -234,9 +234,16 @@ export default function HomePage() {
         </div>
 
         {/* Desktop Curved Organic Hero Mask matching client reference */}
-        <div className="pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:right-0 lg:w-[54%]">
+        <div className="pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:right-0 lg:w-[55%]">
           <div
-            className="relative h-full w-full overflow-hidden shadow-[inset_16px_0_32px_-16px_rgba(247,242,233,0.7)]"
+            className="absolute -left-5 inset-y-0 w-full bg-[#F2E2D5]"
+            style={{
+              borderBottomLeftRadius: "42% 88%",
+              borderTopLeftRadius: "18% 45%",
+            }}
+          />
+          <div
+            className="relative h-full w-full overflow-hidden shadow-[0_18px_36px_-18px_rgba(42,58,45,0.22)]"
             style={{
               borderBottomLeftRadius: "42% 88%",
               borderTopLeftRadius: "18% 45%",
@@ -247,7 +254,7 @@ export default function HomePage() {
               alt="Six Tibetan singing bowls, striker mallet, drum, and floor bolster arranged in the Ojaswani studio"
               width={1280}
               height={720}
-              sizes="54vw"
+              sizes="55vw"
               quality={80}
               priority
               fetchPriority="high"
@@ -258,22 +265,27 @@ export default function HomePage() {
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(247,242,233,0.28) 0%, rgba(247,242,233,0) 28%)",
+                  "linear-gradient(90deg, rgba(247,233,224,0.34) 0%, rgba(247,233,224,0) 30%)",
               }}
             />
           </div>
         </div>
 
-        {/* Soft organic cream wave cutting across the hero bottom */}
+        {/* Soft organic blush-ivory wave cutting across the hero bottom */}
         <svg
-          viewBox="0 0 1440 84"
+          viewBox="0 0 1440 90"
           preserveAspectRatio="none"
           aria-hidden="true"
           className="pointer-events-none relative z-20 -mt-12 block h-12 w-full sm:-mt-16 sm:h-16"
         >
           <path
-            d="M0,48 C280,10 620,82 980,44 C1190,22 1340,36 1440,56 L1440,84 L0,84 Z"
-            fill="#F7F2E9"
+            d="M0,44 C300,6 620,86 980,40 C1190,16 1340,36 1440,58 L1440,90 L0,90 Z"
+            fill="#F2E2D5"
+            fillOpacity="0.85"
+          />
+          <path
+            d="M0,54 C280,14 640,88 990,46 C1200,24 1340,42 1440,62 L1440,90 L0,90 Z"
+            fill="#F8EAE1"
           />
         </svg>
 
@@ -281,29 +293,32 @@ export default function HomePage() {
       </section>
 
       {/* 2. About Me Band */}
-      <section className="section-contain relative overflow-hidden bg-[var(--cream)] pt-6 pb-16 sm:pt-10 sm:pb-20">
+      <section className="section-contain relative overflow-hidden bg-[#F9ECE3] pt-8 pb-16 sm:pt-12 sm:pb-20">
         <LotusLeafWatermark />
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
           <div className="grid items-center gap-10 md:grid-cols-12 md:gap-12">
-            <div className="md:col-span-5">
-              <div className="overflow-hidden rounded-[22px] border border-[var(--border-rule)] bg-[var(--cream-soft)] shadow-[var(--shadow-soft)] aspect-[4/3]">
+            <div className="flex justify-center md:col-span-5 md:justify-start">
+              <div className="w-full max-w-[300px] overflow-hidden rounded-[24px] border-4 border-[#F2E2D5] bg-[#EDE3D4] shadow-[0_18px_36px_-18px_rgba(42,58,45,0.28)] sm:max-w-[330px] aspect-[3/4]">
                 <Image
-                  src="/founder/hero-founder-singing-bowls.webp"
-                  alt="Ojaswani Sharma seated front-facing in meditation posture with seven Tibetan singing bowls and chimes"
-                  width={1280}
-                  height={720}
-                  sizes="(max-width: 767px) 94vw, 420px"
-                  quality={75}
+                  src="/founder/ojaswani-sharma.webp"
+                  alt="Ojaswani Sharma smiling beside a green trailing plant and glowing salt lamp"
+                  width={900}
+                  height={1200}
+                  sizes="(max-width: 767px) 300px, 330px"
+                  quality={82}
                   className="h-full w-full object-cover object-top"
                 />
               </div>
             </div>
 
             <div className="md:col-span-7">
-              <h2 className="font-heading text-4xl font-medium text-[var(--green)] sm:text-[2.65rem]">
+              <p className="font-ui text-[11px] uppercase tracking-[0.22em] text-[var(--green-muted)]">
+                Founder &middot; {siteContent.location.city}
+              </p>
+              <h2 className="mt-2 font-heading text-4xl font-medium text-[var(--green-ink)] sm:text-[2.75rem]">
                 About Me
               </h2>
-              <p className="mt-4 max-w-lg text-base leading-relaxed text-[var(--green)]">
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-[var(--green-ink)]">
                 {founderContent.introductionParagraphs[1]}
               </p>
               <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--green-muted)]">
@@ -312,7 +327,7 @@ export default function HomePage() {
               <div className="mt-6">
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 border-b border-[var(--green)]/40 pb-1 font-ui text-sm font-medium text-[var(--green)] transition-colors hover:border-[var(--green)]"
+                  className="inline-flex items-center gap-2 border-b border-[#2E3C2D]/45 pb-1 font-ui text-sm font-medium text-[#2E3C2D] transition-colors hover:border-[#2E3C2D]"
                 >
                   <span>Know More</span>
                   <svg
@@ -337,18 +352,29 @@ export default function HomePage() {
       </section>
 
       {/* 3. Our Services 6-Card Photo Row */}
-      <section className="section-contain relative bg-[var(--cream-light)]/75 py-14 sm:py-16">
+      <section className="section-contain relative bg-[#FBF0E7] pt-4 pb-16 sm:pb-20">
+        <svg
+          viewBox="0 0 1440 52"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="pointer-events-none -mt-10 mb-8 block h-8 w-full sm:-mt-12 sm:h-11"
+        >
+          <path
+            d="M0,18 C360,52 960,0 1440,34 L1440,52 L0,52 Z"
+            fill="#FBF0E7"
+          />
+        </svg>
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="text-center">
-            <div className="flex justify-center text-[var(--green-muted)]">
+            <div className="flex justify-center text-[#5A6758]">
               <SmallLotusMark className="h-5 w-11" />
             </div>
             <div className="mt-1 flex items-center justify-center gap-4 sm:gap-6">
-              <span className="h-px w-14 bg-[var(--border-rule)] sm:w-28" />
-              <h2 className="font-heading text-3xl font-medium text-[var(--green)] sm:text-[2.45rem]">
+              <span className="h-px w-14 bg-[#D8CBB9] sm:w-28" />
+              <h2 className="font-heading text-3xl font-medium text-[var(--green-ink)] sm:text-[2.45rem]">
                 Our Services
               </h2>
-              <span className="h-px w-14 bg-[var(--border-rule)] sm:w-28" />
+              <span className="h-px w-14 bg-[#D8CBB9] sm:w-28" />
             </div>
             <p className="mt-1.5 text-sm text-[var(--green-muted)]">
               Choose your calm practice
@@ -360,9 +386,9 @@ export default function HomePage() {
               <Link
                 key={card.title}
                 href={card.href}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border-rule)] bg-[var(--cream-light)] shadow-[var(--shadow-card)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent-rule)]"
+                className="group flex flex-col overflow-hidden rounded-[20px] border border-[#E5D8C8] bg-[#EDE3D4] shadow-[0_8px_20px_-14px_rgba(42,58,45,0.22)] transition-all hover:-translate-y-1 hover:border-[#C9B596]"
               >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--cream-soft)]">
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-b-[14px] bg-[#E5D7C7]">
                   <Image
                     src={card.src}
                     alt={card.alt}
@@ -375,7 +401,7 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="flex flex-1 items-center justify-center px-3 py-4 text-center">
-                  <h3 className="font-heading text-[15px] font-medium leading-snug text-[var(--green)] sm:text-base">
+                  <h3 className="font-heading text-[15px] font-medium leading-snug text-[#2E3C2D] sm:text-base">
                     {card.title}
                   </h3>
                 </div>
@@ -398,13 +424,25 @@ export default function HomePage() {
       <section className="section-contain relative overflow-hidden bg-[var(--cream)] py-6 sm:py-8">
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
           <div
-            className="relative overflow-hidden rounded-[30px] border border-[var(--border-rule)]/60 px-6 py-8 sm:px-10 sm:py-10"
+            className="relative overflow-hidden rounded-[32px] border border-[#D4CBB9] px-6 py-8 shadow-[0_12px_28px_-20px_rgba(42,58,45,0.28)] sm:px-10 sm:py-10"
             style={{
               background:
-                "linear-gradient(105deg, #DFDBD0 0%, #EAE4D9 52%, #D7D2C5 100%)",
+                "linear-gradient(108deg, #DCD2C1 0%, #E7DDD0 48%, #CFC7B4 100%)",
             }}
           >
-            <div className="relative z-10 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-[#1B3025]/15">
+            <svg
+              viewBox="0 0 1200 120"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
+            >
+              <path
+                d="M0,78 C240,18 520,118 820,56 C1000,20 1120,38 1200,24 L1200,120 L0,120 Z"
+                fill="#FBF0E7"
+                fillOpacity="0.35"
+              />
+            </svg>
+            <div className="relative z-10 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-[#2A3A2D]/18">
               {benefitsStrip.map((item) => (
                 <div
                   key={item.line2}
@@ -431,9 +469,9 @@ export default function HomePage() {
       {/* 5. Dark Forest Green Rounded CTA Banner */}
       <section className="section-contain bg-[var(--cream)] py-6 pb-14 sm:py-8 sm:pb-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="relative overflow-hidden rounded-[22px] bg-[#24382E] text-[#FCF9F4] shadow-[var(--shadow-soft)]">
+          <div className="relative overflow-hidden rounded-[24px] bg-[#2A3A2D] text-[#FBF0E7] shadow-[0_18px_36px_-18px_rgba(42,58,45,0.45)]">
             <div className="grid items-stretch md:grid-cols-12">
-              <div className="relative min-h-[190px] md:col-span-4">
+              <div className="relative min-h-[195px] md:col-span-4">
                 <Image
                   src="/founder/studio-singing-bowls-wide.webp"
                   alt="Calm outdoor yoga practice framed beside the forest green booking banner"
@@ -449,14 +487,14 @@ export default function HomePage() {
                   className="pointer-events-none absolute inset-0 hidden md:block"
                   style={{
                     background:
-                      "linear-gradient(90deg, rgba(36,56,46,0) 45%, #24382E 100%)",
+                      "linear-gradient(90deg, rgba(42,58,45,0) 42%, #2A3A2D 100%)",
                   }}
                 />
               </div>
 
               <div className="flex flex-col justify-between gap-6 p-7 sm:p-9 md:col-span-8 md:flex-row md:items-center">
                 <div className="max-w-md">
-                  <h2 className="font-heading text-3xl font-medium leading-tight text-[#FCF9F4] sm:text-[2.1rem]">
+                  <h2 className="font-heading text-3xl font-medium leading-tight text-[#FBF0E7] sm:text-[2.15rem]">
                     Ready to Begin Your
                     <br className="hidden sm:block" /> Practice?
                   </h2>
@@ -465,12 +503,12 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                <div className="md:border-l md:border-[#FCF9F4]/25 md:pl-8">
+                <div className="md:border-l md:border-[#FBF0E7]/25 md:pl-8">
                   {generalWhatsApp ? (
                     <TrackedWhatsAppLink
                       href={generalWhatsApp}
                       location="home_banner_cta"
-                      className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#FCF9F4]/70 px-6 py-3 font-ui text-xs tracking-[0.06em] text-[#FCF9F4] transition-colors hover:bg-[#FCF9F4] hover:text-[#1B3025] sm:w-auto"
+                      className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#FBF0E7]/70 px-6 py-3 font-ui text-xs tracking-[0.06em] text-[#FBF0E7] transition-colors hover:bg-[#FBF0E7] hover:text-[#2A3A2D] sm:w-auto"
                     >
                       <WhatsAppIcon className="h-4 w-4" />
                       <span>WhatsApp Booking</span>

@@ -51,7 +51,16 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-rule)]/70 bg-[var(--cream)]/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 sm:py-3.5">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-full overflow-hidden"
+      >
+        <div
+          className="absolute -top-6 right-[14%] h-24 w-[48%] rounded-full opacity-80"
+          style={{ backgroundColor: "var(--blush-sand)" }}
+        />
+      </div>
+      <div className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 sm:py-3.5">
         <Link
           href="/"
           className="inline-flex items-center py-1 pr-3 focus-visible:outline-2"

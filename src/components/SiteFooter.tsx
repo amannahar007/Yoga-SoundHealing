@@ -11,7 +11,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-[#1B3025] text-[#F7F2E9] pb-20 md:pb-0">
+    <footer className="relative overflow-hidden bg-[#2A3A2D] text-[#FBF0E7] pb-20 md:pb-0">
       {/* Subtle botanical bottom accents matching the calm forest footer */}
       <svg
         viewBox="0 0 180 180"
@@ -165,7 +165,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-7 flex flex-col items-center justify-between gap-3 border-t border-[#F7F2E9]/15 pt-5 text-center text-xs text-[#D5CFC2] sm:flex-row sm:text-left">
+        <div className="mt-7 flex flex-col items-center justify-between gap-3 border-t border-[#FBF0E7]/15 pt-5 text-center text-xs text-[#DFD7CA] sm:flex-row sm:text-left">
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-start">
             <span>
               {contact.addressLine ? `${contact.addressLine}, ${location.city}` : location.city}
@@ -198,7 +198,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p className="mt-4 text-center text-[11px] tracking-[0.04em] text-[#BFC4BA]">
+        <p className="mt-4 border-t border-[#FBF0E7]/10 pt-4 text-center text-[11px] tracking-[0.04em] text-[#CBC5B9]">
           &copy; {year} {brand.name}. All Rights Reserved.
         </p>
       </div>

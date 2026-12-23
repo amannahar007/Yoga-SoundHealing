@@ -1,23 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --green: #1B3025;
-  --green-deep: #13231B;
-  --green-forest: #24382E;
-  --green-muted: #4C6155;
-  --cream: #F7F2E9;
-  --cream-soft: #EDE6D8;
-  --cream-light: #FCF9F4;
-  --cream-deep: #E2DACB;
-  --sage-band: #DFDAD0;
-  --border-rule: #DDD4C2;
-  --accent-rule: var(--gold, #C7B28A);
+  /* Exact palette sampled from client reference theme */
+  --green: #2A3A2D;
+  --green-ink: #323A2D;
+  --green-deep: #202E22;
+  --green-forest: #2E3C2D;
+  --green-muted: #4A473F;
+  --cream: #F8EAE1;
+  --cream-soft: #EDE3D4;
+  --cream-light: #FBF0E7;
+  --cream-deep: #E5D7C7;
+  --blush-sand: #F2E2D5;
+  --sage-band: #DCD2C1;
+  --sage-band-mid: #D8CFBE;
+  --border-rule: #E0D3C3;
+  --accent-rule: var(--gold, #C9B596);
   --error: #9B2C2C;
   --radius-control: 9999px;
   --radius-input: 8px;
-  --radius-card: 16px;
-  --shadow-soft: 0 12px 26px -12px rgba(27, 48, 37, 0.14);
-  --shadow-card: 0 4px 16px -6px rgba(27, 48, 37, 0.08);
+  --radius-card: 18px;
+  --shadow-soft: 0 14px 30px -14px rgba(42, 58, 45, 0.16);
+  --shadow-card: 0 6px 18px -10px rgba(42, 58, 45, 0.12);
 }
 
 @layer base {
@@ -39,7 +43,7 @@
   h2,
   h3 {
     font-family: var(--font-heading), Georgia, serif;
-    color: var(--green);
+    color: var(--green-ink);
     letter-spacing: -0.015em;
   }
 
