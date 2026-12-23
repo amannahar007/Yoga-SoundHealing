@@ -67,13 +67,12 @@ Keep users logged in cleanly across hours and browser restarts:
        ```
    - *(Note: Ensure your Supabase Dashboard **URL Configuration -> Site URL** is set to `http://localhost:3000` in staging/local or your live canonical `https://...` domain in production so `{{ .SiteURL }}` matches.)*
 3. **Authentication -> URL Configuration:**
-   - Set **Site URL** to `https://your-canonical-domain` in production (or `https://ojaswanisoundhealing.netlify.app` on staging before custom domain purchase).
+   - Set **Site URL** to `https://your-canonical-domain` in production (or `https://yoga.ojaswani.workers.dev` while hosted on Cloudflare Workers `workers.dev`).
    - Add every required **Redirect URLs** entry:
-     - `https://ojaswanisoundhealing.netlify.app/auth/callback`
-     - `https://ojaswanisoundhealing.netlify.app/**`
-     - `https://deploy-preview-*--ojaswanisoundhealing.netlify.app/auth/callback`
-     - `https://your-canonical-domain/auth/callback` (at launch)
-     - `https://www.your-canonical-domain/auth/callback` (at launch, if www enabled)
+     - `https://yoga.ojaswani.workers.dev/auth/callback`
+     - `https://yoga.ojaswani.workers.dev/**`
+     - `https://your-canonical-domain/auth/callback` (at custom-domain launch)
+     - `https://www.your-canonical-domain/auth/callback` (at custom-domain launch, if www enabled)
      - `http://localhost:3000/auth/callback`
      - `http://localhost:3000/**`
 4. **Optional Phone / SMS Login (`NEXT_PUBLIC_PHONE_LOGIN_ENABLED=1`):**
@@ -116,7 +115,7 @@ Do not use Supabase's default mailer in production.
 Run this check after every staging or production deploy:
 1. Run the non-destructive route, indexing, and sync diagnostic:
    ```powershell
-   npx tsx scripts/verify-live-flow.ts --url=https://ojaswanisoundhealing.netlify.app --check-supabase --trigger-sync
+   npx tsx scripts/verify-live-flow.ts --url=https://yoga.ojaswani.workers.dev --check-supabase --trigger-sync
    ```
 2. On `/join`, submit one real test registration (`full_name`, real inbox `email`, E.164 phone, consent checkbox, health waiver checkbox, Turnstile):
    - Confirm UI reaches the confirmation screen immediately.
@@ -148,12 +147,23 @@ Create two separate Google Sheets (one **Staging** sheet, one **Production** she
 
 ## 7. Indexing Safety, Cloudflare Turnstile & Hosting
 1. **Automatic Indexing Protection:** `src/lib/indexing.ts`, `src/app/robots.ts`, `src/app/layout.tsx`, and `src/middleware.ts` automatically enforce `noindex, nofollow` (`robots.txt` `Disallow: /`, meta `robots`, and `X-Robots-Tag`) whenever `ALLOW_PENDING_CONTENT=1`, Netlify preview context (`deploy-preview` / `branch-deploy`), or a `.netlify.app` host is served. Once `domain.siteUrl` / `domain.canonicalHost` are set, `NEXT_PUBLIC_SITE_URL` matches the custom domain, and `ALLOW_PENDING_CONTENT` is removed, indexing unlocks automatically on the custom domain while requests to `.netlify.app` return a permanent `301` redirect to `https://<canonicalHost>`.
-2. Create Turnstile widgets in Cloudflare (separate Staging and Production keys; add `ojaswanisoundhealing.workers.dev`, `ojaswanisoundhealing.netlify.app`, and your custom domain to allowed hostnames).
-3. **Primary Free Architecture (Cloudflare Free + Oracle Cloud Always Free ARM64):**
-   - See `deploy/cloudflare/TRAFFIC_AND_CACHE.md` for Cloudflare Free DNS, `Full (strict)` SSL, Cache Rules (bypass `/api/*`, `/auth/*`, `/admin`, `/account`, `/checkout`, `/join`, `/healthz`, and `sb-*` cookies; cache `/_next/static/*`, `/products/*`, `/founder/*`, `/brand/*`), Rate Limiting, and HTTP traffic/error alerts.
-   - See `deploy/oci/` (`setup-ubuntu-arm64.sh`, `nginx-ojaswani.conf`, `ojaswani-web.service`, `deploy.sh`, `backup-and-monitor.sh`) for persistent ARM64 Node.js hosting (`VM.Standard.A1.Flex`, zero 512 MB Render OOM, zero 15-min idle spin-down).
-4. **Zero-Server Free Fallback (Netlify Free):** `netlify.toml` keeps production fail-closed while enabling `ALLOW_PENDING_CONTENT=1` for deploy previews/branch previews (commercial use allowed under Netlify Free's 300 credits/mo pool; Vercel Hobby is personal/non-commercial only and requires Vercel Pro for commercial use). Notice `netlify/functions/sync-sheets.ts` automatically runs the 5-minute Sheets sync cron on Netlify.
-5. Configure all variables from `.env.example` in `/opt/ojaswani/.env.production` (or Netlify/Vercel environment variables). Set optional `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_META_PIXEL_ID` only if analytics are wanted; scripts remain blocked until visitors click Accept on the cookie banner.
+2. Create Turnstile widgets in Cloudflare (separate Staging and Production keys; add `yoga.ojaswani.workers.dev` and your custom domain to allowed hostnames).
+3. **Cloudflare Workers Deployment (Worker name: `yoga`, URL: `https://yoga.ojaswani.workers.dev`):**
+   - **Build-time public variables:** Next.js inlines `NEXT_PUBLIC_*` variables at `next build` time into client bundles and static outputs (`sitemap.xml`, `metadataBase`, Open Graph). Provide `NEXT_PUBLIC_SITE_URL=https://yoga.ojaswani.workers.dev`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, and (while client fields remain empty) `ALLOW_PENDING_CONTENT=1` via `.env.production` (gitignored), CI workflow `env:`, or shell env before running `npm run cf:build`. Never commit real values.
+   - **Runtime secrets (Worker server):** Upload all 13 required keys (`ADMIN_EMAILS`, `ALLOW_PENDING_CONTENT`, `CRON_SECRET`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY`, `GOOGLE_SHEETS_ID`, `GOOGLE_SHEETS_TAB_NAME`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `TURNSTILE_SECRET_KEY`) using `npx wrangler secret bulk <temp.json>` (or `npx wrangler secret put <KEY>`). Non-secret public values may alternatively live in `wrangler.jsonc` `vars`, while private keys stay strictly in Cloudflare secrets.
+   - **Deploy command (PowerShell / Windows with Application Control):**
+     ```powershell
+     $env:ALLOW_PENDING_CONTENT="1"
+     $env:NEXT_PUBLIC_SITE_URL="https://yoga.ojaswani.workers.dev"
+     npm run cf:build
+     $env:OPEN_NEXT_DEPLOY="true"
+     npx wrangler deploy
+     ```
+   - **Scheduled Sheets sync on Cloudflare Workers Free:** Point a free external cron (for example cron-job.org every 5 minutes) at `GET https://yoga.ojaswani.workers.dev/api/cron/sync-sheets` with header `Authorization: Bearer <CRON_SECRET>`.
+4. **Optional Alternative Hosting:**
+   - See `deploy/cloudflare/TRAFFIC_AND_CACHE.md` for Cloudflare Free DNS, `Full (strict)` SSL, Cache Rules, and Rate Limiting when paired with a custom domain or Oracle Cloud Always Free VM (`deploy/oci/`).
+   - `netlify.toml` and `netlify/functions/sync-sheets.ts` remain available if deploying to Netlify instead.
+5. Configure optional `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_META_PIXEL_ID` only if analytics are wanted; scripts remain blocked until visitors click Accept on the cookie banner.
 
 ## 8. Verification, Monitoring & Backups
 - **Auth verification script (staging):** Run `npx tsx scripts/verify-auth.ts` against staging credentials.

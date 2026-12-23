@@ -96,11 +96,16 @@ describe("Netlify URL config and indexing safety", () => {
     delete process.env.ALLOW_PENDING_CONTENT;
 
     expect(shouldNoIndexSite("ojaswanisoundhealing.netlify.app")).toBe(true);
-    expect(shouldNoIndexSite("ojaswanisoundhealing.workers.dev")).toBe(true);
+    expect(shouldNoIndexSite("yoga.ojaswani.workers.dev")).toBe(true);
+    expect(shouldNoIndexSite("yoga.amannahar6375.workers.dev")).toBe(true);
     expect(shouldNoIndexSite("ojaswanisoundhealing.pages.dev")).toBe(true);
     expect(shouldNoIndexSite("deploy-preview-1--ojaswanisoundhealing.netlify.app:443")).toBe(
       true
     );
+
+    process.env.NEXT_PUBLIC_SITE_URL = "https://yoga.ojaswani.workers.dev";
+    expect(getPublicSiteUrl()).toBe("https://yoga.ojaswani.workers.dev");
+    delete process.env.NEXT_PUBLIC_SITE_URL;
 
     process.env.CONTEXT = "deploy-preview";
     expect(shouldNoIndexSite("ojaswaniyoga.com")).toBe(true);

@@ -33,3 +33,16 @@ Official full-stack storefront, booking/enquiry platform, and studio dashboard f
    npm run build
    ```
 5. Review `OPERATIONS.md`, `CONTENT_GUIDE.md`, `CLIENT_HANDOFF.md`, and `LAUNCH_CHECKLIST.md` before go-live.
+
+## Cloudflare Workers Deployment (`yoga`)
+The production site deploys to Cloudflare Workers via OpenNext (`wrangler.jsonc` `"name": "yoga"`, target URL `https://yoga.ojaswani.workers.dev` once the account `workers.dev` subdomain is set to `ojaswani`).
+- **Build-time public vars:** Set `NEXT_PUBLIC_SITE_URL=https://yoga.ojaswani.workers.dev`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` in `.env.production` (untracked), CI env, or your shell before running `npm run cf:build`.
+- **Runtime secrets:** Upload all required server keys with `npx wrangler secret bulk <secrets.json>` or `npx wrangler secret put <KEY>` (never commit secret values).
+- **Build & deploy:**
+  ```powershell
+  $env:ALLOW_PENDING_CONTENT="1"
+  $env:NEXT_PUBLIC_SITE_URL="https://yoga.ojaswani.workers.dev"
+  npm run cf:build
+  $env:OPEN_NEXT_DEPLOY="true"
+  npx wrangler deploy
+  ```

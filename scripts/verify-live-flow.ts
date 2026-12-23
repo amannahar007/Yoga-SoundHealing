@@ -4,8 +4,8 @@
  * and optional Supabase unsynced-row SLA (5-minute cron window) without printing PII or secrets.
  *
  * Usage:
- *   npx tsx scripts/verify-live-flow.ts --url=https://ojaswanisoundhealing.netlify.app
- *   npx tsx scripts/verify-live-flow.ts --url=https://ojaswanisoundhealing.netlify.app --check-supabase --trigger-sync
+ *   npx tsx scripts/verify-live-flow.ts --url=https://yoga.ojaswani.workers.dev
+ *   npx tsx scripts/verify-live-flow.ts --url=https://yoga.ojaswani.workers.dev --check-supabase --trigger-sync
  */
 import dotenv from "dotenv";
 import path from "node:path";
