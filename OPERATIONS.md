@@ -155,10 +155,9 @@ Create two separate Google Sheets (one **Staging** sheet, one **Production** she
      ```powershell
      $env:ALLOW_PENDING_CONTENT="1"
      $env:NEXT_PUBLIC_SITE_URL="https://yoga.ojaswani.workers.dev"
-     npm run cf:build
-     $env:OPEN_NEXT_DEPLOY="true"
-     npx wrangler deploy
+     npm run cf:deploy
      ```
+     *(`scripts/cf-deploy.mjs` copies `.open-next/cache` into `.open-next/assets/cdn-cgi/_next_cache` before calling `wrangler deploy` with `OPEN_NEXT_DEPLOY=true`, so all SSG/dynamic detail routes deploy cleanly without requiring local `workerd.exe`.)*
    - **Scheduled Sheets sync on Cloudflare Workers Free:** Point a free external cron (for example cron-job.org every 5 minutes) at `GET https://yoga.ojaswani.workers.dev/api/cron/sync-sheets` with header `Authorization: Bearer <CRON_SECRET>`.
 4. **Optional Alternative Hosting:**
    - See `deploy/cloudflare/TRAFFIC_AND_CACHE.md` for Cloudflare Free DNS, `Full (strict)` SSL, Cache Rules, and Rate Limiting when paired with a custom domain or Oracle Cloud Always Free VM (`deploy/oci/`).

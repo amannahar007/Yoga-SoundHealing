@@ -42,7 +42,5 @@ The production site deploys to Cloudflare Workers via OpenNext (`wrangler.jsonc`
   ```powershell
   $env:ALLOW_PENDING_CONTENT="1"
   $env:NEXT_PUBLIC_SITE_URL="https://yoga.ojaswani.workers.dev"
-  npm run cf:build
-  $env:OPEN_NEXT_DEPLOY="true"
-  npx wrangler deploy
+  npm run cf:deploy
   ```
