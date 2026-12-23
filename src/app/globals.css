@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --green: #0C3124;
-  --green-deep: #09241B;
-  --green-forest: #17382B;
-  --green-muted: #455E51;
-  --cream: #F6F1E7;
-  --cream-soft: #EDE4D3;
-  --cream-light: #FCF9F2;
-  --cream-deep: #E5DBC8;
-  --border-rule: #DED3BD;
+  --green: #1B3025;
+  --green-deep: #13231B;
+  --green-forest: #24382E;
+  --green-muted: #4C6155;
+  --cream: #F7F2E9;
+  --cream-soft: #EDE6D8;
+  --cream-light: #FCF9F4;
+  --cream-deep: #E2DACB;
+  --sage-band: #DFDAD0;
+  --border-rule: #DDD4C2;
   --accent-rule: var(--gold, #C7B28A);
   --error: #9B2C2C;
   --radius-control: 9999px;
   --radius-input: 8px;
   --radius-card: 16px;
-  --shadow-soft: 0 8px 18px -8px rgba(12, 49, 36, 0.08);
-  --shadow-card: 0 2px 8px rgba(12, 49, 36, 0.04);
+  --shadow-soft: 0 12px 26px -12px rgba(27, 48, 37, 0.14);
+  --shadow-card: 0 4px 16px -6px rgba(27, 48, 37, 0.08);
 }
 
 @layer base {
