@@ -63,40 +63,42 @@ describe("Netlify URL config and indexing safety", () => {
 
   it("resolves Netlify production and deploy-preview origins cleanly while rejecting spoofed hosts", () => {
     process.env.CONTEXT = "production";
-    process.env.URL = "https://ojaswaniyogasoundhealing.netlify.app";
-    expect(getPublicSiteUrl()).toBe("https://ojaswaniyogasoundhealing.netlify.app");
+    process.env.URL = "https://ojaswanisoundhealing.netlify.app";
+    expect(getPublicSiteUrl()).toBe("https://ojaswanisoundhealing.netlify.app");
 
     const trustedProdReq = new Request(
-      "https://ojaswaniyogasoundhealing.netlify.app/api/auth/send-otp",
+      "https://ojaswanisoundhealing.netlify.app/api/auth/send-otp",
       { method: "POST" }
     );
     expect(resolveRequestOrigin(trustedProdReq)).toBe(
-      "https://ojaswaniyogasoundhealing.netlify.app"
+      "https://ojaswanisoundhealing.netlify.app"
     );
 
     const spoofedReq = new Request("https://evil.example/api/auth/send-otp", {
       method: "POST",
     });
     expect(resolveRequestOrigin(spoofedReq)).toBe(
-      "https://ojaswaniyogasoundhealing.netlify.app"
+      "https://ojaswanisoundhealing.netlify.app"
     );
 
     process.env.CONTEXT = "deploy-preview";
     process.env.DEPLOY_PRIME_URL =
-      "https://deploy-preview-4--ojaswaniyogasoundhealing.netlify.app";
-    process.env.NEXT_PUBLIC_SITE_URL = "https://ojaswaniyogasoundhealing.netlify.app";
+      "https://deploy-preview-4--ojaswanisoundhealing.netlify.app";
+    process.env.NEXT_PUBLIC_SITE_URL = "https://ojaswanisoundhealing.netlify.app";
     expect(getPublicSiteUrl()).toBe(
-      "https://deploy-preview-4--ojaswaniyogasoundhealing.netlify.app"
+      "https://deploy-preview-4--ojaswanisoundhealing.netlify.app"
     );
   });
 
-  it("forces noindex when ALLOW_PENDING_CONTENT=1, preview context, or .netlify.app host, and disables on custom domain launch", () => {
+  it("forces noindex when ALLOW_PENDING_CONTENT=1, preview context, or staging host, and disables on custom domain launch", () => {
     process.env.ALLOW_PENDING_CONTENT = "1";
     expect(shouldNoIndexSite("ojaswaniyoga.com")).toBe(true);
     delete process.env.ALLOW_PENDING_CONTENT;
 
-    expect(shouldNoIndexSite("ojaswaniyogasoundhealing.netlify.app")).toBe(true);
-    expect(shouldNoIndexSite("deploy-preview-1--ojaswaniyogasoundhealing.netlify.app:443")).toBe(
+    expect(shouldNoIndexSite("ojaswanisoundhealing.netlify.app")).toBe(true);
+    expect(shouldNoIndexSite("ojaswanisoundhealing.workers.dev")).toBe(true);
+    expect(shouldNoIndexSite("ojaswanisoundhealing.pages.dev")).toBe(true);
+    expect(shouldNoIndexSite("deploy-preview-1--ojaswanisoundhealing.netlify.app:443")).toBe(
       true
     );
 
@@ -116,7 +118,7 @@ describe("Netlify URL config and indexing safety", () => {
     process.env.ALLOW_PENDING_CONTENT = "1";
     expect(
       getPostLaunchNetlifyRedirectUrl({
-        host: "ojaswaniyogasoundhealing.netlify.app",
+        host: "ojaswanisoundhealing.netlify.app",
         pathname: "/services",
         search: "?mode=online",
       })
@@ -126,7 +128,7 @@ describe("Netlify URL config and indexing safety", () => {
     process.env.CONTEXT = "deploy-preview";
     expect(
       getPostLaunchNetlifyRedirectUrl({
-        host: "deploy-preview-2--ojaswaniyogasoundhealing.netlify.app",
+        host: "deploy-preview-2--ojaswanisoundhealing.netlify.app",
         pathname: "/services",
         search: "",
       })
@@ -135,7 +137,7 @@ describe("Netlify URL config and indexing safety", () => {
     process.env.CONTEXT = "production";
     expect(
       getPostLaunchNetlifyRedirectUrl({
-        host: "ojaswaniyogasoundhealing.netlify.app",
+        host: "ojaswanisoundhealing.netlify.app",
         pathname: "/services",
         search: "?mode=online",
       })
@@ -163,7 +165,7 @@ describe("Netlify URL config and indexing safety", () => {
 
     delete process.env.ALLOW_PENDING_CONTENT;
     mockHeaderGet.mockImplementation((name) =>
-      name === "host" ? "ojaswaniyogasoundhealing.netlify.app" : null
+      name === "host" ? "ojaswanisoundhealing.netlify.app" : null
     );
     const netlifyRobots = await robots();
     expect(netlifyRobots.rules).toEqual([{ userAgent: "*", disallow: "/" }]);

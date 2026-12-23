@@ -11,7 +11,7 @@ Before removing `ALLOW_PENDING_CONTENT=1` and launching publicly in production, 
 - [ ] **Reference pricing substantiation ("Needs client confirmation"):** Written confirmation that the struck-through prior fees shown on `Sound Healing TTC` (`₹35,000` -> `₹24,000`) and `Self Healing Course` (`₹24,000` -> `₹16,000`) were genuinely offered/charged previously, in compliance with consumer-protection rules on reference pricing.
 
 ## 2. Shop Inventory, Shipping & GST (`content/shop.ts`, `content/site.ts`)
-- [ ] **Product catalogue pricing & photos:** Confirm retail prices (`priceInr`, optional verified `compareAtInr`), item descriptions, clothing sizes/variants, and real product photography (`public/photos/`).
+- [ ] **Product catalogue pricing & photos:** Confirm retail prices (`priceInr`, optional verified `compareAtInr`), item descriptions, and real product photography (`public/photos/`).
 - [ ] **Shipping configuration (`siteContent.shipping`):** Delivery coverage (`serviceablePinCodes`), flat shipping rate (`flatFeeInr`), free shipping threshold (`freeAboveInr`), processing days, delivery window, and return window days. Physical `"Buy Now"` stays hidden until `shipping.configured = true`.
 - [ ] **GST details (`siteContent.gst`):** GST registration applicability, `GSTIN`, HSN/SAC codes if taxable, and registered state details.
 - [ ] **Digital downloadable files (`digitalStoragePath`):** Final PDF e-books, workbooks, and MP3/M4A audio files ready to upload to the private Supabase `digital-products` Storage bucket before toggling `buyEnabled: true`.

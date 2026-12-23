@@ -240,7 +240,7 @@ export default function HomePage() {
       id: "shop",
       title: "Shop",
       description:
-        "Yoga props, OJASWANI own-collection apparel, singing bowls, journals, and digital guides.",
+        "Yoga props, singing bowls, meditation journals, gift hampers, and digital guides.",
       href: "/shop",
       cta: "Browse Shop",
     },

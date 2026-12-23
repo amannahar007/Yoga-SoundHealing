@@ -8,7 +8,7 @@ interface ShopCategoryCardProps {
   variant: "home" | "shop";
 }
 
-/** Shared card for the 6-category shop grids on `/` and `/shop`. */
+/** Shared card for the shop category grids on `/` and `/shop`. */
 export function ShopCategoryCard({ category, variant }: ShopCategoryCardProps) {
   const isHome = variant === "home";
 

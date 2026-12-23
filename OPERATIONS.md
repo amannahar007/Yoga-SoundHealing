@@ -67,11 +67,11 @@ Keep users logged in cleanly across hours and browser restarts:
        ```
    - *(Note: Ensure your Supabase Dashboard **URL Configuration -> Site URL** is set to `http://localhost:3000` in staging/local or your live canonical `https://...` domain in production so `{{ .SiteURL }}` matches.)*
 3. **Authentication -> URL Configuration:**
-   - Set **Site URL** to `https://your-canonical-domain` in production (or `https://ojaswaniyogasoundhealing.netlify.app` on staging before custom domain purchase).
+   - Set **Site URL** to `https://your-canonical-domain` in production (or `https://ojaswanisoundhealing.netlify.app` on staging before custom domain purchase).
    - Add every required **Redirect URLs** entry:
-     - `https://ojaswaniyogasoundhealing.netlify.app/auth/callback`
-     - `https://ojaswaniyogasoundhealing.netlify.app/**`
-     - `https://deploy-preview-*--ojaswaniyogasoundhealing.netlify.app/auth/callback`
+     - `https://ojaswanisoundhealing.netlify.app/auth/callback`
+     - `https://ojaswanisoundhealing.netlify.app/**`
+     - `https://deploy-preview-*--ojaswanisoundhealing.netlify.app/auth/callback`
      - `https://your-canonical-domain/auth/callback` (at launch)
      - `https://www.your-canonical-domain/auth/callback` (at launch, if www enabled)
      - `http://localhost:3000/auth/callback`
@@ -116,7 +116,7 @@ Do not use Supabase's default mailer in production.
 Run this check after every staging or production deploy:
 1. Run the non-destructive route, indexing, and sync diagnostic:
    ```powershell
-   npx tsx scripts/verify-live-flow.ts --url=https://ojaswaniyogasoundhealing.netlify.app --check-supabase --trigger-sync
+   npx tsx scripts/verify-live-flow.ts --url=https://ojaswanisoundhealing.netlify.app --check-supabase --trigger-sync
    ```
 2. On `/join`, submit one real test registration (`full_name`, real inbox `email`, E.164 phone, consent checkbox, health waiver checkbox, Turnstile):
    - Confirm UI reaches the confirmation screen immediately.
@@ -148,7 +148,7 @@ Create two separate Google Sheets (one **Staging** sheet, one **Production** she
 
 ## 7. Indexing Safety, Cloudflare Turnstile & Hosting
 1. **Automatic Indexing Protection:** `src/lib/indexing.ts`, `src/app/robots.ts`, `src/app/layout.tsx`, and `src/middleware.ts` automatically enforce `noindex, nofollow` (`robots.txt` `Disallow: /`, meta `robots`, and `X-Robots-Tag`) whenever `ALLOW_PENDING_CONTENT=1`, Netlify preview context (`deploy-preview` / `branch-deploy`), or a `.netlify.app` host is served. Once `domain.siteUrl` / `domain.canonicalHost` are set, `NEXT_PUBLIC_SITE_URL` matches the custom domain, and `ALLOW_PENDING_CONTENT` is removed, indexing unlocks automatically on the custom domain while requests to `.netlify.app` return a permanent `301` redirect to `https://<canonicalHost>`.
-2. Create Turnstile widgets in Cloudflare (separate Staging and Production keys; add `ojaswaniyogasoundhealing.netlify.app` and your custom domain to allowed hostnames).
+2. Create Turnstile widgets in Cloudflare (separate Staging and Production keys; add `ojaswanisoundhealing.workers.dev`, `ojaswanisoundhealing.netlify.app`, and your custom domain to allowed hostnames).
 3. **Primary Free Architecture (Cloudflare Free + Oracle Cloud Always Free ARM64):**
    - See `deploy/cloudflare/TRAFFIC_AND_CACHE.md` for Cloudflare Free DNS, `Full (strict)` SSL, Cache Rules (bypass `/api/*`, `/auth/*`, `/admin`, `/account`, `/checkout`, `/join`, `/healthz`, and `sb-*` cookies; cache `/_next/static/*`, `/products/*`, `/founder/*`, `/brand/*`), Rate Limiting, and HTTP traffic/error alerts.
    - See `deploy/oci/` (`setup-ubuntu-arm64.sh`, `nginx-ojaswani.conf`, `ojaswani-web.service`, `deploy.sh`, `backup-and-monitor.sh`) for persistent ARM64 Node.js hosting (`VM.Standard.A1.Flex`, zero 512 MB Render OOM, zero 15-min idle spin-down).

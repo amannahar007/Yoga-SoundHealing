@@ -21,6 +21,9 @@ npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
 .vercel
+.open-next/
+.wrangler/
+.dev.vars
 coverage/
 lighthouse-report*
 *.tsbuildinfo

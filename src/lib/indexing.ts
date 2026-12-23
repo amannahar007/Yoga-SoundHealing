@@ -39,7 +39,9 @@ export function isStagingOrPreviewHost(rawHostOrUrl?: string | null): boolean {
   return (
     host.endsWith(".netlify.app") ||
     host.endsWith(".netlify.live") ||
-    host.endsWith(".vercel.app")
+    host.endsWith(".vercel.app") ||
+    host.endsWith(".workers.dev") ||
+    host.endsWith(".pages.dev")
   );
 }
 

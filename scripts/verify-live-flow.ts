@@ -4,8 +4,8 @@
  * and optional Supabase unsynced-row SLA (5-minute cron window) without printing PII or secrets.
  *
  * Usage:
- *   npx tsx scripts/verify-live-flow.ts --url=https://ojaswaniyogasoundhealing.netlify.app
- *   npx tsx scripts/verify-live-flow.ts --url=https://ojaswaniyogasoundhealing.netlify.app --check-supabase --trigger-sync
+ *   npx tsx scripts/verify-live-flow.ts --url=https://ojaswanisoundhealing.netlify.app
+ *   npx tsx scripts/verify-live-flow.ts --url=https://ojaswanisoundhealing.netlify.app --check-supabase --trigger-sync
  */
 import dotenv from "dotenv";
 import path from "node:path";
@@ -34,7 +34,11 @@ async function main() {
   }
 
   const baseUrl = rawUrl.replace(/\/+$/, "");
-  const isNetlifyHost = new URL(baseUrl).hostname.toLowerCase().endsWith(".netlify.app");
+  const host = new URL(baseUrl).hostname.toLowerCase();
+  const isStagingHost =
+    host.endsWith(".netlify.app") ||
+    host.endsWith(".workers.dev") ||
+    host.endsWith(".pages.dev");
   let failures = 0;
 
   function record(pass: boolean, label: string, detail: string) {
@@ -64,7 +68,7 @@ async function main() {
       hygiene.length ? `HTTP ${res.status}, issues: ${hygiene.join(", ")}` : `HTTP ${res.status}`
     );
 
-    if (route === "/" && isNetlifyHost) {
+    if (route === "/" && isStagingHost) {
       const xRobots = (res.headers.get("x-robots-tag") ?? "").toLowerCase();
       record(
         xRobots.includes("noindex"),
@@ -77,10 +81,10 @@ async function main() {
   // 2. Robots.txt and sitemap.xml checks
   const robotsRes = await fetch(`${baseUrl}/robots.txt`);
   const robotsText = await robotsRes.text();
-  if (isNetlifyHost) {
+  if (isStagingHost) {
     record(
       robotsRes.status === 200 && robotsText.includes("Disallow: /"),
-      "/robots.txt blocks indexing on .netlify.app",
+      "/robots.txt blocks indexing on staging host",
       `HTTP ${robotsRes.status}`
     );
   } else {

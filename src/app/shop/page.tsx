@@ -13,12 +13,12 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Yoga Props & Wellness Store",
   description:
-    "Browse yoga mats and props, OJASWANI own-collection apparel, singing bowls, meditation journals, gift hampers, and digital guides from our Rajkot studio.",
+    "Browse yoga mats and props, Tibetan singing bowls, meditation journals, curated wellness gift hampers, and digital guides from our Rajkot studio online.",
   alternates: { canonical: "/shop" },
   openGraph: {
     title: `Yoga Props & Wellness Store | ${siteContent.brand.name}`,
     description:
-      "Browse yoga mats and props, OJASWANI own-collection apparel, singing bowls, meditation journals, gift hampers, and digital guides from our Rajkot studio.",
+      "Browse yoga mats and props, Tibetan singing bowls, meditation journals, curated wellness gift hampers, and digital guides from our Rajkot studio online.",
     url: "/shop",
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
@@ -48,9 +48,8 @@ export default function ShopPage() {
           </p>
           <h1 className="mt-3 text-4xl font-medium sm:text-5xl">OJASWANI Shop</h1>
           <p className="mt-4 text-base text-[var(--green-muted)]">
-            Browse yoga props, OJASWANI clothing (our own collection), sound instruments,
-            meditation essentials, curated hampers, and digital guides. Enquire directly on WhatsApp
-            for pricing and availability.
+            Browse yoga props, sound instruments, meditation essentials, curated hampers, and
+            digital guides. Enquire directly on WhatsApp for pricing and availability.
           </p>
         </div>
 
