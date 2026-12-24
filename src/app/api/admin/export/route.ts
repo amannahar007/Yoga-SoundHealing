@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { logError } from "@/lib/logger";
 import { isAllowlistedAdmin } from "@/lib/security/admin-auth";
-import { buildAdminExportWorkbookBuffer } from "@/lib/sheets/excel-export";
 import { getSupabasePublicConfig } from "@/lib/supabase/config";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { getSupabaseServiceClient } from "@/lib/supabase/service";
@@ -55,6 +54,7 @@ export async function GET() {
         service.from("profiles").select("*").order("created_at", { ascending: false }).limit(MAX_EXPORT_ROWS),
       ]);
 
+    const { buildAdminExportWorkbookBuffer } = await import("@/lib/sheets/excel-export");
     const buffer = await buildAdminExportWorkbookBuffer({
       members: (data ?? []) as MemberRow[],
       enquiries: (enquiriesData ?? []) as EnquiryRow[],
