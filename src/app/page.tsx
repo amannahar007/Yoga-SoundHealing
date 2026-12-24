@@ -126,8 +126,8 @@ const featuredServiceCards = [
   {
     title: "Singing Bowl Sessions",
     href: "/services/sound-healing/singing-bowl-relaxation-sessions",
-    src: "/founder/studio-sound-setup.webp",
-    alt: "Tibetan singing bowls, mallet, and floor bolster inside the Ojaswani studio",
+    src: "/founder/singing-bowls-collection.webp",
+    alt: "Seven hammered Tibetan singing bowls, crystal bowl, rainstick, chimes, bells, and mallets arranged for singing bowl sessions",
   },
   {
     title: "Meditation Sessions",
@@ -255,7 +255,7 @@ export default function HomePage() {
               width={1280}
               height={720}
               sizes="55vw"
-              quality={80}
+              quality={75}
               priority
               fetchPriority="high"
               className="h-full w-full object-cover object-[35%_52%]"
@@ -305,7 +305,7 @@ export default function HomePage() {
                   width={900}
                   height={1200}
                   sizes="(max-width: 767px) 300px, 330px"
-                  quality={82}
+                  quality={75}
                   className="h-full w-full object-cover object-top"
                 />
               </div>
