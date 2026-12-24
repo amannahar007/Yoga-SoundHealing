@@ -220,15 +220,15 @@ export default function HomePage() {
           <div className="relative z-10 mt-8 lg:hidden">
             <div className="overflow-hidden rounded-[24px] border border-[var(--border-rule)] bg-[var(--cream-soft)] shadow-[var(--shadow-soft)] aspect-[16/10]">
               <Image
-                src="/founder/studio-sound-setup.webp"
-                alt="Six Tibetan singing bowls, striker mallet, drum, and floor bolster arranged in the Ojaswani studio"
+                src="/founder/hero-founder-singing-bowls.webp"
+                alt="Ojaswani Sharma seated between green plants with Tibetan singing bowls, chimes, and sound healing instruments"
                 width={1280}
                 height={720}
                 sizes="94vw"
                 quality={75}
                 priority
                 fetchPriority="high"
-                className="h-full w-full object-cover object-center"
+                className="h-full w-full object-cover object-[50%_65%]"
               />
             </div>
           </div>
@@ -251,15 +251,15 @@ export default function HomePage() {
             }}
           >
             <Image
-              src="/founder/studio-sound-setup.webp"
-              alt="Six Tibetan singing bowls, striker mallet, drum, and floor bolster arranged in the Ojaswani studio"
+              src="/founder/hero-founder-singing-bowls.webp"
+              alt="Ojaswani Sharma seated between green plants with Tibetan singing bowls, chimes, and sound healing instruments"
               width={1280}
               height={720}
               sizes="55vw"
               quality={75}
               priority
               fetchPriority="high"
-              className="h-full w-full object-cover object-[35%_52%]"
+              className="h-full w-full object-cover object-[48%_68%]"
             />
             <div
               aria-hidden="true"
