@@ -30,7 +30,7 @@
     "@supabase/supabase-js": "^2.120.0",
     "exceljs": "^4.4.0",
     "google-auth-library": "^9.15.1",
-    "next": "^15.5.31",
+    "next": "^16.5.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "zod": "^4.6.7"
