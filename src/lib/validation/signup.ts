@@ -57,10 +57,10 @@ export const signupFormSchema = z
         "Please select a valid available class."
       ),
     preferredMode: z.enum(PREFERRED_MODES, {
-      errorMap: () => ({ message: "Please choose your preferred mode." }),
+      error: "Please choose your preferred mode.",
     }),
     registeringFor: z.enum(REGISTERING_FOR_OPTIONS, {
-      errorMap: () => ({ message: "Please indicate who you are registering." }),
+      error: "Please indicate who you are registering.",
     }),
     childName: z.string().trim().optional().default(""),
     childAge: z
@@ -68,14 +68,10 @@ export const signupFormSchema = z
       .optional(),
     parentConsent: z.boolean().optional().default(false),
     waiverAccepted: z.literal(true, {
-      errorMap: () => ({
-        message: "Please confirm the health and safety acknowledgement to continue.",
-      }),
+      error: "Please confirm the health and safety acknowledgement to continue.",
     }),
     consent: z.literal(true, {
-      errorMap: () => ({
-        message: "You must accept the Privacy Policy and Terms of Service to continue.",
-      }),
+      error: "You must accept the Privacy Policy and Terms of Service to continue.",
     }),
     turnstileToken: z.string().trim().min(1, "Please complete the verification check."),
   })
@@ -83,13 +79,13 @@ export const signupFormSchema = z
     if (data.registeringFor === "My child") {
       if (!data.childName || data.childName.length < 2 || data.childName.length > 100) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           path: ["childName"],
           message: "Child's name must be between 2 and 100 characters.",
         });
       } else if (/[\u0000-\u001F\u007F]/.test(data.childName)) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           path: ["childName"],
           message: "Child's name contains invalid characters.",
         });
@@ -104,7 +100,7 @@ export const signupFormSchema = z
 
       if (!Number.isInteger(ageNum) || ageNum < 3 || ageNum > 17) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           path: ["childAge"],
           message: "Please enter a valid child age between 3 and 17 years.",
         });
@@ -112,7 +108,7 @@ export const signupFormSchema = z
 
       if (data.parentConsent !== true) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           path: ["parentConsent"],
           message: "Parental consent is required when registering a child.",
         });
