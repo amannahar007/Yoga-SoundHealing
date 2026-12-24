@@ -45,7 +45,7 @@ jobs:
         run: |
           tar -czf backup.tar.gz backups/
           openssl enc -aes-256-cbc -pbkdf2 -salt -in backup.tar.gz -out backup.tar.gz.enc -pass env:BACKUP_PASSPHRASE
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: encrypted-members-backup-${{ github.run_id }}
           path: backup.tar.gz.enc
