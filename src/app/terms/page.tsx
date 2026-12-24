@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { siteContent } from "@content/site";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
+  title: "Terms & Health Safety Notice",
   description:
-    "Terms of Service, health acknowledgement, and safety notice for Ojaswani Yoga & Soundhealing in Rajkot.",
+    "Review session participation terms, health and safety acknowledgements, relaxation disclaimers, and Rajkot jurisdiction terms for Ojaswani Yoga & Soundhealing.",
   alternates: {
     canonical: "/terms",
   },
   openGraph: {
-    title: `Terms of Service | ${siteContent.brand.name}`,
+    title: `Terms & Health Safety Notice | ${siteContent.brand.name}`,
     description:
-      "Terms of Service, health acknowledgement, and safety notice for Ojaswani Yoga & Soundhealing in Rajkot.",
+      "Review session participation terms, health and safety acknowledgements, relaxation disclaimers, and Rajkot jurisdiction terms for Ojaswani Yoga & Soundhealing.",
     url: "/terms",
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
-  const { brand, legal, location } = siteContent;
+  const { brand, contact, legal, location } = siteContent;
   const entityDisplay = legal.entityName || brand.name;
 
   return (
@@ -85,6 +86,28 @@ export default function TermsPage() {
             These Terms of Service are governed by the laws of India. Any dispute arising in
             connection with these terms or class participation is subject to the exclusive
             jurisdiction of the courts in {location.city}, {location.state}.
+          </p>
+          <p className="mt-3">
+            Data handling and retention details are described in our{" "}
+            <Link
+              href="/privacy"
+              className="underline decoration-[var(--accent-rule)] underline-offset-4"
+            >
+              Privacy Policy
+            </Link>
+            {contact.email ? (
+              <>
+                {" "}
+                or by contacting{" "}
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="underline decoration-[var(--accent-rule)] underline-offset-4"
+                >
+                  {contact.email}
+                </a>
+              </>
+            ) : null}
+            .
           </p>
         </section>
       </div>

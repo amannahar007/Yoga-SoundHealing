@@ -4,6 +4,7 @@ import { siteContent } from "@content/site";
 interface BrandLogoProps {
   variant?: "header" | "footer" | "mark";
   priority?: boolean;
+  inverted?: boolean;
 }
 
 /**
@@ -11,7 +12,11 @@ interface BrandLogoProps {
  * Mobile header (< 640px) switches to the lotus + OJASWANI lockup so small taglines
  * never compress below legibility.
  */
-export function BrandLogo({ variant = "header", priority = false }: BrandLogoProps) {
+export function BrandLogo({
+  variant = "header",
+  priority = false,
+  inverted = false,
+}: BrandLogoProps) {
   if (variant === "mark") {
     return (
       <Image
@@ -19,7 +24,7 @@ export function BrandLogo({ variant = "header", priority = false }: BrandLogoPro
         alt={siteContent.brand.logoAlt}
         width={96}
         height={96}
-        className="h-14 w-14 object-contain"
+        className={`h-14 w-14 object-contain${inverted ? " brightness-0 invert" : ""}`}
         priority={priority}
       />
     );
@@ -33,7 +38,7 @@ export function BrandLogo({ variant = "header", priority = false }: BrandLogoPro
           alt={siteContent.brand.logoAlt}
           width={313}
           height={59}
-          className="h-auto w-[240px] sm:w-[290px]"
+          className={`h-auto w-[210px] sm:w-[235px]${inverted ? " brightness-0 invert" : ""}`}
           priority={priority}
         />
       </div>

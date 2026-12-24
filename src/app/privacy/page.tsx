@@ -5,16 +5,16 @@ import { siteContent } from "@content/site";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  title: "Privacy Policy & Data Notice",
   description:
-    "Privacy Policy and DPDP Act 2023 notice for Ojaswani Yoga & Soundhealing.",
+    "Read how Ojaswani Yoga & Soundhealing in Rajkot collects, stores, and protects registration details under India's Digital Personal Data Protection Act 2023.",
   alternates: {
     canonical: "/privacy",
   },
   openGraph: {
-    title: `Privacy Policy | ${siteContent.brand.name}`,
+    title: `Privacy Policy & Data Notice | ${siteContent.brand.name}`,
     description:
-      "Privacy Policy and DPDP Act 2023 notice for Ojaswani Yoga & Soundhealing.",
+      "Read how Ojaswani Yoga & Soundhealing in Rajkot collects, stores, and protects registration details under India's Digital Personal Data Protection Act 2023.",
     url: "/privacy",
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],

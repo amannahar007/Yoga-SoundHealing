@@ -18,48 +18,62 @@ export function HeroWaveArcs() {
         strokeWidth="1.4"
         strokeOpacity="0.7"
       />
-      <path
-        d="M370 520 C 370 370, 505 235, 750 235"
-        stroke="var(--accent-rule)"
-        strokeWidth="1"
-        strokeOpacity="0.35"
-      />
     </svg>
   );
 }
 
-export function BotanicalCornerAccent() {
+export function BotanicalCornerAccent({
+  side = "right",
+  className = "",
+}: {
+  side?: "left" | "right";
+  className?: string;
+}) {
   return (
     <svg
       viewBox="0 0 180 220"
       fill="none"
       aria-hidden="true"
-      className="pointer-events-none absolute -right-4 top-4 hidden h-44 w-36 text-[var(--green-muted)] opacity-20 md:block"
+      className={`pointer-events-none absolute hidden md:block text-[#5A6F5E] ${
+        side === "left" ? "-left-6 scale-x-[-1]" : "-right-4"
+      } ${className}`}
     >
       <path
-        d="M155 190 C 145 120, 115 65, 60 22"
+        d="M155 198 C 144 126, 114 68, 56 22"
         stroke="currentColor"
-        strokeWidth="1.4"
+        strokeWidth="1.3"
         strokeLinecap="round"
+        strokeOpacity="0.45"
       />
       <path
-        d="M126 116 C 95 112, 74 96, 68 74 C 95 74, 118 92, 126 116 Z"
+        d="M128 118 C 96 114, 72 96, 66 72 C 95 72, 119 91, 128 118 Z"
         stroke="currentColor"
-        strokeWidth="1.2"
+        strokeWidth="1.1"
+        strokeOpacity="0.42"
         fill="currentColor"
-        fillOpacity="0.12"
+        fillOpacity="0.18"
       />
       <path
-        d="M142 146 C 110 146, 88 132, 82 110 C 110 108, 132 124, 142 146 Z"
+        d="M144 152 C 109 152, 85 135, 79 112 C 108 110, 133 128, 144 152 Z"
         stroke="currentColor"
-        strokeWidth="1.2"
+        strokeWidth="1.1"
+        strokeOpacity="0.42"
         fill="currentColor"
-        fillOpacity="0.12"
+        fillOpacity="0.18"
       />
       <path
-        d="M98 76 C 72 68, 56 52, 54 32 C 78 36, 94 52, 98 76 Z"
+        d="M98 76 C 72 68, 55 51, 52 30 C 78 34, 94 50, 98 76 Z"
         stroke="currentColor"
-        strokeWidth="1.2"
+        strokeWidth="1.1"
+        strokeOpacity="0.42"
+        fill="currentColor"
+        fillOpacity="0.16"
+      />
+      <path
+        d="M148 92 C 165 78, 174 56, 174 36 C 156 44, 144 64, 148 92 Z"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeOpacity="0.34"
         fill="currentColor"
         fillOpacity="0.12"
       />
@@ -67,111 +81,112 @@ export function BotanicalCornerAccent() {
   );
 }
 
-export function SoundBowlIllustration() {
+export function LotusLeafWatermark() {
   return (
     <svg
-      viewBox="0 0 280 220"
+      viewBox="0 0 280 280"
       fill="none"
       aria-hidden="true"
-      className="mx-auto h-auto w-full max-w-[260px]"
+      className="pointer-events-none absolute -right-10 bottom-4 hidden h-64 w-64 text-[#708172] lg:block"
     >
-      {/* Acoustic harmonic rings */}
-      <circle
-        cx="140"
-        cy="96"
-        r="92"
-        stroke="#C7B28A"
-        strokeOpacity="0.18"
-        strokeWidth="1"
-      />
-      <circle
-        cx="140"
-        cy="96"
-        r="68"
-        stroke="#C7B28A"
-        strokeOpacity="0.28"
-        strokeWidth="1"
-      />
-      <circle
-        cx="140"
-        cy="96"
-        r="46"
-        stroke="#EDE4D3"
-        strokeOpacity="0.22"
-        strokeWidth="1"
-      />
-
-      {/* Wooden striker mallet leaning across rim */}
+      {/* Subtle lotus blossom outline */}
+      <g stroke="currentColor" strokeOpacity="0.22" strokeWidth="1.3">
+        <path d="M140 52 C164 82, 168 122, 140 156 C112 122, 116 82, 140 52 Z" />
+        <path d="M140 156 C100 138, 72 104, 80 68 C108 82, 128 118, 140 156 Z" />
+        <path d="M140 156 C180 138, 208 104, 200 68 C172 82, 152 118, 140 156 Z" />
+        <path d="M140 156 C86 154, 48 134, 42 102 C76 106, 112 126, 140 156 Z" />
+        <path d="M140 156 C194 154, 232 134, 238 102 C204 106, 168 126, 140 156 Z" />
+      </g>
+      {/* Lower sage stem and leaves */}
       <path
-        d="M162 46 L 194 94"
-        stroke="#C7B28A"
-        strokeWidth="10"
+        d="M210 264 C192 222, 166 196, 134 176"
+        stroke="currentColor"
+        strokeOpacity="0.32"
+        strokeWidth="1.3"
         strokeLinecap="round"
       />
       <path
-        d="M162 46 L 194 94"
-        stroke="#EFE5CF"
-        strokeOpacity="0.45"
-        strokeWidth="3"
-        strokeLinecap="round"
+        d="M178 214 C150 218, 126 208, 116 190 C142 184, 166 194, 178 214 Z"
+        fill="currentColor"
+        fillOpacity="0.14"
+        stroke="currentColor"
+        strokeOpacity="0.32"
+        strokeWidth="1"
       />
-
-      {/* Singing bowl body */}
       <path
-        d="M66 98 H214 C212 144, 182 164, 140 164 C98 164, 68 144, 66 98 Z"
-        fill="#234838"
-        stroke="#C7B28A"
-        strokeWidth="1.8"
-      />
-      <ellipse
-        cx="140"
-        cy="98"
-        rx="74"
-        ry="12"
-        fill="#1B3C2E"
-        stroke="#DEC89E"
-        strokeWidth="1.6"
-      />
-      <ellipse
-        cx="140"
-        cy="98"
-        rx="58"
-        ry="6.5"
-        stroke="#C7B28A"
-        strokeOpacity="0.45"
+        d="M196 238 C222 226, 240 206, 246 184 C222 188, 204 208, 196 238 Z"
+        fill="currentColor"
+        fillOpacity="0.16"
+        stroke="currentColor"
+        strokeOpacity="0.32"
         strokeWidth="1"
-      />
-
-      {/* Rim engraving & meditation cushion beneath */}
-      <path
-        d="M84 128 C 110 140, 170 140, 196 128"
-        stroke="#C7B28A"
-        strokeOpacity="0.4"
-        strokeWidth="1"
-      />
-      <rect
-        x="84"
-        y="164"
-        width="112"
-        height="16"
-        rx="8"
-        fill="#0F291E"
-        stroke="#C7B28A"
-        strokeOpacity="0.45"
-        strokeWidth="1.2"
-      />
-      <line
-        x1="96"
-        y1="172"
-        x2="184"
-        y2="172"
-        stroke="#C7B28A"
-        strokeOpacity="0.3"
-        strokeWidth="1"
-        strokeDasharray="3 4"
       />
     </svg>
   );
+}
+
+export function SmallLotusMark({ className = "h-6 w-12" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 32"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M32 6 C37 12, 38 20, 32 27 C26 20, 27 12, 32 6 Z" />
+      <path d="M32 27 C22 24, 16 17, 17 10 C24 13, 29 19, 32 27 Z" />
+      <path d="M32 27 C42 24, 48 17, 47 10 C40 13, 35 19, 32 27 Z" />
+      <path d="M32 27 C18 28, 9 23, 7 17 C15 17, 24 21, 32 27 Z" />
+      <path d="M32 27 C46 28, 55 23, 57 17 C49 17, 40 21, 32 27 Z" />
+    </svg>
+  );
+}
+
+export function BenefitLineIcon({
+  name,
+  className = "h-9 w-9",
+}: {
+  name: "calm" | "stillness" | "balance" | "awareness";
+  className?: string;
+}) {
+  switch (name) {
+    case "calm":
+      return (
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+          <path d="M24 10 C29 17, 30 27, 24 35 C18 27, 19 17, 24 10 Z" />
+          <path d="M24 35 C15 31, 9 23, 10 15 C17 18, 21 25, 24 35 Z" />
+          <path d="M24 35 C33 31, 39 23, 38 15 C31 18, 27 25, 24 35 Z" />
+          <path d="M24 35 C12 36, 5 31, 4 24 C11 24, 18 28, 24 35 Z" />
+          <path d="M24 35 C36 36, 43 31, 44 24 C37 24, 30 28, 24 35 Z" />
+        </svg>
+      );
+    case "stillness":
+      return (
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+          <circle cx="24" cy="24" r="15" />
+          <path d="M24 9 A7.5 7.5 0 0 1 24 24 A7.5 7.5 0 0 0 24 39" />
+          <circle cx="24" cy="16.5" r="2.2" fill="currentColor" stroke="none" />
+          <circle cx="24" cy="31.5" r="2.2" />
+        </svg>
+      );
+    case "balance":
+      return (
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+          <path d="M24 38 C24 38 9 28.5 9 18.5 C9 13.5 13 10 17.5 10 C20.6 10 22.8 11.7 24 14 C25.2 11.7 27.4 10 30.5 10 C35 10 39 13.5 39 18.5 C39 28.5 24 38 24 38 Z" />
+        </svg>
+      );
+    case "awareness":
+      return (
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+          <circle cx="24" cy="24" r="7.5" />
+          <path d="M24 7v5M24 36v5M7 24h5M36 24h5M12 12l3.5 3.5M32.5 32.5L36 36M36 12l-3.5 3.5M15.5 32.5L12 36" />
+        </svg>
+      );
+  }
 }
 
 export function GreenWaveRibbon({ text }: { text: string }) {
@@ -193,11 +208,11 @@ export function GreenWaveRibbon({ text }: { text: string }) {
         />
         <path
           d="M0,52 C340,14 620,74 960,42 C1190,20 1330,46 1440,34 L1440,76 L0,76 Z"
-          fill="#17382B"
+          fill="#2A3A2D"
         />
       </svg>
-      <div className="bg-[#17382B] px-4 py-5 text-center sm:py-6">
-        <p className="font-ui text-xs uppercase tracking-[0.28em] text-[#F6F1E7] sm:text-sm sm:tracking-[0.34em]">
+      <div className="bg-[#2A3A2D] px-4 py-5 text-center sm:py-6">
+        <p className="font-ui text-xs uppercase tracking-[0.28em] text-[#FBF0E7] sm:text-sm sm:tracking-[0.34em]">
           {text}
         </p>
       </div>

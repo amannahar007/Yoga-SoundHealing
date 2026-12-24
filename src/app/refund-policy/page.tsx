@@ -5,9 +5,18 @@ import { siteContent } from "@content/site";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Refund Policy",
-  description: `Cancellation and refund terms for ${siteContent.brand.name}.`,
+  title: "Cancellation & Refund Policy",
+  description:
+    "Read cancellation, rescheduling, and refund terms for yoga batches, workshops, teacher training courses, and store enquiries in Rajkot, Gujarat.",
   alternates: { canonical: "/refund-policy" },
+  openGraph: {
+    title: `Cancellation & Refund Policy | ${siteContent.brand.name}`,
+    description:
+      "Read cancellation, rescheduling, and refund terms for yoga batches, workshops, teacher training courses, and store enquiries in Rajkot, Gujarat.",
+    url: "/refund-policy",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
+  },
 };
 
 export default function RefundPolicyPage() {

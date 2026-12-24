@@ -63,12 +63,6 @@ export function CategoryIcon({ name, className = "h-6 w-6 text-[var(--green)]" }
           <path d="M20 6.5C20 5.67 19.33 5 18.5 5H13v14h5.5a1.5 1.5 0 0 0 1.5-1.5V6.5z" />
         </svg>
       );
-    case "ojaswani-clothing":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
-          <path d="M8 5l4 2 4-2 3.5 3.5-2 2.5V19H6.5v-8l-2-2.5L8 5z" strokeLinejoin="round" />
-        </svg>
-      );
     case "meditation-wellness":
       return (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">

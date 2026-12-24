@@ -2,6 +2,7 @@ import type { EmailOtpType } from "@supabase/supabase-js";
 import { after, NextResponse } from "next/server";
 import { logError, logInfo } from "@/lib/logger";
 import { sanitizeNextPath } from "@/lib/security/redirect";
+import { escapeLikePattern } from "@/lib/security/sql-like";
 import { syncUnsyncedMembers } from "@/lib/sheets/sync";
 import { resolveRequestOrigin } from "@/lib/site-config";
 import { syncUserProfileAndMemberLink } from "@/lib/supabase/profile";
@@ -63,7 +64,7 @@ export async function GET(request: Request) {
           // Mark for background sheet update so Verified changes from "no" to "yes"
           sheet_synced_at: null,
         })
-        .ilike("email", user.email)
+        .ilike("email", escapeLikePattern(user.email.trim().toLowerCase()))
         .is("email_verified_at", null);
 
       if (updateErr) {

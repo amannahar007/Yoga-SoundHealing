@@ -294,6 +294,56 @@ async function main() {
       JSON.stringify({ route: "/api/admin/reviews unauth", status: adminReviewUnauth.status })
     );
     if (adminReviewUnauth.status !== 403) failed = true;
+
+    const healthzRes = await fetch(`${base}/healthz`);
+    const healthzBody = await healthzRes.text();
+    const healthzCdnCc = healthzRes.headers.get("cdn-cache-control") ?? "";
+    console.log(
+      JSON.stringify({
+        route: "/healthz",
+        status: healthzRes.status,
+        body: healthzBody,
+        cdnCacheControl: healthzCdnCc,
+      })
+    );
+    if (
+      healthzRes.status !== 200 ||
+      healthzBody !== "ok" ||
+      !(healthzRes.headers.get("cache-control") ?? "").includes("no-store") ||
+      !healthzCdnCc.includes("no-store")
+    ) {
+      failed = true;
+    }
+
+    const missingImgRes = await fetch(`${base}/products/does-not-exist-check.webp`);
+    const postMissingHealthz = await fetch(`${base}/healthz`);
+    console.log(
+      JSON.stringify({
+        route: "missing-image-404",
+        status: missingImgRes.status,
+        healthzAfter: postMissingHealthz.status,
+      })
+    );
+    if (missingImgRes.status !== 404 || postMissingHealthz.status !== 200) {
+      failed = true;
+    }
+
+    const staticAssetRes = await fetch(`${base}/products/categories/digital-products.webp`);
+    console.log(
+      JSON.stringify({
+        route: "/products/categories/digital-products.webp",
+        status: staticAssetRes.status,
+        cacheControl: staticAssetRes.headers.get("cache-control"),
+        cdnCacheControl: staticAssetRes.headers.get("cdn-cache-control"),
+      })
+    );
+    if (
+      staticAssetRes.status !== 200 ||
+      !(staticAssetRes.headers.get("cache-control") ?? "").includes("max-age=604800") ||
+      !(staticAssetRes.headers.get("cdn-cache-control") ?? "").includes("max-age=2592000")
+    ) {
+      failed = true;
+    }
   } finally {
     child.kill();
   }

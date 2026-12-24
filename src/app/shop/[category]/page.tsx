@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -9,9 +8,11 @@ import {
   siteContent,
 } from "@content/site";
 import { CategoryIcon } from "@/components/CategoryIcon";
+import { SafeImage } from "@/components/SafeImage";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { calculateSavingsInr, formatInr } from "@/lib/format";
+import { buildSeoDescription, buildSeoTitle } from "@/lib/seo";
 import { getPublicSiteUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -31,13 +32,18 @@ export async function generateMetadata({
   const cat = getShopCategory(category);
   if (!cat) return { title: "Shop Category Not Found" };
 
+  const { titleConfig, resolvedTitle } = buildSeoTitle(`${cat.title} Store`);
+  const description = buildSeoDescription(
+    `${cat.summary} Browse curated wellness goods and enquire on WhatsApp with ${siteContent.brand.name} in ${siteContent.location.city}.`
+  );
+
   return {
-    title: `${cat.title} | Shop`,
-    description: cat.summary,
+    title: titleConfig,
+    description,
     alternates: { canonical: `/shop/${cat.id}` },
     openGraph: {
-      title: `${cat.title} | ${siteContent.brand.name}`,
-      description: cat.summary,
+      title: resolvedTitle,
+      description,
       url: `/shop/${cat.id}`,
       type: "website",
       images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
@@ -132,11 +138,15 @@ export default async function ShopCategoryPage({
                 <Link href={`/shop/${cat.id}/${product.slug}`} className="block">
                   {product.images.length > 0 ? (
                     <div className="overflow-hidden rounded-xl border hairline bg-[var(--cream)]">
-                      <Image
+                      <SafeImage
                         src={product.images[0].src}
                         alt={product.images[0].alt}
                         width={product.images[0].width}
                         height={product.images[0].height}
+                        loading="lazy"
+                        quality={75}
+                        fallbackIcon={cat.id}
+                        sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
                         className="aspect-[4/3] w-full object-cover"
                       />
                     </div>

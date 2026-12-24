@@ -14,9 +14,11 @@ import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { VerifiedReviewPrompt } from "@/components/VerifiedReviewPrompt";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { formatInr } from "@/lib/format";
+import { buildSeoDescription, buildSeoTitle } from "@/lib/seo";
 import { getPublicSiteUrl } from "@/lib/site-config";
 import { getApprovedReviewsSummary } from "@/lib/supabase/reviews";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { jsonLdString } from "@/lib/seo";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -37,15 +39,19 @@ export async function generateMetadata({
   const item = getServiceBySlug(category, slug);
   if (!item) return { title: "Service Not Found" };
 
-  const title = `${item.title} in ${siteContent.location.city}`;
-  const description = `${item.summary} Available ${item.modes.join(" and ").toLowerCase()} in ${siteContent.location.city}.`;
+  const { titleConfig, resolvedTitle } = buildSeoTitle(
+    `${item.title} in ${siteContent.location.city}`
+  );
+  const description = buildSeoDescription(
+    `${item.summary} Available ${item.modes.join(" and ").toLowerCase()} in ${siteContent.location.city}.`
+  );
 
   return {
-    title,
+    title: titleConfig,
     description,
     alternates: { canonical: `/services/${category}/${slug}` },
     openGraph: {
-      title: `${title} | ${siteContent.brand.name}`,
+      title: resolvedTitle,
       description,
       url: `/services/${category}/${slug}`,
       type: "website",
@@ -95,34 +101,41 @@ export default async function ServiceDetailPage({
     ],
   };
 
+  const serviceJsonLd: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `${item.title} in ${siteContent.location.city}`,
+    description: item.summary,
+    serviceType: categoryObj.title,
+    areaServed: [
+      { "@type": "City", name: siteContent.location.city },
+      { "@type": "State", name: siteContent.location.state },
+      "Online",
+    ],
+    provider: {
+      "@type": "LocalBusiness",
+      name: siteContent.brand.name,
+      url: siteUrl,
+    },
+  };
+  if (reviewsSummary.count > 0) {
+    serviceJsonLd.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: reviewsSummary.averageRating,
+      reviewCount: reviewsSummary.count,
+    };
+  }
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd) }}
       />
-      {reviewsSummary.count > 0 ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Service",
-              name: item.title,
-              provider: {
-                "@type": "Organization",
-                name: siteContent.brand.name,
-                url: siteUrl,
-              },
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: reviewsSummary.averageRating,
-                reviewCount: reviewsSummary.count,
-              },
-            }),
-          }}
-        />
-      ) : null}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(serviceJsonLd) }}
+      />
 
       <nav
         aria-label="Breadcrumb"

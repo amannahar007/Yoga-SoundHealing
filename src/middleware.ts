@@ -9,6 +9,10 @@ import {
   applyPersistentCookieOptions,
   getPersistentBrowserCookieOptions,
 } from "@/lib/supabase/cookies";
+import {
+  getPostLaunchNetlifyRedirectUrl,
+  shouldNoIndexSite,
+} from "@/lib/indexing";
 
 const PROTECTED_PREFIXES = ["/account", "/checkout", "/admin"];
 
@@ -18,13 +22,39 @@ function requiresAuthentication(pathname: string): boolean {
   );
 }
 
+function withIndexingHeaders(
+  response: NextResponse,
+  requestHost: string | null | undefined
+): NextResponse {
+  if (shouldNoIndexSite(requestHost)) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+  }
+  return response;
+}
+
 export async function middleware(request: NextRequest) {
-  const cfg = getSupabasePublicConfig();
-  if (!cfg) {
-    return NextResponse.next({ request });
+  const { pathname, search } = request.nextUrl;
+  const requestHost =
+    request.headers.get("x-forwarded-host") ??
+    request.headers.get("host") ??
+    request.nextUrl.hostname;
+
+  if (request.method === "GET" || request.method === "HEAD") {
+    const redirectTarget = getPostLaunchNetlifyRedirectUrl({
+      host: requestHost,
+      pathname,
+      search,
+    });
+    if (redirectTarget) {
+      return NextResponse.redirect(redirectTarget, { status: 301 });
+    }
   }
 
-  const { pathname, search } = request.nextUrl;
+  const cfg = getSupabasePublicConfig();
+  if (!cfg) {
+    return withIndexingHeaders(NextResponse.next({ request }), requestHost);
+  }
+
   const requestCookies = request.cookies.getAll();
 
   if (!shouldRefreshSessionInMiddleware(pathname, requestCookies)) {
@@ -34,9 +64,9 @@ export async function middleware(request: NextRequest) {
       const nextTarget = `${pathname}${search}`;
       redirectUrl.search = "";
       redirectUrl.searchParams.set("next", nextTarget);
-      return NextResponse.redirect(redirectUrl);
+      return withIndexingHeaders(NextResponse.redirect(redirectUrl), requestHost);
     }
-    return NextResponse.next({ request });
+    return withIndexingHeaders(NextResponse.next({ request }), requestHost);
   }
 
   let supabaseResponse = NextResponse.next({
@@ -81,14 +111,14 @@ export async function middleware(request: NextRequest) {
     for (const cookie of supabaseResponse.cookies.getAll()) {
       redirectResponse.cookies.set(cookie);
     }
-    return redirectResponse;
+    return withIndexingHeaders(redirectResponse, requestHost);
   }
 
-  return supabaseResponse;
+  return withIndexingHeaders(supabaseResponse, requestHost);
 }
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon\\.ico|favicon-32x32\\.png|apple-touch-icon\\.png|icon-192\\.png|icon-512\\.png|og-image\\.png|site\\.webmanifest|brand/|founder/|api/cron/|api/health|robots\\.txt|sitemap\\.xml|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2)$).*)",
+    "/((?!_next/static|_next/image|favicon\\.ico|favicon-32x32\\.png|apple-touch-icon\\.png|icon-192\\.png|icon-512\\.png|og-image\\.png|site\\.webmanifest|brand/|founder/|products/|api/cron/|api/health|healthz|robots\\.txt|sitemap\\.xml|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2)$).*)",
   ],
 };

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -12,11 +11,13 @@ import {
 import { BuyNowButton } from "@/components/BuyNowButton";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { SafeImage } from "@/components/SafeImage";
 import { ApprovedReviewsBlock } from "@/components/TargetReviewsSection";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { VerifiedReviewPrompt } from "@/components/VerifiedReviewPrompt";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { calculateSavingsInr, formatInr } from "@/lib/format";
+import { buildSeoDescription, buildSeoTitle } from "@/lib/seo";
 import { getPublicSiteUrl } from "@/lib/site-config";
 import { getApprovedReviewsSummary } from "@/lib/supabase/reviews";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -40,16 +41,18 @@ export async function generateMetadata({
   const product = getShopProduct(category, slug);
   if (!cat || !product) return { title: "Product Not Found" };
 
-  const description =
+  const { titleConfig, resolvedTitle } = buildSeoTitle(`${product.name} Shop`);
+  const description = buildSeoDescription(
     product.description?.trim() ||
-    `${product.name} in ${cat.title} from ${siteContent.brand.name}, ${siteContent.location.city}. Enquire on WhatsApp or by form for current details.`;
+      `${product.name} in ${cat.title} from ${siteContent.brand.name} in ${siteContent.location.city}. Enquire on WhatsApp or by form for availability.`
+  );
 
   return {
-    title: `${product.name} | ${cat.title}`,
+    title: titleConfig,
     description,
     alternates: { canonical: `/shop/${cat.id}/${product.slug}` },
     openGraph: {
-      title: `${product.name} | ${siteContent.brand.name}`,
+      title: resolvedTitle,
       description,
       url: `/shop/${cat.id}/${product.slug}`,
       type: "website",
@@ -180,17 +183,21 @@ export default async function ShopProductPage({
         <div className="space-y-6 md:col-span-6">
           {product.images.length > 0 ? (
             <div className="space-y-4">
-              {product.images.map((img) => (
+              {product.images.map((img, imgIndex) => (
                 <div
                   key={img.src}
                   className="overflow-hidden rounded-2xl border hairline bg-[var(--cream-light)] shadow-[var(--shadow-card)]"
                 >
-                  <Image
+                  <SafeImage
                     src={img.src}
                     alt={img.alt}
                     width={img.width}
                     height={img.height}
-                    className="w-full object-cover"
+                    loading={imgIndex === 0 ? "eager" : "lazy"}
+                    quality={75}
+                    fallbackIcon={cat.id}
+                    sizes="(min-width:768px) 50vw, 100vw"
+                    className="aspect-[4/3] w-full object-cover"
                   />
                 </div>
               ))}

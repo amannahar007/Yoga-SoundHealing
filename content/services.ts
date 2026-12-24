@@ -52,7 +52,7 @@ export const serviceCategories: readonly ServiceCategory[] = [
       "Guided yoga sessions tailored to women, men, kids, beginners, seniors, and expecting mothers.",
     defaultEnquiryKind: "booking",
     image: {
-      src: "/founder/IMG-20261003-WA0032.jpg.jpeg",
+      src: "/founder/outdoor-meditation.webp",
       alt: "Ojaswani Sharma practicing a crescent lunge yoga posture outdoors on a yoga mat",
       width: 1280,
       height: 720,
@@ -67,7 +67,7 @@ export const serviceCategories: readonly ServiceCategory[] = [
       "Acoustic sound bath and singing bowl listening sessions centered on calm, rest, and awareness.",
     defaultEnquiryKind: "booking",
     image: {
-      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg",
+      src: "/founder/studio-sound-setup.webp",
       alt: "Handcrafted Tibetan singing bowls, striker mallet, drum, and cushions arranged in the studio",
       width: 1280,
       height: 720,
@@ -82,7 +82,7 @@ export const serviceCategories: readonly ServiceCategory[] = [
       "Energetic movement and group fitness formats designed to build stamina and joyful consistency.",
     defaultEnquiryKind: "booking",
     image: {
-      src: "/founder/WhatsApp Image 2026-12-13 at 6.24.15 PM.jpeg",
+      src: "/founder/studio-singing-bowls-wide.webp",
       alt: "Ojaswani Sharma practicing a standing forward fold posture on a yoga mat",
       width: 1600,
       height: 900,
@@ -104,7 +104,7 @@ export const serviceCategories: readonly ServiceCategory[] = [
       "Immersive weekend, private group, yoga, and sound healing experiences focused on quiet renewal.",
     defaultEnquiryKind: "retreat",
     image: {
-      src: "/founder/IMG-20261003-WA0032.jpg.jpeg",
+      src: "/founder/outdoor-meditation.webp",
       alt: "Outdoor yoga practice framed by green trees for retreat sessions",
       width: 1280,
       height: 720,
@@ -140,7 +140,7 @@ export const serviceItems: readonly ServiceItem[] = [
     duration: "",
     schedule: [],
     image: {
-      src: "/founder/IMG-20261003-WA0032.jpg.jpeg",
+      src: "/founder/outdoor-meditation.webp",
       alt: "Guided crescent lunge yoga posture practiced outdoors",
       width: 1280,
       height: 720,
@@ -165,7 +165,7 @@ export const serviceItems: readonly ServiceItem[] = [
     duration: "",
     schedule: [],
     image: {
-      src: "/founder/IMG-20261003-WA0030.jpg.jpeg",
+      src: "/founder/outdoor-bow-pose.webp",
       alt: "Camel posture backbend practice on a yoga mat",
       width: 720,
       height: 1280,
@@ -226,7 +226,7 @@ export const serviceItems: readonly ServiceItem[] = [
     duration: "",
     schedule: [],
     image: {
-      src: "/founder/WhatsApp Image 2026-12-13 at 6.24.15 PM.jpeg",
+      src: "/founder/studio-singing-bowls-wide.webp",
       alt: "Foundational standing forward fold posture on a yoga mat",
       width: 1600,
       height: 900,
@@ -250,7 +250,7 @@ export const serviceItems: readonly ServiceItem[] = [
     duration: "",
     schedule: [],
     image: {
-      src: "/founder/IMG-20261003-WA0030.jpg.jpeg",
+      src: "/founder/outdoor-bow-pose.webp",
       alt: "Traditional Ustrasana backbend practiced outdoors",
       width: 720,
       height: 1280,
@@ -329,7 +329,7 @@ export const serviceItems: readonly ServiceItem[] = [
     duration: "",
     schedule: [],
     image: {
-      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.58 PM.jpeg",
+      src: "/founder/hero-founder-singing-bowls.webp",
       alt: "Ojaswani Sharma seated in meditation posture with seven singing bowls and chime bars",
       width: 1280,
       height: 720,
@@ -353,7 +353,7 @@ export const serviceItems: readonly ServiceItem[] = [
     duration: "",
     schedule: [],
     image: {
-      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg",
+      src: "/founder/studio-sound-setup.webp",
       alt: "Studio Tibetan singing bowls, striker mallet, drum, and floor bolster ready for group sound bath",
       width: 1280,
       height: 720,
@@ -377,7 +377,7 @@ export const serviceItems: readonly ServiceItem[] = [
     duration: "",
     schedule: [],
     image: {
-      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.58 PM.jpeg",
+      src: "/founder/hero-founder-singing-bowls.webp",
       alt: "Studio sound healing setup with Ojaswani Sharma",
       width: 1280,
       height: 720,
@@ -401,7 +401,7 @@ export const serviceItems: readonly ServiceItem[] = [
     duration: "",
     schedule: [],
     image: {
-      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg",
+      src: "/founder/studio-sound-setup.webp",
       alt: "Singing bowls and comfortable floor cushions arranged in the studio",
       width: 1280,
       height: 720,
@@ -442,10 +442,10 @@ export const serviceItems: readonly ServiceItem[] = [
     duration: "",
     schedule: [],
     image: {
-      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg",
-      alt: "Handcrafted Tibetan singing bowls arranged on ivory studio linen",
-      width: 1280,
-      height: 720,
+      src: "/founder/singing-bowls-collection.webp",
+      alt: "Seven hammered Tibetan singing bowls, crystal bowl, rainstick, chimes, bells, and mallets arranged for singing bowl sessions",
+      width: 1200,
+      height: 900,
       aspect: "landscape",
     },
   },
@@ -643,7 +643,7 @@ export const serviceItems: readonly ServiceItem[] = [
     duration: "",
     schedule: [],
     image: {
-      src: "/founder/IMG-20261003-WA0032.jpg.jpeg",
+      src: "/founder/outdoor-meditation.webp",
       alt: "Outdoor yoga retreat posture framed by trees and open sky",
       width: 1280,
       height: 720,
@@ -667,7 +667,7 @@ export const serviceItems: readonly ServiceItem[] = [
     duration: "",
     schedule: [],
     image: {
-      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.58 PM.jpeg",
+      src: "/founder/hero-founder-singing-bowls.webp",
       alt: "Ojaswani Sharma seated with singing bowls and acoustic chimes",
       width: 1280,
       height: 720,
@@ -691,7 +691,7 @@ export const serviceItems: readonly ServiceItem[] = [
     duration: "",
     schedule: [],
     image: {
-      src: "/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg",
+      src: "/founder/studio-sound-setup.webp",
       alt: "Graduated bronze Tibetan singing bowls, striker mallet, and cushion",
       width: 1280,
       height: 720,

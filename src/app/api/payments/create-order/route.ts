@@ -49,9 +49,18 @@ export async function POST(request: Request) {
     );
   }
 
+  const declaredLength = Number(request.headers.get("content-length") ?? "0");
+  if (Number.isFinite(declaredLength) && declaredLength > 32_768) {
+    return NextResponse.json({ ok: false, message: "Request too large." }, { status: 413, headers });
+  }
+
   let body: unknown;
   try {
-    body = await request.json();
+    const rawText = await request.text();
+    if (rawText.length > 32_768) {
+      return NextResponse.json({ ok: false, message: "Request too large." }, { status: 413, headers });
+    }
+    body = JSON.parse(rawText);
   } catch {
     return NextResponse.json({ ok: false, message: "Invalid request payload." }, { status: 400, headers });
   }

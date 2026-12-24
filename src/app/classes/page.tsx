@@ -3,21 +3,23 @@ import Link from "next/link";
 import { getEnabledClasses, siteContent } from "@content/site";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { buildBreadcrumbJsonLd } from "@/lib/seo";
+import { getPublicSiteUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Classes",
+  title: "Online & Studio Yoga Classes",
   description:
-    "Online and offline yoga for women, men and kids, and sound healing in Rajkot.",
+    "Discover online and offline yoga classes in Rajkot for women, men and kids, alongside calm Tibetan singing bowl sound healing sessions with Ojaswani Sharma.",
   alternates: {
     canonical: "/classes",
   },
   openGraph: {
-    title: `Classes | ${siteContent.brand.name}`,
+    title: `Online & Studio Yoga Classes | ${siteContent.brand.name}`,
     description:
-      "Online and offline yoga for women, men and kids, and sound healing in Rajkot.",
+      "Discover online and offline yoga classes in Rajkot for women, men and kids, alongside calm Tibetan singing bowl sound healing sessions with Ojaswani Sharma.",
     url: "/classes",
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
@@ -27,6 +29,11 @@ export const metadata: Metadata = {
 export default function ClassesPage() {
   const enabledClasses = getEnabledClasses();
   const generalWhatsApp = buildWhatsAppUrl();
+  const siteUrl = getPublicSiteUrl();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Home", path: "/" },
+    { name: "Classes", path: "/classes" },
+  ]);
 
   const audienceGroups = [
     { label: "For Women", items: enabledClasses.filter((c) => c.audience === "Women") },
@@ -40,6 +47,10 @@ export default function ClassesPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <div className="flex flex-col justify-between gap-6 border-b hairline pb-8 sm:flex-row sm:items-end">
         <div className="max-w-2xl">
           <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">

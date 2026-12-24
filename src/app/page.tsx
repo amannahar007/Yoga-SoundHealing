@@ -5,40 +5,40 @@ import {
   founderContent,
   getFeaturedCourses,
   getVisibleFaqs,
-  serviceCategories,
   shopCategories,
   siteContent,
 } from "@content/site";
-import { CategoryIcon } from "@/components/CategoryIcon";
 import { FaqList } from "@/components/FaqList";
-import { FounderPortrait } from "@/components/FounderPortrait";
-import { LotusOrnament } from "@/components/LotusOrnament";
 import { ShopCategoryCard } from "@/components/ShopCategoryCard";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import {
+  BenefitLineIcon,
   BotanicalCornerAccent,
-  GreenWaveRibbon,
-  HeroWaveArcs,
+  LotusLeafWatermark,
+  SmallLotusMark,
 } from "@/components/ThemeArtwork";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { calculateSavingsInr, formatInr } from "@/lib/format";
 import { getPublicSiteUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { jsonLdString } from "@/lib/seo";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: `${siteContent.brand.name} | ${siteContent.location.city}`,
+  title: {
+    absolute: `${siteContent.brand.name} | Yoga & Sound in ${siteContent.location.city}`,
+  },
   description:
-    "Led by founder Ojaswani Sharma in Rajkot: online and offline yoga for women, men and kids, sound healing, wellness courses, retreats, and mindful living products.",
+    "Online and offline yoga for women, men and kids, sound healing in Rajkot, training courses, and mindful living essentials guided by Ojaswani Sharma.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: `${siteContent.brand.name} | ${siteContent.location.city}`,
+    title: `${siteContent.brand.name} | Yoga & Sound in ${siteContent.location.city}`,
     description:
-      "Online and offline yoga for women, men and kids, sound healing, training courses, and wellness programs led by Ojaswani Sharma in Rajkot.",
+      "Online and offline yoga for women, men and kids, sound healing in Rajkot, training courses, and mindful living essentials guided by Ojaswani Sharma.",
     url: "/",
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
@@ -53,9 +53,16 @@ function buildHomeJsonLd() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: brand.name,
+    description:
+      "Yoga for women, men and kids, Tibetan singing bowl sound healing, beginner programs, corporate wellness, and training courses in Rajkot, Gujarat and online.",
     url: siteUrl,
     image: `${siteUrl}/og-image.png`,
     sameAs: [brand.instagramUrl, brand.linkedinUrl],
+    areaServed: [
+      { "@type": "City", name: location.city },
+      { "@type": "State", name: location.state },
+      "Online",
+    ],
     founder: {
       "@type": "Person",
       name: founder.name,
@@ -104,106 +111,51 @@ function buildHomeJsonLd() {
   return [business, person];
 }
 
-const heroQuickBarItems = [
+const featuredServiceCards = [
   {
-    icon: "yoga-wellness",
-    label: "Yoga & Movement",
-    href: "/services/yoga-wellness",
+    title: "Individual Sound Healing",
+    href: "/services/sound-healing/one-to-one-sound-healing",
+    src: "/products/sound-healing-instruments/tibetan-singing-bowls.webp",
+    alt: "Tibetan singing bowl prepared for a private one-to-one sound session",
   },
   {
-    icon: "sound-healing",
-    label: "Sound Healing",
-    href: "/services/sound-healing",
+    title: "Group Sound Bath",
+    href: "/services/sound-healing/group-sound-bath",
+    src: "/products/sound-healing-instruments/sound-healing-mallets.webp",
+    alt: "Singing bowl mallets and sound instruments arranged for a group sound bath",
   },
   {
-    icon: "meditation-wellness",
-    label: "Meditation & Mindfulness",
+    title: "Singing Bowl Sessions",
+    href: "/services/sound-healing/singing-bowl-relaxation-sessions",
+    src: "/founder/singing-bowls-collection.webp",
+    alt: "Seven hammered Tibetan singing bowls, crystal bowl, rainstick, chimes, bells, and mallets arranged for singing bowl sessions",
+  },
+  {
+    title: "Meditation Sessions",
     href: "/courses/meditation-and-mindfulness",
+    src: "/products/meditation-wellness/meditation-candles.webp",
+    alt: "Warm natural candles creating a calm setting for guided meditation",
   },
   {
-    icon: "courses",
-    label: "Wellness Courses",
-    href: "/courses",
+    title: "Relaxation & Wellness",
+    href: "/services/yoga-wellness/gentle-yoga",
+    src: "/products/meditation-wellness/relaxation-accessories.webp",
+    alt: "Calm relaxation accessories for restorative wellness practice",
   },
   {
-    icon: "retreats-experiences",
-    label: "Retreats & Workshops",
-    href: "/services/retreats-experiences",
-  },
-] as const;
-
-const signatureOfferings = [
-  {
-    icon: "yoga-wellness",
-    label: "Yoga Classes",
+    title: "Yoga & Wellness Sessions",
     href: "/services/yoga-wellness",
-  },
-  {
-    icon: "sound-healing",
-    label: "Sound Healing",
-    href: "/services/sound-healing",
-  },
-  {
-    icon: "courses",
-    label: "Self Healing Programs",
-    href: "/courses/self-healing-course",
-  },
-  {
-    icon: "booking-types",
-    label: "Courses & Retreats",
-    href: "/courses",
+    src: "/founder/outdoor-meditation.webp",
+    alt: "Ojaswani Sharma practicing mindful yoga outdoors beneath green trees",
   },
 ] as const;
 
-const quickStartCards = [
-  {
-    eyebrow: "New to Yoga",
-    title: "I am a beginner",
-    description:
-      "Start with gentle posture foundations, easy alignment guidance, and calm conscious breathing at an unhurried pace.",
-    href: "/services/yoga-wellness/beginners-yoga",
-    cta: "Explore Beginners Yoga",
-  },
-  {
-    eyebrow: "Deep Rest & Listening",
-    title: "I want to try sound healing",
-    description:
-      "Rest comfortably while Tibetan singing bowls create a peaceful sound bath for relaxation and inner calm. No experience needed.",
-    links: [
-      { label: "Group Sound Bath", href: "/services/sound-healing/group-sound-bath" },
-      { label: "One-to-One Session", href: "/services/sound-healing/one-to-one-sound-healing" },
-    ],
-  },
-  {
-    eyebrow: "Structured Learning",
-    title: "I want to learn and get certified",
-    description:
-      "Join hands-on training programs including our 7-day Sound Healing TTC and 3-day Self Healing Course.",
-    href: "/courses",
-    cta: "View Courses",
-  },
-] as const;
-
-const howToStartSteps = [
-  {
-    step: "01",
-    title: "Choose a practice or course",
-    description:
-      "Pick a live yoga batch, sound healing session, corporate workshop, or structured training course.",
-  },
-  {
-    step: "02",
-    title: "Book online or message on WhatsApp",
-    description:
-      "Send a short booking enquiry or message us directly on WhatsApp to check upcoming batch timings and fees.",
-  },
-  {
-    step: "03",
-    title: "Practice at the studio, online, or at home",
-    description:
-      "Begin guided sessions tailored to women, men, kids, families, or workplace groups.",
-  },
-] as const;
+const benefitsStrip = [
+  { icon: "calm" as const, line1: "Calm &", line2: "Relaxation" },
+  { icon: "stillness" as const, line1: "Restful", line2: "Stillness" },
+  { icon: "balance" as const, line1: "Find Inner", line2: "Balance" },
+  { icon: "awareness" as const, line1: "Daily", line2: "Awareness" },
+];
 
 export default function HomePage() {
   const featuredCourses = getFeaturedCourses();
@@ -211,386 +163,391 @@ export default function HomePage() {
   const generalWhatsApp = buildWhatsAppUrl();
   const jsonLdList = buildHomeJsonLd();
 
-  const offerTiles = [
-    ...serviceCategories.map((cat) => ({
-      id: cat.id,
-      title: cat.title,
-      description: cat.summary,
-      href: `/services/${cat.id}`,
-      cta: "Explore",
-    })),
-    {
-      id: "courses",
-      title: "Courses & Workshops",
-      description:
-        "Immersive Sound Healing TTC, Self Healing Course, and focused beginner workshops.",
-      href: "/courses",
-      cta: "View Courses",
-    },
-    {
-      id: "shop",
-      title: "Shop",
-      description:
-        "Yoga props, OJASWANI own-collection apparel, singing bowls, journals, and digital guides.",
-      href: "/shop",
-      cta: "Browse Shop",
-    },
-  ];
-
   return (
     <>
       {jsonLdList.map((schema, index) => (
         <script
           key={index}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdString(schema) }}
         />
       ))}
 
-      {/* 1. Botanical Ivory Hero with Authentic Front-Facing Studio Photo */}
-      <section className="hero-atmospheric relative overflow-hidden">
-        <HeroWaveArcs />
+      {/* 1. Curved Organic Hero with Studio Singing Bowl Photo */}
+      <section className="relative overflow-hidden bg-[var(--cream)]">
+        <div className="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 lg:grid lg:min-h-[470px] lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-16 lg:pb-24">
+          <div className="relative z-10 max-w-xl lg:col-span-6">
+            <p className="font-ui text-[11px] uppercase tracking-[0.26em] text-[var(--green-muted)] sm:text-xs">
+              Move &middot; Breathe &middot; Balance
+            </p>
 
-        <div className="relative z-10 mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 lg:py-20 lg:pb-24">
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-6">
-              <div className="flex items-center gap-4">
-                <p className="font-ui text-xs uppercase tracking-[0.22em] text-[var(--green-muted)]">
-                  Yoga &middot; Sound Healing &middot; Mindful Living
-                </p>
-                <span className="hidden h-px w-16 bg-[var(--accent-rule)] sm:inline-block" />
-              </div>
+            <h1 className="mt-4 font-heading text-[2.75rem] font-medium leading-[1.08] text-[var(--green)] sm:text-5xl lg:text-[3.7rem]">
+              Discover the Calm
+              <br />
+              of Sound Healing
+            </h1>
 
-              <h1 className="mt-5 text-4xl font-medium leading-[1.12] sm:text-5xl lg:text-[3.4rem]">
-                Find Your Balance.
-                <br />
-                Reconnect With Yourself.
-              </h1>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--green-muted)] sm:text-[17px]">
+              A quiet space for inner balance, mindful breath, and gentle yoga and sound practice in{" "}
+              {siteContent.location.city} and online.
+            </p>
 
-              <p className="mt-5 max-w-lg text-lg leading-relaxed text-[var(--green)]">
-                Online and offline yoga for women, men and kids, resonant sound healing, and guided
-                training courses with founder {founderContent.name} in {siteContent.location.city}.
-              </p>
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <Link
+                href="/services"
+                className="btn-primary gap-2 px-6 py-3 text-xs tracking-[0.06em] normal-case"
+              >
+                <span>Explore Our Services</span>
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  className="h-3.5 w-3.5"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 8h10m-3.5-3.5L13 8l-3.5 3.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
+            </div>
+          </div>
 
-              <div className="mt-8 flex flex-wrap gap-3.5">
-                <Link href="/services" className="btn-primary gap-2">
-                  <span>Explore Services</span>
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-3.5 w-3.5" aria-hidden="true">
-                    <path d="M3 8h10m-3.5-3.5L13 8l-3.5 3.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </Link>
-                <Link href="/about" className="btn-secondary">
-                  About Ojaswani
-                </Link>
+          {/* Mobile Hero Photo */}
+          <div className="relative z-10 mt-8 lg:hidden">
+            <div className="overflow-hidden rounded-[24px] border border-[var(--border-rule)] bg-[var(--cream-soft)] shadow-[var(--shadow-soft)] aspect-[16/10]">
+              <Image
+                src="/founder/studio-sound-setup.webp"
+                alt="Six Tibetan singing bowls, striker mallet, drum, and floor bolster arranged in the Ojaswani studio"
+                width={1280}
+                height={720}
+                sizes="94vw"
+                quality={75}
+                priority
+                fetchPriority="high"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop Curved Organic Hero Mask matching client reference */}
+        <div className="pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:right-0 lg:w-[55%]">
+          <div
+            className="absolute -left-5 inset-y-0 w-full bg-[#F2E2D5]"
+            style={{
+              borderBottomLeftRadius: "42% 88%",
+              borderTopLeftRadius: "18% 45%",
+            }}
+          />
+          <div
+            className="relative h-full w-full overflow-hidden shadow-[0_18px_36px_-18px_rgba(42,58,45,0.22)]"
+            style={{
+              borderBottomLeftRadius: "42% 88%",
+              borderTopLeftRadius: "18% 45%",
+            }}
+          >
+            <Image
+              src="/founder/studio-sound-setup.webp"
+              alt="Six Tibetan singing bowls, striker mallet, drum, and floor bolster arranged in the Ojaswani studio"
+              width={1280}
+              height={720}
+              sizes="55vw"
+              quality={75}
+              priority
+              fetchPriority="high"
+              className="h-full w-full object-cover object-[35%_52%]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(247,233,224,0.34) 0%, rgba(247,233,224,0) 30%)",
+              }}
+            />
+          </div>
+        </div>
+
+        {/* Soft organic blush-ivory wave cutting across the hero bottom */}
+        <svg
+          viewBox="0 0 1440 90"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="pointer-events-none relative z-20 -mt-12 block h-12 w-full sm:-mt-16 sm:h-16"
+        >
+          <path
+            d="M0,44 C300,6 620,86 980,40 C1190,16 1340,36 1440,58 L1440,90 L0,90 Z"
+            fill="#F2E2D5"
+            fillOpacity="0.85"
+          />
+          <path
+            d="M0,54 C280,14 640,88 990,46 C1200,24 1340,42 1440,62 L1440,90 L0,90 Z"
+            fill="#F8EAE1"
+          />
+        </svg>
+
+        <BotanicalCornerAccent side="left" className="bottom-10 h-44 w-36 opacity-55" />
+      </section>
+
+      {/* 2. About Me Band */}
+      <section className="section-contain relative overflow-hidden bg-[#F9ECE3] pt-8 pb-16 sm:pt-12 sm:pb-20">
+        <LotusLeafWatermark />
+        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
+          <div className="grid items-center gap-10 md:grid-cols-12 md:gap-12">
+            <div className="flex justify-center md:col-span-5 md:justify-start">
+              <div className="w-full max-w-[300px] overflow-hidden rounded-[24px] border-4 border-[#F2E2D5] bg-[#EDE3D4] shadow-[0_18px_36px_-18px_rgba(42,58,45,0.28)] sm:max-w-[330px] aspect-[3/4]">
+                <Image
+                  src="/founder/ojaswani-sharma.webp"
+                  alt="Ojaswani Sharma smiling beside a green trailing plant and glowing salt lamp"
+                  width={900}
+                  height={1200}
+                  sizes="(max-width: 767px) 300px, 330px"
+                  quality={75}
+                  className="h-full w-full object-cover object-top"
+                />
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <figure className="overflow-hidden rounded-2xl border hairline bg-[var(--cream-light)] p-2.5 shadow-[var(--shadow-soft)]">
-                <div className="overflow-hidden rounded-xl bg-[var(--cream-soft)] aspect-[16/10]">
-                  <Image
-                    src="/founder/WhatsApp Image 2026-12-13 at 6.44.58 PM.jpeg"
-                    alt="Ojaswani Sharma seated front-facing in meditation posture with seven Tibetan singing bowls and chimes in her studio"
-                    width={1280}
-                    height={720}
-                    sizes="(max-width: 1023px) 94vw, 560px"
-                    quality={75}
-                    priority
-                    fetchPriority="high"
-                    className="h-full w-full object-cover object-center"
-                  />
-                </div>
-              </figure>
+            <div className="md:col-span-7">
+              <p className="font-ui text-[11px] uppercase tracking-[0.22em] text-[var(--green-muted)]">
+                Founder &middot; {siteContent.location.city}
+              </p>
+              <h2 className="mt-2 font-heading text-4xl font-medium text-[var(--green-ink)] sm:text-[2.75rem]">
+                About Me
+              </h2>
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-[var(--green-ink)]">
+                {founderContent.introductionParagraphs[1]}
+              </p>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--green-muted)]">
+                {founderContent.introductionParagraphs[2]}
+              </p>
+              <div className="mt-6">
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-2 border-b border-[#2E3C2D]/45 pb-1 font-ui text-sm font-medium text-[#2E3C2D] transition-colors hover:border-[#2E3C2D]"
+                >
+                  <span>Know More</span>
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    className="h-3.5 w-3.5"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8h10m-3.5-3.5L13 8l-3.5 3.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Floating 5-Item Category Bar */}
-      <section aria-label="Quick categories" className="relative z-20 -mt-6 px-4 sm:-mt-10 sm:px-6">
-        <div className="mx-auto max-w-6xl rounded-2xl border hairline bg-[var(--cream-light)] shadow-[var(--shadow-soft)]">
-          <div className="grid grid-cols-2 divide-y divide-[var(--border-rule)] sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-y-0">
-            {heroQuickBarItems.map((item) => (
+      {/* 3. Our Services 6-Card Photo Row */}
+      <section className="section-contain relative bg-[#FBF0E7] pt-4 pb-16 sm:pb-20">
+        <svg
+          viewBox="0 0 1440 52"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="pointer-events-none -mt-10 mb-8 block h-8 w-full sm:-mt-12 sm:h-11"
+        >
+          <path
+            d="M0,18 C360,52 960,0 1440,34 L1440,52 L0,52 Z"
+            fill="#FBF0E7"
+          />
+        </svg>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="text-center">
+            <div className="flex justify-center text-[#5A6758]">
+              <SmallLotusMark className="h-5 w-11" />
+            </div>
+            <div className="mt-1 flex items-center justify-center gap-4 sm:gap-6">
+              <span className="h-px w-14 bg-[#D8CBB9] sm:w-28" />
+              <h2 className="font-heading text-3xl font-medium text-[var(--green-ink)] sm:text-[2.45rem]">
+                Our Services
+              </h2>
+              <span className="h-px w-14 bg-[#D8CBB9] sm:w-28" />
+            </div>
+            <p className="mt-1.5 text-sm text-[var(--green-muted)]">
+              Choose your calm practice
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {featuredServiceCards.map((card) => (
               <Link
-                key={item.label}
-                href={item.href}
-                className="group flex flex-col items-center justify-center px-4 py-5 text-center transition-colors hover:bg-[var(--cream-soft)]/50 first:rounded-tl-2xl last:col-span-2 sm:last:col-span-1 lg:first:rounded-l-2xl lg:last:rounded-r-2xl"
+                key={card.title}
+                href={card.href}
+                className="group flex flex-col overflow-hidden rounded-[20px] border border-[#E5D8C8] bg-[#EDE3D4] shadow-[0_8px_20px_-14px_rgba(42,58,45,0.22)] transition-all hover:-translate-y-1 hover:border-[#C9B596]"
               >
-                <CategoryIcon
-                  name={item.icon}
-                  className="h-7 w-7 text-[var(--green)] transition-transform group-hover:-translate-y-0.5"
-                />
-                <span className="mt-2.5 text-sm font-medium leading-snug text-[var(--green)]">
-                  {item.label}
-                </span>
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-b-[14px] bg-[#E5D7C7]">
+                  <Image
+                    src={card.src}
+                    alt={card.alt}
+                    width={640}
+                    height={480}
+                    sizes="(max-width: 639px) 46vw, (max-width: 1023px) 30vw, 185px"
+                    loading="lazy"
+                    quality={75}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 items-center justify-center px-3 py-4 text-center">
+                  <h3 className="font-heading text-[15px] font-medium leading-snug text-[#2E3C2D] sm:text-base">
+                    {card.title}
+                  </h3>
+                </div>
               </Link>
             ))}
           </div>
+
+          <div className="mt-7 text-center">
+            <Link
+              href="/services"
+              className="font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)] underline decoration-[var(--accent-rule)] underline-offset-4 hover:text-[var(--green-deep)]"
+            >
+              View all services &amp; categories
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* 3. Signature Split Band: Dark Botanical Sound Card & Offerings Medallions */}
-      <section className="relative overflow-hidden bg-[var(--cream)] pt-10 pb-8 sm:pt-12 sm:pb-10">
-        <BotanicalCornerAccent />
-        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid gap-6 lg:grid-cols-12">
-            {/* Dark Botanical Forest Card matching mockup bottom-left */}
-            <div className="overflow-hidden rounded-2xl bg-[#17382B] text-[#FCF9F2] shadow-[var(--shadow-soft)] lg:col-span-6">
-              <div className="grid h-full sm:grid-cols-12">
-                <div className="relative min-h-[220px] sm:col-span-5">
-                  <Image
-                    src="/founder/WhatsApp Image 2026-12-13 at 6.44.57 PM.jpeg"
-                    alt="Tibetan singing bowls, striker mallet, drum, and floor bolster arranged for studio sound healing"
-                    width={1280}
-                    height={720}
-                    sizes="(max-width: 640px) 100vw, 280px"
-                    quality={75}
-                    className="h-full w-full object-cover object-[14%_80%]"
+      {/* 4. Soft Sage-Beige Organic Wave Benefits Strip */}
+      <section className="section-contain relative overflow-hidden bg-[var(--cream)] py-6 sm:py-8">
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+          <div
+            className="relative overflow-hidden rounded-[32px] border border-[#D4CBB9] px-6 py-8 shadow-[0_12px_28px_-20px_rgba(42,58,45,0.28)] sm:px-10 sm:py-10"
+            style={{
+              background:
+                "linear-gradient(108deg, #DCD2C1 0%, #E7DDD0 48%, #CFC7B4 100%)",
+            }}
+          >
+            <svg
+              viewBox="0 0 1200 120"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
+            >
+              <path
+                d="M0,78 C240,18 520,118 820,56 C1000,20 1120,38 1200,24 L1200,120 L0,120 Z"
+                fill="#FBF0E7"
+                fillOpacity="0.35"
+              />
+            </svg>
+            <div className="relative z-10 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-[#2A3A2D]/18">
+              {benefitsStrip.map((item) => (
+                <div
+                  key={item.line2}
+                  className="flex flex-col items-center justify-center gap-3 text-center sm:flex-row sm:px-4 sm:text-left"
+                >
+                  <BenefitLineIcon
+                    name={item.icon}
+                    className="h-9 w-9 shrink-0 text-[var(--green)]"
                   />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 hidden sm:block"
-                    style={{
-                      background:
-                        "linear-gradient(90deg, rgba(23,56,43,0) 58%, #17382B 100%)",
-                    }}
-                  />
-                </div>
-
-                <div className="flex flex-col justify-center p-6 sm:col-span-7 sm:border-l sm:border-[#C7B28A]/30 sm:p-7">
-                  <h2 className="font-heading text-2xl font-medium leading-tight text-[#FCF9F2] sm:text-3xl">
-                    Experience the Calm of Sound Healing
-                  </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-[#EDE4D3]">
-                    Let resonant Tibetan singing bowls bring quiet stillness, breath awareness, and
-                    unhurried rest.
-                  </p>
-                  <div className="mt-5">
-                    <Link
-                      href="/services/sound-healing"
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FCF9F2] px-5 py-2.5 font-ui text-xs uppercase tracking-[0.1em] text-[#0C3124] transition-colors hover:bg-[#EDE4D3]"
-                    >
-                      <span>Know More</span>
-                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-3.5 w-3.5" aria-hidden="true">
-                        <path d="M3 8h10m-3.5-3.5L13 8l-3.5 3.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Our Signature Offerings Card matching mockup bottom-right */}
-            <div className="card-elevated flex flex-col justify-center p-6 sm:p-8 lg:col-span-6">
-              <div className="flex items-center justify-center gap-4">
-                <span className="h-px flex-1 bg-[var(--border-rule)]" />
-                <h2 className="text-center font-heading text-2xl font-medium text-[var(--green)] sm:text-3xl">
-                  Our Signature Offerings
-                </h2>
-                <span className="h-px flex-1 bg-[var(--border-rule)]" />
-              </div>
-
-              <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                {signatureOfferings.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className="group flex flex-col items-center text-center"
-                  >
-                    <span className="flex h-16 w-16 items-center justify-center rounded-full border hairline bg-[var(--cream)] shadow-sm transition-transform group-hover:-translate-y-0.5 group-hover:border-[var(--accent-rule)]">
-                      <CategoryIcon name={item.icon} className="h-7 w-7 text-[var(--green)]" />
-                    </span>
-                    <span className="mt-3 text-xs font-medium leading-snug text-[var(--green)] group-hover:underline underline-offset-4 sm:text-sm">
-                      {item.label}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Curved Wave Band with Verified Client Tagline */}
-      <GreenWaveRibbon text="MOVE  ·  BREATHE  ·  BALANCE" />
-
-      {/* 5. Trust Highlights Strip */}
-      <section aria-label="Studio highlights" className="section-contain border-b hairline bg-[var(--cream-light)]">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[var(--border-rule)] px-4 sm:grid-cols-2 lg:grid-cols-4 sm:divide-x sm:divide-y-0 sm:px-6">
-          <div className="py-5 sm:pr-5">
-            <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green)]">
-              Online and Offline
-            </p>
-            <p className="mt-1 text-sm text-[var(--green-muted)]">
-              Studio batches in {siteContent.location.city}, live online, or home guidance
-            </p>
-          </div>
-          <div className="py-5 sm:px-5">
-            <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green)]">
-              Women, Men and Kids
-            </p>
-            <p className="mt-1 text-sm text-[var(--green-muted)]">
-              Separate supportive batches grouped by age and comfort level
-            </p>
-          </div>
-          <div className="py-5 sm:px-5">
-            <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green)]">
-              {siteContent.location.city}
-            </p>
-            <p className="mt-1 text-sm text-[var(--green-muted)]">
-              Rooted in {siteContent.location.city}, {siteContent.location.state} with guided studio practice
-            </p>
-          </div>
-          <div className="py-5 sm:pl-5">
-            <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green)]">
-              Yoga and Sound
-            </p>
-            <p className="mt-1 text-sm text-[var(--green-muted)]">
-              Mindful movement, breathwork, singing bowls, courses, and wellness retreats
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Meet the Founder (with real portrait card preserved cleanly) */}
-      <section className="section-contain border-b hairline bg-[var(--cream)]">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
-                Meet the Founder
-              </p>
-              <h2 className="mt-2 text-3xl font-medium sm:text-4xl">
-                {founderContent.heading}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[var(--green)]">
-                {founderContent.introductionParagraphs[0]}
-              </p>
-              <p className="mt-3 text-base leading-relaxed text-[var(--green-muted)]">
-                {founderContent.introductionParagraphs[1]}
-              </p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {founderContent.qualifications.map((item) => (
-                  <span
-                    key={item}
-                    className="inline-block rounded-full border hairline bg-[var(--cream-light)] px-3.5 py-1.5 text-xs text-[var(--green)]"
-                  >
-                    {item}
+                  <span className="font-ui text-sm font-medium leading-tight text-[var(--green)]">
+                    {item.line1}
+                    <br />
+                    {item.line2}
                   </span>
-                ))}
-              </div>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/about" className="btn-secondary">
-                  Story &amp; Studio Gallery
-                </Link>
-                <Link href="/join" className="btn-primary">
-                  Book a Session
-                </Link>
-              </div>
+                </div>
+              ))}
             </div>
 
-            <div className="lg:col-span-5">
-              <FounderPortrait priority={false} showCaptionCard />
-            </div>
+            <BotanicalCornerAccent side="right" className="-bottom-6 h-40 w-36 opacity-55" />
           </div>
         </div>
       </section>
 
-      {/* 7. New here? Start here */}
-      <section className="section-contain border-b hairline bg-[var(--cream-light)]">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
-            Guidance for First-Time Visitors
-          </p>
-          <h2 className="mt-2 text-3xl font-medium sm:text-4xl">New here? Start here</h2>
-          <p className="mt-3 max-w-2xl text-sm text-[var(--green-muted)]">
-            Sound healing is a gentle relaxation session where you rest comfortably while listening
-            to resonant singing bowls. Choose the path that fits you best right now.
-          </p>
+      {/* 5. Dark Forest Green Rounded CTA Banner */}
+      <section className="section-contain bg-[var(--cream)] py-6 pb-14 sm:py-8 sm:pb-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="relative overflow-hidden rounded-[24px] bg-[#2A3A2D] text-[#FBF0E7] shadow-[0_18px_36px_-18px_rgba(42,58,45,0.45)]">
+            <div className="grid items-stretch md:grid-cols-12">
+              <div className="relative min-h-[195px] md:col-span-4">
+                <Image
+                  src="/founder/studio-singing-bowls-wide.webp"
+                  alt="Calm outdoor yoga practice framed beside the forest green booking banner"
+                  width={1600}
+                  height={900}
+                  sizes="(max-width: 767px) 94vw, 380px"
+                  loading="lazy"
+                  quality={75}
+                  className="h-full w-full object-cover object-center"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 hidden md:block"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, rgba(42,58,45,0) 42%, #2A3A2D 100%)",
+                  }}
+                />
+              </div>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {quickStartCards.map((card) => (
-              <div
-                key={card.title}
-                className="flex flex-col justify-between rounded-2xl border hairline bg-[var(--cream)] p-6"
-              >
-                <div>
-                  <p className="font-ui text-xs uppercase tracking-[0.15em] text-[var(--green-muted)]">
-                    {card.eyebrow}
-                  </p>
-                  <h3 className="mt-2 text-2xl font-medium">{card.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--green)]">
-                    {card.description}
+              <div className="flex flex-col justify-between gap-6 p-7 sm:p-9 md:col-span-8 md:flex-row md:items-center">
+                <div className="max-w-md">
+                  <h2 className="font-heading text-3xl font-medium leading-tight text-[#FBF0E7] sm:text-[2.15rem]">
+                    Ready to Begin Your
+                    <br className="hidden sm:block" /> Practice?
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-[#E3DDD0]">
+                    Book a session today and make space for calm, stillness, and mindful balance.
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-col gap-2 border-t hairline pt-4">
-                  {"links" in card ? (
-                    card.links.map((l) => (
-                      <Link key={l.href} href={l.href} className="btn-secondary w-full text-xs">
-                        {l.label}
-                      </Link>
-                    ))
+                <div className="md:border-l md:border-[#FBF0E7]/25 md:pl-8">
+                  {generalWhatsApp ? (
+                    <TrackedWhatsAppLink
+                      href={generalWhatsApp}
+                      location="home_banner_cta"
+                      className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#FBF0E7]/70 px-6 py-3 font-ui text-xs tracking-[0.06em] text-[#FBF0E7] transition-colors hover:bg-[#FBF0E7] hover:text-[#2A3A2D] sm:w-auto"
+                    >
+                      <WhatsAppIcon className="h-4 w-4" />
+                      <span>WhatsApp Booking</span>
+                      <svg
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M3 8h10m-3.5-3.5L13 8l-3.5 3.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </TrackedWhatsAppLink>
                   ) : (
-                    <Link href={card.href} className="btn-primary w-full text-xs">
-                      {card.cta}
+                    <Link
+                      href="/join"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#FCF9F4]/70 px-6 py-3 font-ui text-xs tracking-[0.06em] text-[#FCF9F4] transition-colors hover:bg-[#FCF9F4] hover:text-[#1B3025] sm:w-auto"
+                    >
+                      <span>Book a Session</span>
                     </Link>
                   )}
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. What We Offer */}
-      <section className="section-contain border-b hairline bg-[var(--cream)]">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="flex flex-col justify-between gap-4 border-b hairline pb-6 sm:flex-row sm:items-end">
-            <div>
-              <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
-                Offerings
-              </p>
-              <h2 className="mt-2 text-3xl font-medium sm:text-4xl">What We Offer</h2>
             </div>
-            <Link
-              href="/services"
-              className="font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)] underline decoration-[var(--accent-rule)] underline-offset-4"
-            >
-              Browse full directory
-            </Link>
-          </div>
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {offerTiles.map((tile) => (
-              <Link
-                key={tile.id}
-                href={tile.href}
-                className="card-elevated group flex flex-col justify-between p-6"
-              >
-                <div>
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border hairline bg-[var(--cream-soft)]">
-                    <CategoryIcon name={tile.id} className="h-5 w-5 text-[var(--green)]" />
-                  </span>
-                  <h3 className="mt-4 text-xl font-medium">{tile.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--green-muted)]">
-                    {tile.description}
-                  </p>
-                </div>
-                <p className="mt-5 font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)] underline decoration-[var(--accent-rule)] underline-offset-4">
-                  {tile.cta}
-                </p>
-              </Link>
-            ))}
           </div>
         </div>
       </section>
 
-      {/* 9. Featured Courses */}
+      {/* 6. Featured Courses & Training */}
       {featuredCourses.length > 0 ? (
-        <section className="section-contain border-b hairline bg-[var(--cream-light)]">
-          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-            <div className="flex flex-col justify-between gap-4 border-b hairline pb-6 sm:flex-row sm:items-end">
+        <section className="section-contain border-t hairline bg-[var(--cream-light)]/80">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+            <div className="flex flex-col justify-between gap-4 border-b hairline pb-5 sm:flex-row sm:items-end">
               <div>
                 <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
                   Training &amp; Immersions
@@ -614,7 +571,7 @@ export default function HomePage() {
                 return (
                   <article
                     key={course.slug}
-                    className="flex flex-col justify-between rounded-2xl border hairline bg-[var(--cream)] p-6 sm:p-7"
+                    className="flex flex-col justify-between rounded-2xl border hairline bg-[var(--cream)] p-6 shadow-[var(--shadow-card)] sm:p-7"
                   >
                     <div>
                       <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--green-muted)]">
@@ -673,36 +630,10 @@ export default function HomePage() {
         </section>
       ) : null}
 
-      {/* 10. How to Start */}
-      <section className="section-contain border-b hairline bg-[var(--cream)]">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
-            Getting Started
-          </p>
-          <h2 className="mt-2 text-3xl font-medium sm:text-4xl">How to Start</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {howToStartSteps.map((item) => (
-              <div
-                key={item.step}
-                className="card-elevated p-6"
-              >
-                <p className="font-ui text-xs uppercase tracking-[0.2em] text-[var(--green-muted)]">
-                  Step {item.step}
-                </p>
-                <h3 className="mt-3 text-2xl font-medium">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--green)]">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 11. Shop Category Tiles */}
-      <section className="section-contain border-b hairline bg-[var(--cream-light)]">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="flex flex-col justify-between gap-4 border-b hairline pb-6 sm:flex-row sm:items-end">
+      {/* 7. Wellness Store (5 Categories) */}
+      <section className="section-contain border-t hairline bg-[var(--cream)]">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+          <div className="flex flex-col justify-between gap-4 border-b hairline pb-5 sm:flex-row sm:items-end">
             <div>
               <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
                 Wellness Store
@@ -725,32 +656,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 12. Testimonials (rendered only when approved reviews exist; studio gallery lives on /about) */}
+      {/* 8. Testimonials (auto-hidden when empty) */}
       <TestimonialsSection />
 
-      {/* 13. Philosophy & Vision Quote Band */}
-      <section className="section-contain border-b hairline bg-[var(--cream)]">
-        <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-20">
-          <LotusOrnament className="h-7 w-24" />
-          <p className="mt-8 font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
-            Philosophy &amp; Vision
-          </p>
-          <blockquote className="mt-4 font-heading text-2xl font-medium leading-relaxed text-[var(--green)] sm:text-3xl">
-            &ldquo;{founderContent.philosophyParagraphs[0]}&rdquo;
-          </blockquote>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--green-muted)]">
-            {founderContent.vision}
-          </p>
-          <p className="mt-6 font-ui text-xs uppercase tracking-[0.16em] text-[var(--green)]">
-            {founderContent.signOffLines[0]} {founderContent.signOffLines[1]}
-          </p>
-        </div>
-      </section>
-
-      {/* 14. Short Home FAQ */}
+      {/* 9. Short Home FAQ */}
       {homeFaqs.length > 0 ? (
-        <section className="section-contain border-b hairline bg-[var(--cream-light)]">
-          <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20">
+        <section className="section-contain border-t hairline bg-[var(--cream-light)]/80">
+          <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-16">
             <div className="flex flex-col justify-between gap-4 pb-6 sm:flex-row sm:items-end">
               <div>
                 <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
@@ -769,44 +681,6 @@ export default function HomePage() {
           </div>
         </section>
       ) : null}
-
-      {/* 15. Final CTA Wave Band */}
-      <section className="section-contain bg-[#17382B] text-[#FCF9F2]">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="grid items-center gap-8 md:grid-cols-12">
-            <div className="md:col-span-8">
-              <p className="font-ui text-xs uppercase tracking-[0.18em] text-[#EDE4D3]">
-                {siteContent.brand.name}
-              </p>
-              <h2 className="mt-3 font-heading text-3xl font-medium text-[#FCF9F2] sm:text-4xl">
-                {founderContent.brandLine}
-              </h2>
-              <p className="mt-4 max-w-xl text-base text-[#EDE4D3]">
-                Book an online or offline session in {siteContent.location.city}, explore upcoming
-                courses, or reach us directly on WhatsApp.
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 md:col-span-4 md:items-end">
-              <Link
-                href="/join"
-                className="inline-flex w-full items-center justify-center rounded-full border border-[#FCF9F2] bg-[#FCF9F2] px-6 py-3 font-ui text-xs uppercase tracking-[0.1em] text-[#0C3124] transition-colors hover:bg-[#EDE4D3] sm:w-auto"
-              >
-                Book or Join Now
-              </Link>
-              {generalWhatsApp ? (
-                <TrackedWhatsAppLink
-                  href={generalWhatsApp}
-                  location="home_final_cta"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#FCF9F2]/60 px-6 py-3 font-ui text-xs uppercase tracking-[0.1em] text-[#FCF9F2] transition-colors hover:bg-[#09241B] sm:w-auto"
-                >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  <span>Message on WhatsApp</span>
-                </TrackedWhatsAppLink>
-              ) : null}
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

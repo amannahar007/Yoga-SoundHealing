@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { z } from "zod";
+import { fetchWithTimeout } from "@/lib/security/fetch-timeout";
 import {
   resolvePurchasableCatalogItem,
   siteContent,
@@ -233,7 +234,7 @@ export async function createRazorpayOrderApi(params: {
   keySecret: string;
 }): Promise<RazorpayOrderResponse> {
   const basicAuth = Buffer.from(`${params.keyId}:${params.keySecret}`).toString("base64");
-  const res = await fetch("https://api.razorpay.com/v1/orders", {
+  const res = await fetchWithTimeout("https://api.razorpay.com/v1/orders", {
     method: "POST",
     headers: {
       Authorization: `Basic ${basicAuth}`,

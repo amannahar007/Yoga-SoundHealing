@@ -8,153 +8,199 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 export function SiteFooter() {
   const { contact, brand, location } = siteContent;
   const whatsappUrl = buildWhatsAppUrl();
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t hairline bg-[var(--cream-light)] pb-20 md:pb-0">
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-14">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <div className="py-2">
-              <BrandLogo variant="footer" />
-            </div>
-            <p className="mt-4 max-w-sm text-sm text-[var(--green-muted)]">
-              {brand.name}, {location.city}. {brand.taglines[0]}
-            </p>
-          </div>
+    <footer className="relative overflow-hidden bg-[#2A3A2D] text-[#FBF0E7] pb-20 md:pb-0">
+      {/* Subtle botanical bottom accents matching the calm forest footer */}
+      <svg
+        viewBox="0 0 180 180"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-8 -bottom-6 hidden h-40 w-40 text-[#9FB0A1] opacity-20 md:block"
+      >
+        <path
+          d="M18 164 C 42 108, 76 72, 134 36"
+          stroke="currentColor"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M64 112 C 62 84, 78 62, 98 54 C 102 78, 86 102, 64 112 Z"
+          stroke="currentColor"
+          strokeWidth="1"
+          fill="currentColor"
+          fillOpacity="0.16"
+        />
+        <path
+          d="M84 128 C 110 124, 132 108, 142 86 C 116 88, 94 104, 84 128 Z"
+          stroke="currentColor"
+          strokeWidth="1"
+          fill="currentColor"
+          fillOpacity="0.16"
+        />
+      </svg>
+      <svg
+        viewBox="0 0 180 180"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-8 -bottom-6 hidden h-40 w-40 scale-x-[-1] text-[#9FB0A1] opacity-20 md:block"
+      >
+        <path
+          d="M18 164 C 42 108, 76 72, 134 36"
+          stroke="currentColor"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M64 112 C 62 84, 78 62, 98 54 C 102 78, 86 102, 64 112 Z"
+          stroke="currentColor"
+          strokeWidth="1"
+          fill="currentColor"
+          fillOpacity="0.16"
+        />
+        <path
+          d="M84 128 C 110 124, 132 108, 142 86 C 116 88, 94 104, 84 128 Z"
+          stroke="currentColor"
+          strokeWidth="1"
+          fill="currentColor"
+          fillOpacity="0.16"
+        />
+      </svg>
 
-          <div className="md:col-span-4">
-            <h2 className="font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)]">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 pt-11 pb-7 sm:px-6">
+        <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
+          <Link
+            href="/"
+            aria-label={`${brand.name} home`}
+            className="shrink-0 focus-visible:outline-2 focus-visible:outline-[#F7F2E9]"
+          >
+            <BrandLogo variant="footer" inverted />
+          </Link>
+
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 font-ui text-xs tracking-[0.06em] text-[#E6E0D3]"
+          >
+            <Link href="/" className="transition-colors hover:text-white">
+              Home
+            </Link>
+            <Link href="/about" className="transition-colors hover:text-white">
+              About Me
+            </Link>
+            <Link href="/services" className="transition-colors hover:text-white">
+              Services
+            </Link>
+            <Link href="/courses" className="transition-colors hover:text-white">
+              Courses
+            </Link>
+            <Link href="/shop" className="transition-colors hover:text-white">
+              Shop
+            </Link>
+            <Link href="/pricing" className="transition-colors hover:text-white">
+              Pricing
+            </Link>
+            <Link href="/faq" className="transition-colors hover:text-white">
+              FAQ
+            </Link>
+            <Link href="/contact" className="transition-colors hover:text-white">
               Contact
-            </h2>
-            <ul className="mt-4 space-y-2 text-sm text-[var(--green)]">
-              <li>{contact.addressLine ? `${contact.addressLine}, ${location.city}` : location.city}</li>
-              {contact.phoneDisplay && contact.phoneE164 && (
-                <li>
-                  <a
-                    href={`tel:${contact.phoneE164}`}
-                    className="underline decoration-[var(--accent-rule)] underline-offset-4 hover:text-[var(--green-deep)]"
-                  >
-                    {contact.phoneDisplay}
-                  </a>
-                </li>
-              )}
-              {whatsappUrl && (
-                <li>
-                  <TrackedWhatsAppLink
-                    href={whatsappUrl}
-                    location="footer"
-                    className="inline-flex items-center gap-1.5 underline decoration-[var(--accent-rule)] underline-offset-4 hover:text-[var(--green-deep)]"
-                  >
-                    <WhatsAppIcon className="h-3.5 w-3.5" />
-                    <span>Message on WhatsApp</span>
-                  </TrackedWhatsAppLink>
-                </li>
-              )}
-              {contact.email && (
-                <li>
-                  <a
-                    href={`mailto:${contact.email}`}
-                    className="underline decoration-[var(--accent-rule)] underline-offset-4 hover:text-[var(--green-deep)]"
-                  >
-                    {contact.email}
-                  </a>
-                </li>
-              )}
-              <li className="pt-1">
-                <a
-                  href={brand.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-[var(--accent-rule)] underline-offset-4 hover:text-[var(--green-deep)]"
-                >
-                  Instagram (@{brand.instagramHandle})
-                </a>
-              </li>
-              <li>
-                <a
-                  href={brand.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-[var(--accent-rule)] underline-offset-4 hover:text-[var(--green-deep)]"
-                >
-                  LinkedIn
-                </a>
-              </li>
-            </ul>
-          </div>
+            </Link>
+          </nav>
 
-          <div className="md:col-span-3">
-            <h2 className="font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)]">
-              Pages and Policies
-            </h2>
-            <ul className="mt-4 space-y-2 text-sm text-[var(--green)]">
-              <li>
-                <Link href="/services" className="hover:underline underline-offset-4">
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/courses" className="hover:underline underline-offset-4">
-                  Courses
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop" className="hover:underline underline-offset-4">
-                  Shop
-                </Link>
-              </li>
-              <li>
-                <Link href="/pricing" className="hover:underline underline-offset-4">
-                  Pricing
-                </Link>
-              </li>
-              <li>
-                <Link href="/faq" className="hover:underline underline-offset-4">
-                  FAQ
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:underline underline-offset-4">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link href="/join" className="hover:underline underline-offset-4">
-                  Book &amp; Join
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:underline underline-offset-4">
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacy" className="hover:underline underline-offset-4">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="hover:underline underline-offset-4">
-                  Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link href="/shipping-returns" className="hover:underline underline-offset-4">
-                  Shipping &amp; Returns
-                </Link>
-              </li>
-              <li>
-                <Link href="/refund-policy" className="hover:underline underline-offset-4">
-                  Refund Policy
-                </Link>
-              </li>
-            </ul>
+          <div className="flex items-center gap-4 text-[#F7F2E9]">
+            <a
+              href={brand.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram @${brand.instagramHandle}`}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F7F2E9]/30 transition-colors hover:border-[#F7F2E9] hover:bg-white/10"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                className="h-4 w-4"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+
+            <a
+              href={brand.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F7F2E9]/30 transition-colors hover:border-[#F7F2E9] hover:bg-white/10"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M8 10.5V16M8 7.5v.01M12 16v-3.5a2.5 2.5 0 0 1 5 0V16M12 10.5V16" />
+              </svg>
+            </a>
+
+            {whatsappUrl ? (
+              <TrackedWhatsAppLink
+                href={whatsappUrl}
+                location="footer"
+                ariaLabel="Message on WhatsApp"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F7F2E9]/30 transition-colors hover:border-[#F7F2E9] hover:bg-white/10"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+              </TrackedWhatsAppLink>
+            ) : null}
           </div>
         </div>
 
-        <div className="mt-10 border-t hairline pt-6 text-xs text-[var(--green-muted)]">
-          <p>{brand.name}, {location.city}.</p>
+        <div className="mt-7 flex flex-col items-center justify-between gap-3 border-t border-[#FBF0E7]/15 pt-5 text-center text-xs text-[#DFD7CA] sm:flex-row sm:text-left">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-start">
+            <span>
+              {contact.addressLine ? `${contact.addressLine}, ${location.city}` : location.city}
+            </span>
+            {contact.phoneDisplay && contact.phoneE164 ? (
+              <a href={`tel:${contact.phoneE164}`} className="transition-colors hover:text-white">
+                {contact.phoneDisplay}
+              </a>
+            ) : null}
+            {contact.email ? (
+              <a href={`mailto:${contact.email}`} className="transition-colors hover:text-white">
+                {contact.email}
+              </a>
+            ) : null}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <Link href="/privacy" className="transition-colors hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="transition-colors hover:text-white">
+              Terms of Service
+            </Link>
+            <Link href="/shipping-returns" className="transition-colors hover:text-white">
+              Shipping &amp; Returns
+            </Link>
+            <Link href="/refund-policy" className="transition-colors hover:text-white">
+              Refund Policy
+            </Link>
+          </div>
         </div>
+
+        <p className="mt-4 border-t border-[#FBF0E7]/10 pt-4 text-center text-[11px] tracking-[0.04em] text-[#CBC5B9]">
+          &copy; {year} {brand.name}. All Rights Reserved.
+        </p>
       </div>
     </footer>
   );

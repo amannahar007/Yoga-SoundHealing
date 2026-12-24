@@ -1,5 +1,6 @@
 import type { User } from "@supabase/supabase-js";
 import { logError } from "@/lib/logger";
+import { escapeLikePattern } from "@/lib/security/sql-like";
 import { getSupabaseServiceClient } from "@/lib/supabase/service";
 import type { ProfileRow } from "@/lib/supabase/types";
 
@@ -78,7 +79,7 @@ export async function syncUserProfileAndMemberLink(
     const { error: linkErr } = await service
       .from("members")
       .update({ user_id: user.id })
-      .ilike("email", normalizedEmail)
+      .ilike("email", escapeLikePattern(normalizedEmail))
       .is("user_id", null);
 
     if (linkErr) {
@@ -88,7 +89,7 @@ export async function syncUserProfileAndMemberLink(
     const { error: enquiryLinkErr } = await service
       .from("enquiries")
       .update({ user_id: user.id })
-      .ilike("email", normalizedEmail)
+      .ilike("email", escapeLikePattern(normalizedEmail))
       .is("user_id", null);
 
     if (

@@ -1,3 +1,4 @@
+import { escapeLikePattern } from "@/lib/security/sql-like";
 import { getSupabaseServiceClient } from "@/lib/supabase/service";
 
 export function getAllowlistedAdminEmails(): string[] {
@@ -21,7 +22,7 @@ export async function isAllowlistedAdmin(email: string | null | undefined): Prom
     const { data, error } = await service
       .from("admin_allowlist")
       .select("email")
-      .ilike("email", normalized)
+      .ilike("email", escapeLikePattern(normalized))
       .maybeSingle();
 
     if (error) return false;

@@ -15,9 +15,11 @@ import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { VerifiedReviewPrompt } from "@/components/VerifiedReviewPrompt";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { calculateSavingsInr, formatInr } from "@/lib/format";
+import { buildSeoDescription, buildSeoTitle } from "@/lib/seo";
 import { getPublicSiteUrl } from "@/lib/site-config";
 import { getApprovedReviewsSummary } from "@/lib/supabase/reviews";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { jsonLdString } from "@/lib/seo";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -35,13 +37,18 @@ export async function generateMetadata({
   const course = getCourseBySlug(slug);
   if (!course) return { title: "Course Not Found" };
 
+  const { titleConfig, resolvedTitle } = buildSeoTitle(course.title);
+  const description = buildSeoDescription(
+    `${course.summary} Offered in ${siteContent.location.city} and online with ${siteContent.founder.name}.`
+  );
+
   return {
-    title: course.title,
-    description: course.summary,
+    title: titleConfig,
+    description,
     alternates: { canonical: `/courses/${course.slug}` },
     openGraph: {
-      title: `${course.title} | ${siteContent.brand.name}`,
-      description: course.summary,
+      title: resolvedTitle,
+      description,
       url: `/courses/${course.slug}`,
       type: "website",
       images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
@@ -120,11 +127,11 @@ export default async function CourseDetailPage({
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(courseJsonLd) }}
       />
 
       <nav

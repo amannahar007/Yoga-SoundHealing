@@ -11,8 +11,10 @@ import { CategoryIcon } from "@/components/CategoryIcon";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { formatInr } from "@/lib/format";
+import { buildSeoDescription, buildSeoTitle } from "@/lib/seo";
 import { getPublicSiteUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { jsonLdString } from "@/lib/seo";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -30,13 +32,20 @@ export async function generateMetadata({
   const cat = serviceCategories.find((c) => c.id === category);
   if (!cat) return { title: "Services" };
 
+  const { titleConfig, resolvedTitle } = buildSeoTitle(
+    `${cat.title} in ${siteContent.location.city}`
+  );
+  const description = buildSeoDescription(
+    `${cat.summary} Online and offline sessions in ${siteContent.location.city}, Gujarat with ${siteContent.founder.name}.`
+  );
+
   return {
-    title: `${cat.title} in ${siteContent.location.city}`,
-    description: cat.summary,
+    title: titleConfig,
+    description,
     alternates: { canonical: `/services/${cat.id}` },
     openGraph: {
-      title: `${cat.title} | ${siteContent.brand.name}`,
-      description: cat.summary,
+      title: resolvedTitle,
+      description,
       url: `/services/${cat.id}`,
       type: "website",
       images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
@@ -71,7 +80,7 @@ export default async function ServiceCategoryPage({
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd) }}
       />
 
       <nav
@@ -184,6 +193,30 @@ export default async function ServiceCategoryPage({
           );
         })}
       </div>
+
+      <section className="mt-14 rounded-2xl border hairline bg-[var(--cream-light)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+        <h2 className="text-2xl font-medium">
+          Booking {cat.title} in {siteContent.location.city} or Online
+        </h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--green)]">
+          Choose any session above to check available formats, or message directly on WhatsApp to
+          ask about studio and online batch timings in {siteContent.location.city}.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-4 font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)]">
+          <Link href="/services" className="underline decoration-[var(--accent-rule)] underline-offset-4">
+            All Service Categories
+          </Link>
+          <Link href="/courses" className="underline decoration-[var(--accent-rule)] underline-offset-4">
+            Courses &amp; Workshops
+          </Link>
+          <Link href="/pricing" className="underline decoration-[var(--accent-rule)] underline-offset-4">
+            Fees &amp; Packages
+          </Link>
+          <Link href="/faq" className="underline decoration-[var(--accent-rule)] underline-offset-4">
+            FAQ
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

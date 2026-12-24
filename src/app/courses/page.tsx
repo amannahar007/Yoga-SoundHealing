@@ -1,23 +1,26 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { getEnabledCourses, siteContent } from "@content/site";
 import { TrackedWhatsAppLink } from "@/components/TrackedWhatsAppLink";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { SafeImage } from "@/components/SafeImage";
 import { calculateSavingsInr, formatInr } from "@/lib/format";
+import { buildBreadcrumbJsonLd } from "@/lib/seo";
+import { getPublicSiteUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { jsonLdString } from "@/lib/seo";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Courses & Workshops",
+  title: "Yoga & Sound Healing Courses",
   description:
-    "Sound Healing TTC (7 days), Self Healing Course (3 days), and meditation, breathwork, and yoga workshops with Ojaswani Yoga & Soundhealing.",
+    "Join the 7-day Sound Healing TTC, 3-day Self Healing Course, meditation workshops, and beginner yoga programs in Rajkot and online with Ojaswani Sharma.",
   alternates: { canonical: "/courses" },
   openGraph: {
-    title: `Courses & Workshops | ${siteContent.brand.name}`,
+    title: `Yoga & Sound Healing Courses | ${siteContent.brand.name}`,
     description:
-      "Sound Healing TTC, Self Healing Course, and wellness workshops in Rajkot and online.",
+      "Join the 7-day Sound Healing TTC, 3-day Self Healing Course, meditation workshops, and beginner yoga programs in Rajkot and online with Ojaswani Sharma.",
     url: "/courses",
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: siteContent.brand.logoAlt }],
@@ -28,9 +31,18 @@ export default function CoursesPage() {
   const allCourses = getEnabledCourses();
   const featured = allCourses.filter((c) => c.featured);
   const workshops = allCourses.filter((c) => !c.featured);
+  const siteUrl = getPublicSiteUrl();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(siteUrl, [
+    { name: "Home", path: "/" },
+    { name: "Courses", path: "/courses" },
+  ]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd) }}
+      />
       <div className="max-w-2xl">
         <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
           Learning &amp; Immersions
@@ -62,12 +74,13 @@ export default function CoursesPage() {
                 <div>
                   {course.image ? (
                     <div className="mb-5 overflow-hidden rounded-xl border hairline bg-[var(--cream-soft)] aspect-[16/9]">
-                      <Image
+                      <SafeImage
                         src={course.image.src}
                         alt={course.image.alt}
                         width={course.image.width}
                         height={course.image.height}
                         sizes="(max-width: 768px) 100vw, 480px"
+                        loading="lazy"
                         quality={75}
                         className="h-full w-full object-cover"
                       />
@@ -181,6 +194,26 @@ export default function CoursesPage() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section className="mt-14 rounded-2xl border hairline bg-[var(--cream-light)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+        <h2 className="text-2xl font-medium">Training in Rajkot and Online</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--green)]">
+          Programs are led by founder Ojaswani Sharma in Rajkot, Gujarat and online. Whether you
+          are starting a personal practice or learning Tibetan singing bowl methods, you can confirm
+          upcoming dates on WhatsApp before enrolling.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-4 font-ui text-xs uppercase tracking-[0.14em] text-[var(--green)]">
+          <Link href="/about" className="underline decoration-[var(--accent-rule)] underline-offset-4">
+            About Ojaswani Sharma
+          </Link>
+          <Link href="/services" className="underline decoration-[var(--accent-rule)] underline-offset-4">
+            Browse Regular Classes
+          </Link>
+          <Link href="/faq" className="underline decoration-[var(--accent-rule)] underline-offset-4">
+            Read Frequently Asked Questions
+          </Link>
         </div>
       </section>
     </div>
