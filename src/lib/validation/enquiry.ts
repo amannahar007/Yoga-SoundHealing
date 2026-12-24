@@ -68,7 +68,7 @@ export const enquirySchema = z
   .superRefine((data, ctx) => {
     if (data.mode === "Home" && data.locality.trim().length < 2) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["locality"],
         message: "Please enter your area or locality in Rajkot (do not share your full street address yet).",
       });
@@ -76,7 +76,7 @@ export const enquirySchema = z
 
     if (data.kind === "corporate" && data.companyName.trim().length < 2) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["companyName"],
         message: "Please enter your organisation or company name.",
       });
