@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { logWarn } from "@/lib/logger";
+import { fetchWithTimeout } from "@/lib/security/fetch-timeout";
 import { getSupabaseServiceClient } from "@/lib/supabase/service";
 
 export interface RateLimitResult {
@@ -30,7 +31,7 @@ async function consumeUpstashLimit(
     ["TTL", hashedKey],
   ];
 
-  const response = await fetch(`${url.replace(/\/+$/, "")}/pipeline`, {
+  const response = await fetchWithTimeout(`${url.replace(/\/+$/, "")}/pipeline`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,

@@ -98,6 +98,17 @@ export async function POST(request: Request) {
       );
     }
 
+    if (razorpayPaymentId && (eventName === "refund.processed" || eventName === "payment.failed")) {
+      await service
+        .from("payments")
+        .update({
+          status: eventName === "refund.processed" ? "refunded" : "failed",
+          verified_at: new Date().toISOString(),
+        })
+        .eq("razorpay_payment_id", razorpayPaymentId)
+        .neq("status", eventName === "refund.processed" ? "refunded" : "failed");
+    }
+
     if (eventName === "payment.captured" || eventName === "order.paid") {
       if (orderRow.status !== "paid") {
         await service

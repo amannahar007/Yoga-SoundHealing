@@ -14,6 +14,7 @@ import { formatInr } from "@/lib/format";
 import { buildSeoDescription, buildSeoTitle } from "@/lib/seo";
 import { getPublicSiteUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { jsonLdString } from "@/lib/seo";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -79,7 +80,7 @@ export default async function ServiceCategoryPage({
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd) }}
       />
 
       <nav

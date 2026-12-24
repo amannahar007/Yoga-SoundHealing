@@ -1,4 +1,5 @@
 import { JWT } from "google-auth-library";
+import { fetchWithTimeout } from "@/lib/security/fetch-timeout";
 import { resolveClassLabel } from "@content/site";
 import { logError, logInfo } from "@/lib/logger";
 import { getSupabaseServiceClient } from "@/lib/supabase/service";
@@ -143,7 +144,7 @@ async function resolveSheetTabName(
   preferredTab: string,
   accessToken: string
 ): Promise<string> {
-  const res = await fetch(
+  const res = await fetchWithTimeout(
     `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}?fields=sheets.properties.title`,
     {
       headers: { Authorization: `Bearer ${accessToken}` },
@@ -177,7 +178,7 @@ async function ensureSheetHeader(
   accessToken: string
 ): Promise<void> {
   const range = encodeURIComponent(`'${tabName}'!A1:${LAST_COL}1`);
-  const readRes = await fetch(
+  const readRes = await fetchWithTimeout(
     `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${range}`,
     {
       headers: { Authorization: `Bearer ${accessToken}` },
@@ -198,7 +199,7 @@ async function ensureSheetHeader(
     return;
   }
 
-  const writeRes = await fetch(
+  const writeRes = await fetchWithTimeout(
     `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${range}?valueInputOption=RAW`,
     {
       method: "PUT",
@@ -223,7 +224,7 @@ async function findExistingRowMap(
   accessToken: string
 ): Promise<Map<string, number>> {
   const range = encodeURIComponent(`'${tabName}'!A:G`);
-  const res = await fetch(
+  const res = await fetchWithTimeout(
     `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${range}`,
     {
       headers: { Authorization: `Bearer ${accessToken}` },
@@ -263,7 +264,7 @@ async function upsertMemberToSheet(
 
   if (existingRow) {
     const range = encodeURIComponent(`'${tabName}'!A${existingRow}:${LAST_COL}${existingRow}`);
-    const updateRes = await fetch(
+    const updateRes = await fetchWithTimeout(
       `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${range}?valueInputOption=RAW`,
       {
         method: "PUT",
@@ -284,7 +285,7 @@ async function upsertMemberToSheet(
   }
 
   const appendRange = encodeURIComponent(`'${tabName}'!A:${LAST_COL}`);
-  const appendRes = await fetch(
+  const appendRes = await fetchWithTimeout(
     `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${appendRange}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
     {
       method: "POST",
@@ -461,7 +462,7 @@ export async function syncEnquiryToGoogleSheet(enquiry: EnquiryRow): Promise<boo
 
   try {
     const accessToken = await getAccessToken(config.email, config.privateKey);
-    const metaRes = await fetch(
+    const metaRes = await fetchWithTimeout(
       `https://sheets.googleapis.com/v4/spreadsheets/${config.sheetId}?fields=sheets.properties.title`,
       {
         headers: { Authorization: `Bearer ${accessToken}` },
@@ -478,7 +479,7 @@ export async function syncEnquiryToGoogleSheet(enquiry: EnquiryRow): Promise<boo
     const existingTabs = (meta.sheets ?? []).map((s) => s.properties?.title?.trim() ?? "");
 
     if (!existingTabs.includes(tabName)) {
-      const addRes = await fetch(
+      const addRes = await fetchWithTimeout(
         `https://sheets.googleapis.com/v4/spreadsheets/${config.sheetId}:batchUpdate`,
         {
           method: "POST",
@@ -498,7 +499,7 @@ export async function syncEnquiryToGoogleSheet(enquiry: EnquiryRow): Promise<boo
     }
 
     const headerRange = encodeURIComponent(`'${tabName}'!A1:M1`);
-    const headerReadRes = await fetch(
+    const headerReadRes = await fetchWithTimeout(
       `https://sheets.googleapis.com/v4/spreadsheets/${config.sheetId}/values/${headerRange}`,
       {
         headers: { Authorization: `Bearer ${accessToken}` },
@@ -509,7 +510,7 @@ export async function syncEnquiryToGoogleSheet(enquiry: EnquiryRow): Promise<boo
       values?: string[][];
     };
     if ((headerData.values?.[0] ?? []).length < ENQUIRY_SHEET_HEADERS.length) {
-      await fetch(
+      await fetchWithTimeout(
         `https://sheets.googleapis.com/v4/spreadsheets/${config.sheetId}/values/${headerRange}?valueInputOption=RAW`,
         {
           method: "PUT",
@@ -524,7 +525,7 @@ export async function syncEnquiryToGoogleSheet(enquiry: EnquiryRow): Promise<boo
     }
 
     const appendRange = encodeURIComponent(`'${tabName}'!A:M`);
-    const appendRes = await fetch(
+    const appendRes = await fetchWithTimeout(
       `https://sheets.googleapis.com/v4/spreadsheets/${config.sheetId}/values/${appendRange}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
       {
         method: "POST",

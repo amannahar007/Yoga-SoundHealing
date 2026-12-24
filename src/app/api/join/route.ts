@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { after, NextResponse } from "next/server";
 import { siteContent } from "@content/site";
 import { logError, logInfo, logWarn } from "@/lib/logger";
+import { getClientIp } from "@/lib/security/client-ip";
 import { enforceRateLimit } from "@/lib/security/rate-limit";
 import { verifyTurnstileToken } from "@/lib/security/turnstile";
 import { syncUnsyncedMembers } from "@/lib/sheets/sync";
@@ -15,15 +16,6 @@ export const dynamic = "force-dynamic";
 
 const GENERIC_SUCCESS_MESSAGE =
   "Thank you. Your registration has been received. Message us on WhatsApp for batch timings, or check your email inbox for an optional confirmation link.";
-
-function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
-  }
-  return request.headers.get("x-real-ip")?.trim() || "unknown";
-}
 
 function getAnonAuthClient() {
   const cfg = getSupabasePublicConfig();

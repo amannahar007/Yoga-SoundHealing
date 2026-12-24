@@ -114,3 +114,14 @@ export function buildBreadcrumbJsonLd(
     })),
   };
 }
+
+/**
+ * Serialise JSON-LD for a <script> tag. Escapes "<" so data can never close the
+ * script element (defence in depth against stored XSS).
+ */
+export function jsonLdString(data: unknown): string {
+  return JSON.stringify(data)
+    .replace(/</g, "\\u003c")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}

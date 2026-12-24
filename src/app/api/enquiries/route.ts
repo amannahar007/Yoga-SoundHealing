@@ -1,6 +1,7 @@
 import { after, NextResponse } from "next/server";
 import { siteContent } from "@content/site";
 import { logError, logInfo, logWarn } from "@/lib/logger";
+import { getClientIp } from "@/lib/security/client-ip";
 import { enforceRateLimit } from "@/lib/security/rate-limit";
 import { verifyTurnstileToken } from "@/lib/security/turnstile";
 import { syncEnquiryToGoogleSheet } from "@/lib/sheets/sync";
@@ -11,15 +12,6 @@ import type { EnquiryRow } from "@/lib/supabase/types";
 import { enquirySchema } from "@/lib/validation/enquiry";
 
 export const dynamic = "force-dynamic";
-
-function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
-  }
-  return request.headers.get("x-real-ip")?.trim() || "unknown";
-}
 
 export async function POST(request: Request) {
   const headers = { "Cache-Control": "no-store, private, max-age=0" };

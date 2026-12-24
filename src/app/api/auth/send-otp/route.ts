@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { logError, logWarn } from "@/lib/logger";
+import { getClientIp } from "@/lib/security/client-ip";
 import { enforceRateLimit } from "@/lib/security/rate-limit";
 import { sanitizeNextPath } from "@/lib/security/redirect";
 import { verifyTurnstileToken } from "@/lib/security/turnstile";
@@ -37,15 +38,6 @@ const sendOtpSchema = z.discriminatedUnion("channel", [
     nextPath: z.string().optional(),
   }),
 ]);
-
-function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
-  }
-  return request.headers.get("x-real-ip")?.trim() || "unknown";
-}
 
 export async function POST(request: Request) {
   const headers = { "Cache-Control": "no-store, private, max-age=0" };
