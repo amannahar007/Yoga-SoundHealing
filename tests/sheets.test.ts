@@ -1,6 +1,11 @@
+import crypto from "node:crypto";
 import ExcelJS from "exceljs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { buildMembersWorkbookBuffer } from "../src/lib/sheets/excel-export";
+import {
+  createServiceAccountJwtAssertion,
+  getGoogleServiceAccountToken,
+} from "../src/lib/sheets/google-token";
 import {
   buildMemberSheetKey,
   escapeSpreadsheetCell,
@@ -95,5 +100,54 @@ describe("Google Sheets mapping and ExcelJS export", () => {
     expect(sheet?.getRow(2).getCell(9).value).toBe("yes");
     expect(sheet?.getRow(2).getCell(14).value).toBe("Contacted");
     expect(sheet?.getRow(2).getCell(15).value).toBe("Prefers morning batch");
+  });
+
+  it("signs a verifiable RS256 Google service account JWT via Web Crypto and exchanges it via fetch", async () => {
+    const { privateKey, publicKey } = crypto.generateKeyPairSync("rsa", {
+      modulusLength: 2048,
+      privateKeyEncoding: { type: "pkcs8", format: "pem" },
+      publicKeyEncoding: { type: "spki", format: "pem" },
+    });
+
+    const escapedPem = privateKey.replace(/\n/g, "\\n");
+    const assertion = await createServiceAccountJwtAssertion({
+      email: "svc@example.iam.gserviceaccount.com",
+      privateKeyPem: escapedPem,
+      scopes: ["https://www.googleapis.com/auth/spreadsheets"],
+      nowSeconds: 1_700_000_000,
+    });
+
+    const parts = assertion.split(".");
+    expect(parts).toHaveLength(3);
+    const header = JSON.parse(Buffer.from(parts[0], "base64url").toString("utf-8"));
+    const claim = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf-8"));
+    expect(header).toEqual({ alg: "RS256", typ: "JWT" });
+    expect(claim.iss).toBe("svc@example.iam.gserviceaccount.com");
+    expect(claim.scope).toBe("https://www.googleapis.com/auth/spreadsheets");
+    expect(claim.exp).toBe(1_700_003_600);
+
+    const verified = crypto.verify(
+      "RSA-SHA256",
+      Buffer.from(`${parts[0]}.${parts[1]}`),
+      publicKey,
+      Buffer.from(parts[2], "base64url")
+    );
+    expect(verified).toBe(true);
+
+    const mockFetch = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+      expect(String(url)).toBe("https://oauth2.googleapis.com/token");
+      expect(init?.method).toBe("POST");
+      expect(String(init?.body)).toContain("grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer");
+      return new Response(JSON.stringify({ access_token: "mock-token" }), { status: 200 });
+    });
+
+    const token = await getGoogleServiceAccountToken(
+      "svc@example.iam.gserviceaccount.com",
+      escapedPem,
+      ["https://www.googleapis.com/auth/spreadsheets"],
+      mockFetch
+    );
+    expect(token).toBe("mock-token");
+    expect(mockFetch).toHaveBeenCalledTimes(1);
   });
 });

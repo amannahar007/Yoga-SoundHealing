@@ -1,4 +1,4 @@
-import ExcelJS from "exceljs";
+import type ExcelJS from "exceljs";
 import type {
   EnquiryRow,
   MemberRow,
@@ -186,8 +186,29 @@ function addCustomersWorksheet(workbook: ExcelJS.Workbook, profiles: ProfileRow[
   }
 }
 
+async function loadExcelJS(): Promise<typeof ExcelJS> {
+  // Cloudflare Workers (unenv) stubs process.umask() to throw on Linux platform,
+  // which crashes exceljs's transitive fstream import at module load time even
+  // when writing strictly to an in-memory buffer.
+  const proc = globalThis.process as unknown as { umask?: (mask?: number) => number };
+  if (proc && typeof proc.umask === "function") {
+    try {
+      proc.umask();
+    } catch {
+      Object.defineProperty(proc, "umask", {
+        value: () => 0o022,
+        configurable: true,
+        writable: true,
+      });
+    }
+  }
+  const mod = await import("exceljs");
+  return mod.default ?? (mod as unknown as typeof ExcelJS);
+}
+
 export async function buildMembersWorkbookBuffer(members: MemberRow[]): Promise<Buffer> {
-  const workbook = new ExcelJS.Workbook();
+  const ExcelJSRuntime = await loadExcelJS();
+  const workbook = new ExcelJSRuntime.Workbook();
   workbook.creator = "Ojaswani Yoga & Soundhealing";
   workbook.created = new Date();
   addMembersWorksheet(workbook, members);
@@ -203,7 +224,8 @@ export async function buildAdminExportWorkbookBuffer(options: {
   reviews?: ReviewRow[];
   profiles?: ProfileRow[];
 }): Promise<Buffer> {
-  const workbook = new ExcelJS.Workbook();
+  const ExcelJSRuntime = await loadExcelJS();
+  const workbook = new ExcelJSRuntime.Workbook();
   workbook.creator = "Ojaswani Yoga & Soundhealing";
   workbook.created = new Date();
 

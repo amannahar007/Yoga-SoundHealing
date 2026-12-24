@@ -1,4 +1,4 @@
-import { JWT } from "google-auth-library";
+import { getGoogleServiceAccountToken } from "@/lib/sheets/google-token";
 import { fetchWithTimeout } from "@/lib/security/fetch-timeout";
 import { resolveClassLabel } from "@content/site";
 import { logError, logInfo } from "@/lib/logger";
@@ -98,16 +98,9 @@ function getSheetsConfig() {
 }
 
 async function getAccessToken(email: string, privateKey: string): Promise<string> {
-  const client = new JWT({
-    email,
-    key: privateKey,
-    scopes: ["https://www.googleapis.com/auth/spreadsheets"],
-  });
-  const tokenResponse = await client.authorize();
-  if (!tokenResponse.access_token) {
-    throw new Error("Google service account returned no access token.");
-  }
-  return tokenResponse.access_token;
+  return getGoogleServiceAccountToken(email, privateKey, [
+    "https://www.googleapis.com/auth/spreadsheets",
+  ]);
 }
 
 async function withExponentialBackoff<T>(
