@@ -22,6 +22,7 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { calculateSavingsInr, formatInr } from "@/lib/format";
 import { getPublicSiteUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { jsonLdString } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -168,7 +169,7 @@ export default function HomePage() {
         <script
           key={index}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdString(schema) }}
         />
       ))}
 

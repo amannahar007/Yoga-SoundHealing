@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { logError } from "@/lib/logger";
+import { safeEqual } from "@/lib/security/safe-compare";
 import { syncUnsyncedMembers } from "@/lib/sheets/sync";
 
 export const dynamic = "force-dynamic";
@@ -9,7 +10,7 @@ export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET?.trim();
   const authHeader = request.headers.get("authorization");
 
-  if (!secret || authHeader !== `Bearer ${secret}`) {
+  if (!secret || !authHeader || !safeEqual(authHeader, `Bearer ${secret}`)) {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401, headers });
   }
 

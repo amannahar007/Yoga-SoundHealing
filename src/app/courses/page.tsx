@@ -8,6 +8,7 @@ import { calculateSavingsInr, formatInr } from "@/lib/format";
 import { buildBreadcrumbJsonLd } from "@/lib/seo";
 import { getPublicSiteUrl } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { jsonLdString } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -40,7 +41,7 @@ export default function CoursesPage() {
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd) }}
       />
       <div className="max-w-2xl">
         <p className="font-ui text-xs uppercase tracking-[0.18em] text-[var(--green-muted)]">
